@@ -50,9 +50,9 @@ const config = {
         title: 'trustworthy-algorithms.com',
         logo: {alt: 'Trustworthy Algorithms logo', src: 'img/brand/logo.svg'},
         items: [
+          {to: '/research', label: 'Research', position: 'left'},
           {to: '/framework', label: 'Framework', position: 'left'},
           {to: '/properties', label: 'Properties', position: 'left'},
-          {to: '/research', label: 'Research', position: 'left'},
           {
             type: 'html',
             position: 'right',
