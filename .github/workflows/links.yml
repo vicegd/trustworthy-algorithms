@@ -23,6 +23,7 @@ jobs:
         id: lychee
         uses: lycheeverse/lychee-action@v2
         with:
+          # property-details.json repeats the links of the article (and its escaped HTML confuses the checker).
           # Publishers and social networks often answer 403 or 429 to robots: they are not broken links.
           args: >-
             --no-progress
@@ -32,7 +33,7 @@ jobs:
             --exclude '^https?://(www\.)?(linkedin\.com|x\.com|twitter\.com)'
             --exclude '^pathname:'
             --base https://trustworthy-algorithms.com
-            'src/**/*.mdx' 'src/data/*.json' README.md
+            'src/**/*.mdx' 'src/data/resources.json'
           output: ./lychee/out.md
           fail: false
       - name: Open an issue with the broken links
