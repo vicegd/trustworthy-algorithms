@@ -93,6 +93,18 @@
   color: #ffffff !important;
 }
 
+/* LinkedIn icon at the right of the navbar */
+.navbar-linkedin {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.6rem;
+  color: var(--ifm-navbar-link-color);
+}
+
+.navbar-linkedin:hover {
+  color: var(--ifm-navbar-link-hover-color);
+}
+
 /* ── Footer (same as learnalgorithms.dev) ────────────────── */
 .footer__copyright {
   display: flex;

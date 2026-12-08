@@ -36,4 +36,4 @@ Every push to `main` builds the site and publishes it on GitHub Pages (`gh-pages
 
 The content was migrated from the previous WordPress site in December 2026. The export and the conversion script are kept in the `wp-import` branch.
 
-© Vicente García Díaz. All rights reserved unless stated otherwise.
+Released under the [MIT License](LICENSE).

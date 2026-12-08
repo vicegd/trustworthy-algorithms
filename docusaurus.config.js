@@ -52,7 +52,13 @@ const config = {
           {to: '/properties', label: 'Properties', position: 'left'},
           {to: '/research', label: 'Research', position: 'left'},
           {to: '/popular-science', label: 'Popular science', position: 'left'},
-          {to: '/about', label: 'About', position: 'right'},
+          {
+            type: 'html',
+            position: 'right',
+            value:
+              '<a class="navbar-linkedin" href="https://www.linkedin.com/in/vicegd" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">' +
+              '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>',
+          },
         ],
       },
       footer: {
@@ -61,8 +67,7 @@ const config = {
           `<div class="la-footer-credit">© ${new Date().getFullYear()} trustworthy-algorithms.com · Created by <a href="https://www.vicentegarciadiaz.com" target="_blank" rel="noopener noreferrer">Vicente García Díaz</a></div>`,
           '<nav class="la-footer-tech" aria-label="About the site">',
           `<a href="${BASE_URL}about">About</a>`,
-          `<a href="${BASE_URL}framework#how-to-cite">How to cite</a>`,
-          '<a href="https://www.linkedin.com/in/vicegd" target="_blank" rel="noopener noreferrer">LinkedIn</a>',
+          '<a href="https://github.com/vicegd/trustworthy-algorithms/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>',
           '</nav>',
           // The family of sites (same icon, one colour each), always in the same order
           `<nav class="fam-family" aria-label="Related sites"><a href="https://algorithmscourse.com/"><img src="${BASE_URL}img/family/algorithmscourse.svg" width="18" height="18" alt="">algorithmscourse.com</a><a href="https://learnalgorithms.dev/"><img src="${BASE_URL}img/family/learnalgorithms.svg" width="18" height="18" alt="">learnalgorithms.dev</a><a href="https://vicegd.github.io/algorithms/"><img src="${BASE_URL}img/family/algorithms.svg" width="18" height="18" alt="">vicegd.github.io/algorithms</a><a href="https://trustworthy-algorithms.com/" aria-current="page"><img src="${BASE_URL}img/family/trustworthy.svg" width="18" height="18" alt="">trustworthy-algorithms.com</a></nav>`,

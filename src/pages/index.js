@@ -79,6 +79,8 @@ export default function Home() {
           </div>
         </section>
 
+        <FrameworkBand />
+
         {popular.length > 0 && (
           <section className={styles.part}>
             <div className={styles.partHead}>
