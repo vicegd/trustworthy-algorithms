@@ -55,6 +55,13 @@ export default function Home() {
         <header className={styles.intro}>
           <p className={styles.heroEyebrow}>trustworthy-algorithms.com</p>
           <h1 className={styles.introTitle}>What makes an algorithm worthy of trust?</h1>
+          <p className={styles.introText}>
+            Research on trustworthy algorithms by{' '}
+            <a href="https://www.vicentegarciadiaz.com" target="_blank" rel="noopener noreferrer">
+              Vicente García Díaz
+            </a>
+            , University of Oviedo
+          </p>
         </header>
 
         <section className={clsx(styles.part, styles.partFirst)}>
