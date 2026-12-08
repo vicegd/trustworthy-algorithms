@@ -27,17 +27,15 @@ export default function PropertyPage({slug}) {
           Its definition, an example and how it differs from related properties are in{' '}
           <Link to="/framework#property-reference">What makes algorithms trustworthy?</Link>
         </p>
-        <h2 className={styles.h2}>
-          {entries.length === 0 ? 'No articles yet' : entries.length === 1 ? '1 article' : `${entries.length} articles`}
-        </h2>
-        {entries.length === 0 ? (
-          <p className={styles.empty}>No article on this site illustrates this property yet.</p>
-        ) : (
-          <div className={styles.list}>
-            {entries.map((post) => (
-              <PostCard key={post.url} post={post} showKind />
-            ))}
-          </div>
+        {entries.length > 0 && (
+          <>
+            <h2 className={styles.h2}>{entries.length === 1 ? '1 article' : `${entries.length} articles`}</h2>
+            <div className={styles.list}>
+              {entries.map((post) => (
+                <PostCard key={post.url} post={post} showKind />
+              ))}
+            </div>
+          </>
         )}
         {resources.properties[slug]?.length > 0 && (
           <>

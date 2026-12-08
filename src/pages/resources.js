@@ -20,7 +20,28 @@ export default function Resources() {
           where suggestions are welcome.
         </p>
 
-        <h2 className={styles.h2}>Frameworks, standards and regulation</h2>
+        <nav className={styles.resIndex} aria-label="Contents">
+          <a href="#general">Frameworks, standards and regulation</a>
+          {DIMENSIONS.map((d) => (
+            <p key={d.name}>
+              <a href={`#${d.slug}-dimension`} className={styles.resIndexDim}>
+                {d.name}
+              </a>
+              {Object.entries(properties)
+                .filter(([slug, p]) => p.dimension === d.name && resources.properties[slug]?.length)
+                .map(([slug, p], i) => (
+                  <React.Fragment key={slug}>
+                    {i > 0 && ' · '}
+                    <a href={`#${slug}`}>{p.name}</a>
+                  </React.Fragment>
+                ))}
+            </p>
+          ))}
+        </nav>
+
+        <h2 className={styles.h2} id="general">
+          Frameworks, standards and regulation
+        </h2>
         <ResourceList items={resources.general} />
 
         {DIMENSIONS.map((d) => (

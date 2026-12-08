@@ -118,3 +118,27 @@
   color: var(--ifm-color-emphasis-700);
   margin-top: 0.15rem;
 }
+
+/* Index at the top of the Resources page */
+.resIndex {
+  margin: 1.5rem 0 0.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  background: var(--ta-soft);
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.resIndex > a {
+  font-weight: 700;
+}
+
+.resIndex p {
+  margin: 0.35rem 0 0;
+}
+
+.resIndexDim {
+  display: inline-block;
+  min-width: 8.5rem;
+  font-weight: 700;
+}
