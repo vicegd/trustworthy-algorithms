@@ -240,7 +240,7 @@
 
 /* Compact band with the three dimensions of the framework */
 .band {
-  margin-top: 4rem;
+  margin-top: 2.5rem;
   padding: 2rem;
   border-radius: 14px;
   background: var(--ta-soft);
