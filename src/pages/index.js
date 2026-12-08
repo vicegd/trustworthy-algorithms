@@ -3,40 +3,41 @@ import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
 import PostCard from '@site/src/components/PostCard';
-import {DIMENSIONS, posts, propertiesOf, postsWith} from '@site/src/components/siteData';
+import {DIMENSIONS, posts, propertiesOf} from '@site/src/components/siteData';
 import styles from './index.module.css';
 
 const ACCENTS = {Technical: styles.accentTechnical, 'Socio-technical': styles.accentSocio, Social: styles.accentSocial};
 
-function DimensionCard({dimension}) {
-  const props = propertiesOf(dimension.name);
+/** Compact band: the three dimensions of the framework, with their number of properties. */
+function FrameworkBand() {
   return (
-    <article className={clsx(styles.card, ACCENTS[dimension.name])}>
-      <p className={styles.cardEyebrow}>Dimension</p>
-      <h2 className={styles.cardTitle}>
-        <Link className={styles.cardTitleLink} to={dimension.anchor}>
-          {dimension.name}
-        </Link>
-      </h2>
-      <p className={styles.cardDescription}>{dimension.text}</p>
-      <ul className={styles.cardTopics}>
-        {props.map((p) => (
-          <li key={p.slug}>
-            <Link
-              className={clsx(styles.cardTopic, postsWith(p.slug).length > 0 && styles.cardTopicUsed)}
-              to={`/properties/${p.slug}`}
-              title={p.question}>
-              {p.name}
-            </Link>
-          </li>
-        ))}
-      </ul>
-      <div className={styles.cardFooter}>
-        <Link className={styles.cardLink} to={dimension.anchor}>
-          {props.length} properties <span aria-hidden="true">→</span>
-        </Link>
+    <section className={styles.band} aria-labelledby="framework-band">
+      <div className={styles.bandIntro}>
+        <h2 id="framework-band" className={styles.bandTitle}>
+          The framework: 23 properties in three dimensions
+        </h2>
+        <p className={styles.bandText}>
+          Each property answers one question about an algorithm. Every summary on this site is tagged with the
+          properties it illustrates.
+        </p>
       </div>
-    </article>
+      <div className={styles.dims}>
+        {DIMENSIONS.map((d) => {
+          const n = propertiesOf(d.name).length;
+          return (
+            <Link key={d.name} className={clsx(styles.dim, ACCENTS[d.name])} to="/properties">
+              <span className={styles.dimName}>{d.name}</span>
+              <span className={styles.dimCount}>{n} properties</span>
+              <span className={styles.dimText}>{d.text}</span>
+            </Link>
+          );
+        })}
+      </div>
+      <p className={styles.bandLinks}>
+        <Link to="/properties">See all the properties →</Link>
+        <Link to="/framework">Read the article →</Link>
+      </p>
+    </section>
   );
 }
 
@@ -57,22 +58,16 @@ export default function Home() {
             designed, measured and audited, and summarizes in plain language the research that illustrates them.
           </p>
           <div className={styles.heroButtons}>
-            <Link className={clsx('button button--lg', styles.btnPrimary)} to="/framework">
-              Read the framework →
+            <Link className={clsx('button button--lg', styles.btnPrimary)} to="/research">
+              Latest research →
+            </Link>
+            <Link className={clsx('button button--lg', styles.btnSecondary)} to="/framework">
+              The framework
             </Link>
           </div>
         </header>
 
-        <div className={styles.grid}>
-          {DIMENSIONS.map((d) => (
-            <DimensionCard key={d.name} dimension={d} />
-          ))}
-        </div>
-        <p className={styles.legend}>
-          Highlighted properties are illustrated by at least one article on this site.
-        </p>
-
-        <section className={styles.part}>
+        <section className={clsx(styles.part, styles.partFirst)}>
           <div className={styles.partHead}>
             <h2 className={styles.partTitle}>Latest research</h2>
             <Link to="/research">All publications →</Link>
