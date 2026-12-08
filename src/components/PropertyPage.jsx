@@ -4,6 +4,7 @@ import Layout from '@theme/Layout';
 import PostCard from './PostCard';
 import ResourceList from './ResourceList';
 import resources from '@site/src/data/resources.json';
+import details from '@site/src/data/property-details.json';
 import {DIMENSIONS, properties, postsWith} from './siteData';
 import styles from './Pages.module.css';
 
@@ -12,6 +13,7 @@ export default function PropertyPage({slug}) {
   const p = properties[slug];
   const dimension = DIMENSIONS.find((d) => d.name === p.dimension);
   const entries = postsWith(slug);
+  const d = details[slug] || {};
   return (
     <Layout title={`${p.name} · Properties`} description={p.question || `Articles about ${p.name}.`}>
       <main className={styles.narrow}>
@@ -23,10 +25,32 @@ export default function PropertyPage({slug}) {
         </p>
         <h1 className={styles.title}>{p.name}</h1>
         {p.question && <p className={styles.question}>{p.question}</p>}
-        <p className={styles.lead}>
-          Its definition, an example and how it differs from related properties are in{' '}
-          <Link to="/framework#property-reference">What makes algorithms trustworthy?</Link>
-        </p>
+        {d.definition && (
+          <>
+            <h2 className={styles.h2}>Definition</h2>
+            <p className={styles.definition} dangerouslySetInnerHTML={{__html: d.definition}} />
+            <p className={styles.source}>
+              From <Link to={dimension ? dimension.anchor : '/framework'}>What makes algorithms trustworthy?</Link>
+              {d.section ? `, section ${d.section}` : ''}.
+            </p>
+          </>
+        )}
+        {(d.frameworks || d.distinctFrom) && (
+          <dl className={styles.facts}>
+            {d.frameworks && (
+              <div>
+                <dt>Where it appears in other frameworks</dt>
+                <dd dangerouslySetInnerHTML={{__html: d.frameworks}} />
+              </div>
+            )}
+            {d.distinctFrom && (
+              <div>
+                <dt>Not to be confused with</dt>
+                <dd dangerouslySetInnerHTML={{__html: d.distinctFrom}} />
+              </div>
+            )}
+          </dl>
+        )}
         {entries.length > 0 && (
           <>
             <h2 className={styles.h2}>{entries.length === 1 ? '1 article' : `${entries.length} articles`}</h2>
