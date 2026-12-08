@@ -51,19 +51,6 @@ export default function Home() {
         <header className={styles.intro}>
           <p className={styles.heroEyebrow}>trustworthy-algorithms.com</p>
           <h1 className={styles.introTitle}>What makes an algorithm worthy of trust?</h1>
-          <p className={styles.introText}>
-            Algorithms take part in decisions that matter, and trusting them requires more than accuracy on a benchmark.
-            This site proposes 23 properties, in three dimensions, that turn that question into something that can be
-            designed, measured and audited, and summarizes in plain language the research that illustrates them.
-          </p>
-          <div className={styles.heroButtons}>
-            <Link className={clsx('button button--lg', styles.btnPrimary)} to="/research">
-              Latest research →
-            </Link>
-            <Link className={clsx('button button--lg', styles.btnSecondary)} to="/framework">
-              The framework
-            </Link>
-          </div>
         </header>
 
         <section className={clsx(styles.part, styles.partFirst)}>
