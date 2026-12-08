@@ -1,21 +1,35 @@
-// The list of resources lives in the README of vicegd/awesome-trustworthy-algorithms
-// (edited there, by hand or through pull requests). Before each build, this script
-// reads that README and rewrites src/data/resources.json, which feeds the Resources
-// page and the "Tools, standards and reading" section of each property.
+// The list of resources lives in vicegd/awesome-trustworthy-algorithms (edited there,
+// by hand or through pull requests), in three files: README.md (resources, by
+// property), INCIDENTS.md and VENUES.md. Before each build, this script reads them
+// and rewrites src/data/resources.json, which feeds the Resources page and the
+// "Tools, standards and reading" section of each property.
 // If the README cannot be read, the committed resources.json is kept as it is.
-// Usage: node tools/sync-resources.mjs [path/to/README.md]
+// Usage: node tools/sync-resources.mjs [path/to/the/awesome/list/folder]
 import fs from 'node:fs';
 
-const RAW = 'https://raw.githubusercontent.com/vicegd/awesome-trustworthy-algorithms/main/README.md';
+const RAW = 'https://raw.githubusercontent.com/vicegd/awesome-trustworthy-algorithms/main/';
+const FILES = ['README.md', 'INCIDENTS.md', 'VENUES.md'];
 const OUT = new URL('../src/data/resources.json', import.meta.url);
 const properties = JSON.parse(fs.readFileSync(new URL('../src/data/properties.json', import.meta.url)));
 const slugByName = Object.fromEntries(Object.entries(properties).map(([slug, p]) => [p.name.toLowerCase(), slug]));
 
+/** The three files, one after the other. Only the README is required. */
 async function readme() {
-  if (process.argv[2]) return fs.readFileSync(process.argv[2], 'utf8');
-  const res = await fetch(RAW);
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return res.text();
+  const texts = [];
+  for (const file of FILES) {
+    try {
+      if (process.argv[2]) texts.push(fs.readFileSync(new URL(file, `file://${fs.realpathSync(process.argv[2])}/`), 'utf8'));
+      else {
+        const res = await fetch(RAW + file);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        texts.push(await res.text());
+      }
+    } catch (err) {
+      if (file === 'README.md') throw err;
+      console.warn(`${file} not available (${err.message})`);
+    }
+  }
+  return texts.join('\n');
 }
 
 export function parse(md) {
@@ -23,7 +37,7 @@ export function parse(md) {
   let target = null; // array the next items go to
   const unknown = [];
   for (const line of md.split('\n')) {
-    const h2 = line.match(/^## (.+)$/);
+    const h2 = line.match(/^#{1,2} (.+)$/); // "# Incidents" and "# Venues" head their own files
     if (h2) {
       target = /^frameworks/i.test(h2[1])
         ? out.general
@@ -84,6 +98,7 @@ async function addGithubActivity(data) {
 try {
   const data = parse(await readme());
   await addGithubActivity(data);
+  console.log(`Incidents: ${data.incidents.length}, venues: ${data.venues.length}`);
   const count = data.general.length + Object.values(data.properties).reduce((n, l) => n + l.length, 0);
   if (count === 0) throw new Error('no resources found');
   fs.writeFileSync(OUT, JSON.stringify(data, null, 2) + '\n');
