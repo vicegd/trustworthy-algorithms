@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>https://trustworthy-algorithms.com/</id>
+  <title>Trustworthy Algorithms</title>
+  <subtitle>What makes an algorithm worthy of the trust we place in it?</subtitle>
+  <link href="https://trustworthy-algorithms.com/"/>
+  <link rel="self" href="https://trustworthy-algorithms.com/atom.xml"/>
+  <updated>2026-12-05T12:00:00Z</updated>
+  <author><name>Vicente García Díaz</name><uri>https://www.vicentegarciadiaz.com</uri></author>
+  <entry>
+    <id>https://trustworthy-algorithms.com/research/learning-from-the-machine</id>
+    <title>Learning from the machine: why AI recommendations demand explanations people can learn from</title>
+    <link href="https://trustworthy-algorithms.com/research/learning-from-the-machine"/>
+    <published>2026-12-05T12:00:00Z</published>
+    <updated>2026-12-05T12:00:00Z</updated>
+    <category term="Research"/>
+    <summary>We built a tool that not only recommends moves in board games, but explains them so that people can learn from the algorithm.</summary>
+  </entry>
+  <entry>
+    <id>https://trustworthy-algorithms.com/research/clinical-language-models</id>
+    <title>Clinical language models: why benchmark accuracy is not readiness for clinical use</title>
+    <link href="https://trustworthy-algorithms.com/research/clinical-language-models"/>
+    <published>2026-12-05T12:00:00Z</published>
+    <updated>2026-12-05T12:00:00Z</updated>
+    <category term="Research"/>
+    <summary>We propose a taxonomy and a scoring framework to check whether clinical systems based on large language models report the evidence needed for safe clinical use, beyond benchmark accuracy.</summary>
+  </entry>
+  <entry>
+    <id>https://trustworthy-algorithms.com/research/explainable-alzheimers-diagnosis</id>
+    <title>Explainable Alzheimer’s diagnosis: why clinical AI demands explanations that stay stable</title>
+    <link href="https://trustworthy-algorithms.com/research/explainable-alzheimers-diagnosis"/>
+    <published>2026-12-05T12:00:00Z</published>
+    <updated>2026-12-05T12:00:00Z</updated>
+    <category term="Research"/>
+    <summary>We propose a model for early Alzheimer’s diagnosis whose explanations stay stable when the input data are noisy, so that clinicians have a reason to rely on them.</summary>
+  </entry>
+  <entry>
+    <id>https://trustworthy-algorithms.com/research/beyond-complex-code</id>
+    <title>Beyond complex code: why usability is vital for fleet optimization</title>
+    <link href="https://trustworthy-algorithms.com/research/beyond-complex-code"/>
+    <published>2026-07-08T12:00:00Z</published>
+    <updated>2026-12-05T12:00:00Z</updated>
+    <category term="Research"/>
+    <summary>A small, readable language lets maintenance experts describe their fleet and constraints and obtain optimized schedules, with less effort than mainstream maintenance software.</summary>
+  </entry>
+  <entry>
+    <id>https://trustworthy-algorithms.com/research/beyond-the-black-cloud</id>
+    <title>Beyond the black cloud: why true zero trust requires dynamic component hardening</title>
+    <link href="https://trustworthy-algorithms.com/research/beyond-the-black-cloud"/>
+    <published>2026-06-25T12:00:00Z</published>
+    <updated>2026-12-05T12:00:00Z</updated>
+    <category term="Research"/>
+    <summary>SecureSDP extends software-defined perimeters so that each component of the network is hardened individually and the system scales without a single bottleneck.</summary>
+  </entry>
+  <entry>
+    <id>https://trustworthy-algorithms.com/research/the-end-of-implicit-trust</id>
+    <title>The end of implicit trust: why modern networks demand continuous algorithmic verification</title>
+    <link href="https://trustworthy-algorithms.com/research/the-end-of-implicit-trust"/>
+    <published>2026-06-25T12:00:00Z</published>
+    <updated>2026-12-05T12:00:00Z</updated>
+    <category term="Research"/>
+    <summary>We extend software-defined perimeters so that trust is checked continuously during a session, not only once at login.</summary>
+  </entry>
+  <entry>
+    <id>https://trustworthy-algorithms.com/research/apollon</id>
+    <title>Apollon: why intrusion detection systems demand robust and secure algorithms</title>
+    <link href="https://trustworthy-algorithms.com/research/apollon"/>
+    <published>2026-06-23T12:00:00Z</published>
+    <updated>2026-12-05T12:00:00Z</updated>
+    <category term="Research"/>
+    <summary>Apollon protects machine-learning intrusion detection systems against evasion attacks by changing, input by input, which classifier makes the decision.</summary>
+  </entry>
+  <entry>
+    <id>https://trustworthy-algorithms.com/research/mcts-for-rectangle-packing</id>
+    <title>MCTS for rectangle packing: why industrial optimization demands interpretable algorithms</title>
+    <link href="https://trustworthy-algorithms.com/research/mcts-for-rectangle-packing"/>
+    <published>2026-06-22T12:00:00Z</published>
+    <updated>2026-12-05T12:00:00Z</updated>
+    <category term="Research"/>
+    <summary>We show that Monte Carlo Tree Search can solve rectangle packing problems with competitive quality while also explaining why each piece was placed where it was.</summary>
+  </entry>
+  <entry>
+    <id>https://trustworthy-algorithms.com/research/jgraphs</id>
+    <title>JGraphs: why interpretable AI demands algorithmic observability tools</title>
+    <link href="https://trustworthy-algorithms.com/research/jgraphs"/>
+    <published>2026-06-10T12:00:00Z</published>
+    <updated>2026-12-05T12:00:00Z</updated>
+    <category term="Research"/>
+    <summary>JGraphs is an open-source Java toolset that makes algorithms based on Monte Carlo Tree Search easier to build, inspect step by step, and reproduce.</summary>
+  </entry>
+  <entry>
+    <id>https://trustworthy-algorithms.com/framework#version-3.0</id>
+    <title>What makes algorithms trustworthy? Version 3.0</title>
+    <link href="https://trustworthy-algorithms.com/framework#version-history"/>
+    <published>2026-12-01T12:00:00Z</published>
+    <updated>2026-12-01T12:00:00Z</updated>
+    <category term="Framework"/>
+    <summary>Added autonomy as a social property (23 properties in total) and Article 5 of the AI Act to the correspondence table; redefined accountability around the assignment of responsibility; placed calibration under correctness, availability under resilience, and environmental impact under beneficence; justified the placement of interpretability and accessibility by how they are assessed; added an explicit list of terms that are not properties and a scope statement; added boundary statements to the definitions and a property reference table (Appendix A).</summary>
+  </entry>
+  <entry>
+    <id>https://trustworthy-algorithms.com/framework#version-1.0.1</id>
+    <title>What makes algorithms trustworthy? Version 1.0.1</title>
+    <link href="https://trustworthy-algorithms.com/framework#version-history"/>
+    <published>2026-11-01T12:00:00Z</published>
+    <updated>2026-11-01T12:00:00Z</updated>
+    <category term="Framework"/>
+    <summary>Editorial corrections. Governance moved to the technical column of the matrix (consistent with Section 4); communication added to the Transparency requirement; references corrected and completed.</summary>
+  </entry>
+  <entry>
+    <id>https://trustworthy-algorithms.com/framework#version-2.0</id>
+    <title>What makes algorithms trustworthy? Version 2.0</title>
+    <link href="https://trustworthy-algorithms.com/framework#version-history"/>
+    <published>2026-11-01T12:00:00Z</published>
+    <updated>2026-11-01T12:00:00Z</updated>
+    <category term="Framework"/>
+    <summary>Structural revision. Added correctness as a technical property (22 properties in total); replaced governance with provenance; moved observability to the technical dimension; introduced an explicit allocation criterion for the three dimensions; revised the functional matrix; refined the definitions of robustness, privacy, fairness, containment, accountability, and contestability; added related frameworks and the EU AI Act (Sections 2.1, 2.2 and 7.3); condensed Section 3 and reduced repetition.</summary>
+  </entry>
+  <entry>
+    <id>https://trustworthy-algorithms.com/framework#version-1.0</id>
+    <title>What makes algorithms trustworthy? Version 1.0</title>
+    <link href="https://trustworthy-algorithms.com/framework#version-history"/>
+    <published>2026-07-01T12:00:00Z</published>
+    <updated>2026-07-01T12:00:00Z</updated>
+    <category term="Framework"/>
+    <summary>Initial publication. Establishes the core 3-dimensional mapping and the 21 operational properties for trustworthy algorithms.</summary>
+  </entry>
+</feed>
