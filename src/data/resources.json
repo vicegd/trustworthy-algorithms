@@ -56,12 +56,6 @@
         "url": "https://github.com/HypothesisWorks/hypothesis",
         "kind": "Tool",
         "note": "Property-based testing for Python: generates inputs that try to break the properties a function should satisfy."
-      },
-      {
-        "name": "learnalgorithms.dev",
-        "url": "https://learnalgorithms.dev/",
-        "kind": "Course",
-        "note": "Open course on algorithm design and analysis, including correctness arguments and complexity."
       }
     ],
     "efficiency": [
@@ -378,12 +372,6 @@
         "url": "https://aiforgood.itu.int/",
         "kind": "Initiative",
         "note": "United Nations platform that connects AI projects with the Sustainable Development Goals."
-      },
-      {
-        "name": "algoritmoazul.com",
-        "url": "https://algoritmoazul.com/",
-        "kind": "Outreach",
-        "note": "Spanish-language outreach on how computing helps to study and protect the ocean."
       }
     ],
     "contestability": [

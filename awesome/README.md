@@ -59,7 +59,6 @@ The list is organized by the 23 properties, in three dimensions, of the framewor
 - [Dafny](https://github.com/dafny-lang/dafny) *(Tool)*: Programming language with a built-in verifier: specifications and proofs of correctness checked as you write the code.
 - [TLA+](https://lamport.azurewebsites.net/tla/tla.html) *(Tool)*: Specification language and model checker for concurrent and distributed algorithms.
 - [Hypothesis](https://github.com/HypothesisWorks/hypothesis) *(Tool)*: Property-based testing for Python: generates inputs that try to break the properties a function should satisfy.
-- [learnalgorithms.dev](https://learnalgorithms.dev/) *(Course)*: Open course on algorithm design and analysis, including correctness arguments and complexity.
 
 ### Efficiency
 
@@ -203,7 +202,6 @@ The list is organized by the 23 properties, in three dimensions, of the framewor
 
 - [Tackling Climate Change with Machine Learning](https://doi.org/10.1145/3485128) *(Paper)*: Rolnick et al. (2022): where machine learning can help to reduce emissions and adapt to climate change.
 - [AI for Good (ITU)](https://aiforgood.itu.int/) *(Initiative)*: United Nations platform that connects AI projects with the Sustainable Development Goals.
-- [algoritmoazul.com](https://algoritmoazul.com/) *(Outreach)*: Spanish-language outreach on how computing helps to study and protect the ocean.
 
 ### Contestability
 
