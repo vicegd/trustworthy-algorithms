@@ -1,0 +1,38 @@
+name: Propose recent reading
+
+# Once a month, looks in OpenAlex for recent papers on each property
+# (tools/readings-queries.json) and opens an issue with one checkbox per paper.
+# Ticking papers and closing the issue publishes them (readings-accept.yml).
+on:
+  schedule:
+    - cron: '13 7 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  propose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node tools/fetch-readings.mjs propose
+      - name: Remember the proposed papers
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/readings-seen.json
+          git diff --cached --quiet || (git commit -m "Recent reading: papers proposed" && git push)
+      - name: Open the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -s tools/readings-issue.md ]; then echo "Nothing new to propose."; exit 0; fi
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "Recent reading: $(date +'%B %Y')" \
+            --label readings --body-file tools/readings-issue.md || \
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "Recent reading: $(date +'%B %Y')" \
+            --body-file tools/readings-issue.md

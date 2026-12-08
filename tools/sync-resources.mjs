@@ -19,13 +19,19 @@ async function readme() {
 }
 
 export function parse(md) {
-  const out = {general: [], properties: {}};
+  const out = {general: [], properties: {}, incidents: [], venues: []};
   let target = null; // array the next items go to
   const unknown = [];
   for (const line of md.split('\n')) {
     const h2 = line.match(/^## (.+)$/);
     if (h2) {
-      target = /^frameworks/i.test(h2[1]) ? out.general : null;
+      target = /^frameworks/i.test(h2[1])
+        ? out.general
+        : /^incidents/i.test(h2[1])
+          ? out.incidents
+          : /^venues/i.test(h2[1])
+            ? out.venues
+            : null;
       continue;
     }
     const h3 = line.match(/^### (.+)$/);
@@ -37,14 +43,47 @@ export function parse(md) {
     }
     // - [Name](url) *(Kind)*: Note
     const m = line.match(/^- \[(.+?)\]\((\S+?)\)\s*\*\((.+?)\)\*:\s*(.+)$/);
-    if (m && target) target.push({name: m[1], url: m[2], kind: m[3], note: m[4].trim()});
+    if (m && target === out.incidents) {
+      // *(Incident, 2016)*: What happened. Properties: Fairness, Accountability.
+      const props = m[4].match(/^(.*?)\s*Properties:\s*(.+?)\.?\s*$/);
+      const slugs = props ? props[2].split(',').map((n) => slugByName[n.trim().toLowerCase()]).filter(Boolean) : [];
+      const year = (m[3].match(/\d{4}/) || [''])[0];
+      target.push({name: m[1], url: m[2], year, note: (props ? props[1] : m[4]).trim(), properties: slugs});
+    } else if (m && target) target.push({name: m[1], url: m[2], kind: m[3], note: m[4].trim()});
   }
   if (unknown.length) console.warn(`Sections that are not properties (ignored): ${unknown.join(', ')}`);
   return out;
 }
 
+/**
+ * Activity of the tools hosted on GitHub (stars, last push, archived), so that the
+ * list shows which ones are alive. Uses GITHUB_TOKEN when present (in Actions);
+ * a repository that cannot be read is simply left without this information.
+ */
+async function addGithubActivity(data) {
+  const all = [...data.general, ...Object.values(data.properties).flat()];
+  const headers = {Accept: 'application/vnd.github+json', 'User-Agent': 'trustworthy-algorithms.com'};
+  if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  let n = 0;
+  for (const r of all) {
+    const m = r.url.match(/^https:\/\/github\.com\/([\w.-]+)\/([\w.-]+?)(?:\.git)?\/?$/);
+    if (!m) continue;
+    try {
+      const res = await fetch(`https://api.github.com/repos/${m[1]}/${m[2]}`, {headers});
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const g = await res.json();
+      r.github = {stars: g.stargazers_count, pushed: g.pushed_at.slice(0, 10), archived: g.archived};
+      n += 1;
+    } catch (err) {
+      console.warn(`GitHub activity of ${m[1]}/${m[2]} not available (${err.message})`);
+    }
+  }
+  console.log(`GitHub activity: ${n} repositories`);
+}
+
 try {
   const data = parse(await readme());
+  await addGithubActivity(data);
   const count = data.general.length + Object.values(data.properties).reduce((n, l) => n + l.length, 0);
   if (count === 0) throw new Error('no resources found');
   fs.writeFileSync(OUT, JSON.stringify(data, null, 2) + '\n');

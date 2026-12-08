@@ -37,6 +37,13 @@ export default function Resources() {
                 ))}
             </p>
           ))}
+          {(resources.incidents?.length > 0 || resources.venues?.length > 0) && (
+            <p>
+              {resources.incidents?.length > 0 && <a href="#incidents">Incidents</a>}
+              {resources.incidents?.length > 0 && resources.venues?.length > 0 && ' · '}
+              {resources.venues?.length > 0 && <a href="#venues">Venues</a>}
+            </p>
+          )}
         </nav>
 
         <h2 className={styles.h2} id="general">
@@ -62,6 +69,28 @@ export default function Resources() {
               ))}
           </section>
         ))}
+
+        {resources.incidents?.length > 0 && (
+          <section>
+            <h2 className={styles.h2} id="incidents">
+              Incidents
+            </h2>
+            <p className={styles.lead}>
+              Real cases in which an algorithm failed people, with the properties that were missing.
+            </p>
+            <ResourceList items={[...resources.incidents].sort((a, b) => b.year.localeCompare(a.year))} showProperties />
+          </section>
+        )}
+
+        {resources.venues?.length > 0 && (
+          <section>
+            <h2 className={styles.h2} id="venues">
+              Venues
+            </h2>
+            <p className={styles.lead}>Conferences and journals where research on trustworthy algorithms is published.</p>
+            <ResourceList items={resources.venues} />
+          </section>
+        )}
       </main>
     </Layout>
   );

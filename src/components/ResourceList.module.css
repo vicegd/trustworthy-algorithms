@@ -36,3 +36,25 @@
   font-size: 0.92rem;
   color: var(--ifm-color-emphasis-800);
 }
+
+.activity {
+  display: inline-block;
+  margin-left: 0.6rem;
+  font-size: 0.8rem;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.warn {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  background: var(--ifm-color-warning-contrast-background);
+  color: var(--ifm-color-warning-contrast-foreground);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.props {
+  margin-top: 0.5rem;
+}

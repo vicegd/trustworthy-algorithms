@@ -24,8 +24,12 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
-      - name: Resources from the awesome list
+      - name: Resources from the awesome list (and activity of the tools on GitHub)
         run: node tools/sync-resources.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Works that cite the framework and the research (OpenAlex)
+        run: node tools/fetch-citations.mjs
       - name: Property definitions from the framework article
         run: node tools/extract-properties.mjs
       # Until trustworthy-algorithms.com points to GitHub Pages (static/CNAME exists),

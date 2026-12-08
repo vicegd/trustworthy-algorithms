@@ -5,6 +5,7 @@ import PostCard from './PostCard';
 import ResourceList from './ResourceList';
 import resources from '@site/src/data/resources.json';
 import details from '@site/src/data/property-details.json';
+import readings from '@site/src/data/readings.json';
 import {DIMENSIONS, properties, postsWith} from './siteData';
 import styles from './Pages.module.css';
 
@@ -14,6 +15,9 @@ export default function PropertyPage({slug}) {
   const dimension = DIMENSIONS.find((d) => d.name === p.dimension);
   const entries = postsWith(slug);
   const d = details[slug] || {};
+  const incidents = (resources.incidents || [])
+    .filter((i) => i.properties.includes(slug))
+    .sort((a, b) => b.year.localeCompare(a.year));
   return (
     <Layout title={`${p.name} · Properties`} description={p.question || `Articles about ${p.name}.`}>
       <main className={styles.narrow}>
@@ -59,6 +63,31 @@ export default function PropertyPage({slug}) {
                 <PostCard key={post.url} post={post} showKind />
               ))}
             </div>
+          </>
+        )}
+        {readings[slug]?.length > 0 && (
+          <>
+            <h2 className={styles.h2}>Recent reading</h2>
+            <p className={styles.lead}>Recently published papers on {p.name.toLowerCase()}, selected from OpenAlex.</p>
+            <ul className={styles.readings}>
+              {readings[slug].map((r) => (
+                <li key={r.doi}>
+                  <a href={`https://doi.org/${r.doi}`} target="_blank" rel="noopener noreferrer">
+                    {r.title}
+                  </a>
+                  <span className={styles.readingMeta}>{[r.authors, r.venue, r.year].filter(Boolean).join(' · ')}</span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+        {incidents.length > 0 && (
+          <>
+            <h2 className={styles.h2}>When it was missing</h2>
+            <p className={styles.lead}>
+              Real incidents in which this property failed. More in the <Link to="/resources#incidents">list of incidents</Link>.
+            </p>
+            <ResourceList items={incidents} showProperties />
           </>
         )}
         {resources.properties[slug]?.length > 0 && (
