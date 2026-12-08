@@ -193,6 +193,13 @@
   gap: 1.5rem;
 }
 
+/* Six latest summaries: two rows of three on desktop */
+@media (min-width: 997px) {
+  .posts {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
 @media (max-width: 640px) {
   .main {
     padding: 3rem 1.25rem;

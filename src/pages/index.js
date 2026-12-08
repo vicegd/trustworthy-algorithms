@@ -17,9 +17,13 @@ function FrameworkBand() {
           The framework: 23 properties in three dimensions
         </h2>
         <p className={styles.bandText}>
-          Each property answers one question about an algorithm. Every summary on this site is tagged with the
-          properties it illustrates.
+          Algorithms take part in decisions that matter, and trusting them takes more than good accuracy on a
+          benchmark. The framework breaks trust down into 23 properties, grouped in three dimensions: what can be
+          verified on the system itself, what depends on the people who operate or interact with it, and what is
+          judged against rights, legal norms and collective values. Each property answers one concrete question, so that trustworthiness can be designed, measured
+          and audited instead of simply assumed.
         </p>
+        <p className={styles.bandText}>Every research summary on this site is tagged with the properties it illustrates.</p>
       </div>
       <div className={styles.dims}>
         {DIMENSIONS.map((d) => {
@@ -42,7 +46,7 @@ function FrameworkBand() {
 }
 
 export default function Home() {
-  const research = posts.filter((p) => p.category === 'research').slice(0, 3);
+  const research = posts.filter((p) => p.category === 'research').slice(0, 6);
   return (
     <Layout
       title="What makes an algorithm worthy of trust?"
