@@ -1,6 +1,7 @@
 // Builds the README of the "awesome" list from src/data/resources.json, so that
 // the list on GitHub and the Resources page of the site never drift apart.
-// Usage: node tools/make-awesome-readme.mjs > awesome/README.md
+// Usage: node tools/make-awesome-readme.mjs > ../awesome-trustworthy-algorithms/README.md
+// (repository vicegd/awesome-trustworthy-algorithms)
 import fs from 'node:fs';
 
 const read = (p) => JSON.parse(fs.readFileSync(new URL(`../${p}`, import.meta.url)));
@@ -48,7 +49,7 @@ for (const d of DIMENSIONS) {
 out.push('');
 out.push('## Contributing');
 out.push('');
-out.push('Suggestions are welcome through an issue or a pull request. Each entry should be freely accessible or a recognized standard, actively maintained if it is a tool, and come with one sentence saying what it is useful for.');
+out.push('Suggestions are welcome through an issue or a pull request: see [CONTRIBUTING.md](CONTRIBUTING.md).');
 out.push('');
 out.push('## License');
 out.push('');
