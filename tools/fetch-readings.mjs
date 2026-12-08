@@ -41,6 +41,8 @@ async function propose() {
       'is_retracted:false',
       'type:article',
       'primary_location.source.type:journal|conference',
+      // Only "core" sources (CWTS selection of established journals and proceedings), to leave out low-quality venues
+      'primary_location.source.is_core:true',
     ].join(',');
     let results;
     try {
@@ -61,7 +63,7 @@ async function propose() {
       seen.add(s.doi.toLowerCase());
       const entry = {slug, ...s};
       lines.push(
-        `- [ ] **${properties[slug].name}:** [${s.title.replace(/[[\]]/g, '')}](https://doi.org/${s.doi}). ${s.authors}. *${s.venue}*, ${s.year}. <!-- reading ${JSON.stringify(entry)} -->`,
+        `- [ ] **${properties[slug].name}:** [${s.title.replace(/[[\]]/g, '')}](https://doi.org/${s.doi}). ${s.authors.replace(/\.$/, '')}. *${s.venue}*, ${s.year}. <!-- reading ${JSON.stringify(entry)} -->`,
       );
       n += 1;
     }
