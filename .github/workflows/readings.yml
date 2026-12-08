@@ -33,6 +33,6 @@ jobs:
         run: |
           if [ ! -s tools/readings-issue.md ]; then echo "Nothing new to propose."; exit 0; fi
           gh issue create --repo "$GITHUB_REPOSITORY" --title "Recent reading: $(date +'%B %Y')" \
-            --label readings --body-file tools/readings-issue.md || \
+            --label readings --assignee vicegd --body-file tools/readings-issue.md || \
           gh issue create --repo "$GITHUB_REPOSITORY" --title "Recent reading: $(date +'%B %Y')" \
-            --body-file tools/readings-issue.md
+            --assignee vicegd --body-file tools/readings-issue.md
