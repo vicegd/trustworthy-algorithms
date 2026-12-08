@@ -198,3 +198,10 @@
     padding: 3rem 1.25rem;
   }
 }
+
+@media (max-width: 996px) {
+  .card {
+    flex-basis: 100%;
+    max-width: 560px;
+  }
+}
