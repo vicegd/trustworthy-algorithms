@@ -5,6 +5,9 @@ on:
     branches:
       - main
   workflow_dispatch:
+  # Once a day, to pick up changes in the list of resources (vicegd/awesome-trustworthy-algorithms)
+  schedule:
+    - cron: '23 4 * * *'
 
 permissions:
   contents: write
@@ -21,6 +24,8 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      - name: Resources from the awesome list
+        run: node tools/sync-resources.mjs
       # Until trustworthy-algorithms.com points to GitHub Pages (static/CNAME exists),
       # the site is published as a preview at https://vicegd.github.io/trustworthy-algorithms/
       - name: Choose the address
