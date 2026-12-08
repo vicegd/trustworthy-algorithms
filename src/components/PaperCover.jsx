@@ -1,15 +1,38 @@
 import React from 'react';
+import Head from '@docusaurus/Head';
 import styles from './PaperCover.module.css';
 
 /**
  * A drawn "first page" of a published paper (venue, title, authors, year and
  * DOI), linking to it. It is not the publisher's page: it only gives the
  * summary a visual anchor next to the link.
+ *
+ * It also describes the paper in schema.org terms. The summary page is marked
+ * as being about the paper, not as the paper itself, so that search engines and
+ * Google Scholar keep pointing to the published version.
  */
 export default function PaperCover({title, authors, venue, year, doi, linkText}) {
   const href = `https://doi.org/${doi}`;
+  const paper = {
+    '@type': 'ScholarlyArticle',
+    headline: title,
+    author: authors.split(/,\s*|\s+and\s+/).filter(Boolean).map((name) => ({'@type': 'Person', name})),
+    datePublished: String(year),
+    isPartOf: {'@type': 'Periodical', name: venue},
+    identifier: {'@type': 'PropertyValue', propertyID: 'DOI', value: doi},
+    url: href,
+  };
+  const page = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    about: paper,
+    author: {'@type': 'Person', name: 'Vicente García Díaz', url: 'https://www.vicentegarciadiaz.com'},
+  };
   return (
     <div className={styles.wrap}>
+      <Head>
+        <script type="application/ld+json">{JSON.stringify(page)}</script>
+      </Head>
       <a className={styles.page} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${title} (${venue}, ${year})`}>
         <span className={styles.band}>
           <span className={styles.venue}>{venue}</span>

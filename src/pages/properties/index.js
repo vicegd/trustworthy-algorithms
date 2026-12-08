@@ -2,6 +2,7 @@ import React from 'react';
 import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
 import {DIMENSIONS, propertiesOf, postsWith} from '@site/src/components/siteData';
+import FrameworkMap from '@site/src/components/FrameworkMap';
 import styles from '@site/src/components/Pages.module.css';
 
 const COLORS = {Technical: 'var(--ta-dim-technical)', 'Socio-technical': 'var(--ta-dim-socio)', Social: 'var(--ta-dim-social)'};
@@ -17,6 +18,7 @@ export default function Properties() {
           <Link to="/framework">What makes algorithms trustworthy?</Link> Open a property to see the articles that
           illustrate it.
         </p>
+        <FrameworkMap />
         <div className={styles.dimGrid}>
           {DIMENSIONS.map((d) => {
             const props = propertiesOf(d.name);

@@ -1,0 +1,111 @@
+.figure {
+  margin: 0 auto 2.5rem;
+  max-width: 760px;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.band {
+  fill: none;
+  stroke: var(--dim-color);
+  stroke-width: 14;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+.spoke {
+  stroke: var(--dim-color);
+  stroke-width: 1.5;
+  opacity: 0.35;
+}
+
+.dot,
+.dotFilled {
+  stroke: var(--dim-color);
+  stroke-width: 2.5;
+  transition: r 0.15s ease;
+}
+
+.dot {
+  fill: var(--ifm-background-color);
+}
+
+.dotFilled {
+  fill: var(--dim-color);
+}
+
+.propLabel {
+  font-size: 17px;
+  font-weight: 600;
+  fill: var(--ifm-font-color-base);
+}
+
+.prop:hover .propLabel,
+.prop:focus .propLabel {
+  fill: var(--dim-color);
+  text-decoration: underline;
+}
+
+.prop:hover circle,
+.prop:focus circle {
+  r: 9;
+}
+
+.prop:hover .spoke,
+.prop:focus .spoke {
+  opacity: 1;
+}
+
+.dimLabel {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  fill: var(--dim-color);
+}
+
+.dimCount {
+  font-size: 14px;
+  fill: var(--ifm-color-emphasis-700);
+}
+
+.core {
+  fill: var(--ifm-color-primary);
+  fill-opacity: 0.08;
+  stroke: var(--ifm-color-primary);
+  stroke-width: 2;
+}
+
+.coreTitle {
+  font-size: 17px;
+  font-weight: 800;
+  fill: var(--ifm-color-primary);
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* On phones the names would be too small to read: the list below the map does the job. */
+@media (max-width: 640px) {
+  .figure {
+    display: none;
+  }
+}

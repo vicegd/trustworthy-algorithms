@@ -127,7 +127,10 @@ export default function pluginLocalSearch() {
         if (skip.has(route.replace(/\/$/, '')) || skip.has(route)) continue;
         const file = htmlFileFor(outDir, route);
         if (!file) continue;
-        const page = extractPage(fs.readFileSync(file, 'utf8'));
+        const html = fs.readFileSync(file, 'utf8');
+        // Unlisted pages (drafts) are marked noindex: keep them out of the search too.
+        if (/<meta[^>]+name="robots"[^>]+content="[^"]*noindex/i.test(html)) continue;
+        const page = extractPage(html);
         if (!page || !page.title) continue;
         index.push({t: page.title, u: route, s: page.sections});
       }

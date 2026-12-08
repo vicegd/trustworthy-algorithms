@@ -1,6 +1,7 @@
 // @ts-check
 import {themes as prismThemes} from 'prism-react-renderer';
 import pluginLocalSearch from './src/plugins/docusaurus-plugin-local-search.js';
+import pluginFeed from './src/plugins/docusaurus-plugin-feed.js';
 
 // Production address. To preview the site on GitHub Pages before the domain points
 // to it, the deploy workflow sets SITE_URL and BASE_URL (see .github/workflows/deploy.yml).
@@ -24,7 +25,7 @@ const config = {
     hooks: {onBrokenMarkdownLinks: 'throw'},
   },
   i18n: {defaultLocale: 'en', locales: ['en']},
-  plugins: [pluginLocalSearch],
+  plugins: [pluginLocalSearch, pluginFeed],
 
   presets: [
     [
@@ -77,6 +78,7 @@ const config = {
           '<nav class="la-footer-tech" aria-label="About the site">',
           `<a href="${BASE_URL}about">About</a>`,
           '<a href="https://github.com/vicegd/trustworthy-algorithms/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>',
+          `<a href="${BASE_URL}atom.xml">Atom feed</a>`,
           '</nav>',
           // The family of sites (same icon, one colour each), always in the same order
           `<nav class="fam-family" aria-label="Related sites"><a href="https://algorithmscourse.com/"><img src="${BASE_URL}img/family/algorithmscourse.svg" width="18" height="18" alt="">algorithmscourse.com</a><a href="https://learnalgorithms.dev/"><img src="${BASE_URL}img/family/learnalgorithms.svg" width="18" height="18" alt="">learnalgorithms.dev</a><a href="https://vicegd.github.io/algorithms/"><img src="${BASE_URL}img/family/algorithms.svg" width="18" height="18" alt="">vicegd.github.io/algorithms</a><a href="https://trustworthy-algorithms.com/" aria-current="page"><img src="${BASE_URL}img/family/trustworthy.svg" width="18" height="18" alt="">trustworthy-algorithms.com</a></nav>`,
@@ -94,8 +96,19 @@ const config = {
         '@type': 'WebSite',
         name: 'Trustworthy Algorithms',
         url: 'https://trustworthy-algorithms.com/',
-        author: {'@type': 'Person', name: 'Vicente García Díaz', url: 'https://www.vicentegarciadiaz.com'},
+        author: {
+          '@type': 'Person',
+          name: 'Vicente García Díaz',
+          url: 'https://www.vicentegarciadiaz.com',
+          affiliation: {'@type': 'CollegeOrUniversity', name: 'University of Oviedo', url: 'https://www.uniovi.es'},
+          sameAs: ['https://www.linkedin.com/in/vicegd', 'https://x.com/vicegd', 'https://github.com/vicegd'],
+        },
       }),
+    },
+    // Feed of research summaries and versions of the framework (src/plugins/docusaurus-plugin-feed.js)
+    {
+      tagName: 'link',
+      attributes: {rel: 'alternate', type: 'application/atom+xml', title: 'Trustworthy Algorithms', href: `${BASE_URL}atom.xml`},
     },
   ],
 };
