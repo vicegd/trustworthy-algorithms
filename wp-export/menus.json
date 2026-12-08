@@ -1,0 +1,64 @@
+[
+ {
+  "id": 6,
+  "date": "2026-05-04T14:46:37",
+  "date_gmt": "2026-05-04T14:46:37",
+  "guid": {
+   "rendered": "https://trustworthy-algorithms.com/navigation/"
+  },
+  "modified": "2026-05-04T14:46:37",
+  "modified_gmt": "2026-05-04T14:46:37",
+  "slug": "navigation",
+  "status": "publish",
+  "type": "wp_navigation",
+  "link": "https://trustworthy-algorithms.com/navigation/",
+  "title": {
+   "rendered": "Navegación"
+  },
+  "content": {
+   "rendered": "<ul class=\"wp-block-page-list\"><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://trustworthy-algorithms.com/about/\">About</a></li><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://trustworthy-algorithms.com/chronological-index-research/\">Chronological Index</a></li><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://trustworthy-algorithms.com/chronological-index-popular-science/\">Chronological Index (popular science)</a></li><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://trustworthy-algorithms.com/contact/\">Contact</a></li><li class=\"wp-block-pages-list__item\"><a class=\"wp-block-pages-list__item__link\" href=\"https://trustworthy-algorithms.com/what-makes-algorithms-trustworthy/\">What makes algorithms trustworthy?</a></li></ul>",
+   "protected": false
+  },
+  "template": "",
+  "_links": {
+   "self": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/navigation/6",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/navigation"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/types/wp_navigation"
+    }
+   ],
+   "version-history": [
+    {
+     "count": 0,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/navigation/6/revisions"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/media?parent=6"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ }
+]

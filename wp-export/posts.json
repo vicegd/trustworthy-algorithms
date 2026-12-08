@@ -1,0 +1,1231 @@
+[
+ {
+  "id": 346,
+  "date": "2026-12-05T12:59:31",
+  "date_gmt": "2026-12-05T12:59:31",
+  "guid": {
+   "rendered": "https://trustworthy-algorithms.com/learning-from-the-machine-why-ai-recommendations-demand-explanations-people-can-learn-from/"
+  },
+  "modified": "2026-12-05T12:59:31",
+  "modified_gmt": "2026-12-05T12:59:31",
+  "slug": "learning-from-the-machine-why-ai-recommendations-demand-explanations-people-can-learn-from",
+  "status": "publish",
+  "type": "post",
+  "link": "https://trustworthy-algorithms.com/learning-from-the-machine-why-ai-recommendations-demand-explanations-people-can-learn-from/",
+  "title": {
+   "rendered": "Learning from the machine: why AI recommendations demand explanations people can learn from"
+  },
+  "content": {
+   "rendered": "\n<h2 class=\"wp-block-heading\">The paper at a glance</h2>\n\n\n\n<ul class=\"wp-block-list\">\n<li><strong>Paper:</strong> <em>Monte Carlo Tree Search as a Tool for Self-Learning and Teaching People to Play Complete Information Board Games</em></li>\n\n<li><strong>Authors:</strong> Víctor Gonzalo-Cristóbal, Edward Rolando Núñez-Valdez, Vicente García-Díaz, Cristian González García, Alba Cotarelo, Alberto Gómez</li>\n\n<li><strong>Published in:</strong> Electronics, 10(21), 2609 (2021)</li>\n\n<li><strong>Properties:</strong> <a href=\"https://trustworthy-algorithms.com/tag/explainability/\">Explainability</a> <span style=\"opacity:.7\">(socio-technical)</span> · <a href=\"https://trustworthy-algorithms.com/tag/communication/\">Communication</a> <span style=\"opacity:.7\">(socio-technical)</span></li>\n\n<li><strong>Read it:</strong> <a href=\"https://doi.org/10.3390/electronics10212609\" target=\"_blank\" rel=\"noreferrer noopener\">DOI: 10.3390/electronics10212609</a> · Open access</li>\n</ul>\n\n\n\n<h2 class=\"wp-block-heading\">In one sentence</h2>\n\n\n\n<p class=\"wp-block-paragraph\">We built a tool that not only recommends moves in board games, but explains them so that people can learn from the algorithm.</p>\n\n\n\n<h2 class=\"wp-block-heading\">The problem</h2>\n\n\n\n<p class=\"wp-block-paragraph\">AI systems can make expert-level decisions, but the knowledge behind those decisions is rarely passed on to the people who use them. A system that only says “play this move” helps you win a game, but does not help you become a better player.</p>\n\n\n\n<p class=\"wp-block-paragraph\">If people are expected to understand and, eventually, question the recommendations of an algorithm, the algorithm has to show its reasons in a form they can follow.</p>\n\n\n\n<h2 class=\"wp-block-heading\">What we did</h2>\n\n\n\n<p class=\"wp-block-paragraph\">We developed a tool around a Monte Carlo Tree Search (MCTS) algorithm combined with neural networks that:</p>\n\n\n\n<ul class=\"wp-block-list\">\n<li>Displays the state of the game as a <strong>tree</strong> with all the moves available from the current position and their possible continuations.</li>\n\n<li>Lets users <strong>query</strong> all the information the algorithm has about each possible move.</li>\n\n<li>Produces a <strong>short textual explanation</strong> for the moves it recommends and for those it advises against.</li>\n</ul>\n\n\n\n<h2 class=\"wp-block-heading\">Main results</h2>\n\n\n\n<ul class=\"wp-block-list\">\n<li>We ran user tests in which participants used the tool, observing and assessing how they learned while using it.</li>\n\n<li>The paper reports how the explanations helped participants understand which moves to avoid and which to choose.</li>\n</ul>\n\n\n\n<h2 class=\"wp-block-heading\">Why it matters for trustworthy algorithms</h2>\n\n\n\n<p class=\"wp-block-paragraph\">This work illustrates <strong>explainability</strong>, giving people the reasons behind a recommendation, and <strong>communication</strong>, presenting those reasons in a way that non-experts can use. Board games are a safe setting to test an idea that matters far beyond games: people should be able to learn from algorithmic advice, not only follow it.</p>\n\n\n\n<p class=\"wp-block-paragraph\">See the <a href=\"https://trustworthy-algorithms.com/what-makes-algorithms-trustworthy/#socio-technical-dimension\">socio-technical dimension</a> in the core article.</p>\n\n\n\n<h2 class=\"wp-block-heading\">Read the full paper</h2>\n\n\n\n<p class=\"wp-block-paragraph\">The paper describes the tool, the way explanations are generated from the MCTS tree, and the user study.</p>\n\n\n\n<div class=\"wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex\">\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"https://doi.org/10.3390/electronics10212609\" target=\"_blank\" rel=\"noreferrer noopener\">Read the paper in Electronics</a></div>\n</div>\n\n\n\n<p class=\"wp-block-paragraph\"><em>This summary is a simplified, informal introduction. The published paper is the reference for methods, results and limitations.</em></p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>We built a tool that not only recommends moves in board games, but explains them so that people can learn from the algorithm.</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "comment_status": "open",
+  "ping_status": "open",
+  "sticky": false,
+  "template": "",
+  "format": "standard",
+  "meta": {
+   "footnotes": ""
+  },
+  "categories": [
+   14
+  ],
+  "tags": [
+   33,
+   34
+  ],
+  "class_list": [
+   "post-346",
+   "post",
+   "type-post",
+   "status-publish",
+   "format-standard",
+   "hentry",
+   "category-research",
+   "tag-communication",
+   "tag-explainability"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/posts/346",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/posts"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/types/post"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/comments?post=346"
+    }
+   ],
+   "version-history": [
+    {
+     "count": 0,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/posts/346/revisions"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/media?parent=346"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "category",
+     "embeddable": true,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/categories?post=346"
+    },
+    {
+     "taxonomy": "post_tag",
+     "embeddable": true,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/tags?post=346"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 345,
+  "date": "2026-12-05T12:59:31",
+  "date_gmt": "2026-12-05T12:59:31",
+  "guid": {
+   "rendered": "https://trustworthy-algorithms.com/clinical-language-models-why-benchmark-accuracy-is-not-readiness-for-clinical-use/"
+  },
+  "modified": "2026-12-05T12:59:31",
+  "modified_gmt": "2026-12-05T12:59:31",
+  "slug": "clinical-language-models-why-benchmark-accuracy-is-not-readiness-for-clinical-use",
+  "status": "publish",
+  "type": "post",
+  "link": "https://trustworthy-algorithms.com/clinical-language-models-why-benchmark-accuracy-is-not-readiness-for-clinical-use/",
+  "title": {
+   "rendered": "Clinical language models: why benchmark accuracy is not readiness for clinical use"
+  },
+  "content": {
+   "rendered": "\n<h2 class=\"wp-block-heading\">The paper at a glance</h2>\n\n\n\n<ul class=\"wp-block-list\">\n<li><strong>Paper:</strong> <em>A Technical Taxonomy and Evidence-Based Framework for Assessing Clinical Large Language Model Systems</em></li>\n\n<li><strong>Authors:</strong> Juan C. España-Lopera, Edward Rolando Núñez-Valdez, Vicente García-Díaz</li>\n\n<li><strong>Published in:</strong> 2nd International Conference on Federated Learning and Intelligent Computing Systems (FLICS 2026), 470–478</li>\n\n<li><strong>Properties:</strong> <a href=\"https://trustworthy-algorithms.com/tag/accountability/\">Accountability</a> <span style=\"opacity:.7\">(social)</span> · <a href=\"https://trustworthy-algorithms.com/tag/correctness/\">Correctness</a> <span style=\"opacity:.7\">(technical)</span></li>\n\n<li><strong>Read it:</strong> <a href=\"https://doi.org/10.1109/FLICS70075.2026.11621915\" target=\"_blank\" rel=\"noreferrer noopener\">DOI: 10.1109/FLICS70075.2026.11621915</a> · <a href=\"https://doi.org/10.5281/zenodo.20200290\" target=\"_blank\" rel=\"noreferrer noopener\">Supporting data on Zenodo</a></li>\n</ul>\n\n\n\n<h2 class=\"wp-block-heading\">In one sentence</h2>\n\n\n\n<p class=\"wp-block-paragraph\">We propose a taxonomy and a scoring framework to check whether clinical systems based on large language models report the evidence needed for safe clinical use, beyond benchmark accuracy.</p>\n\n\n\n<h2 class=\"wp-block-heading\">The problem</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Clinical decision support systems built on <strong>large language models (LLMs)</strong> are multiplying quickly. Many are presented with impressive benchmark scores.</p>\n\n\n\n<p class=\"wp-block-paragraph\">A high score on a benchmark, however, does not show that a system is ready for a hospital: it says little about validation with real patient data, about how the system reasons over a patient’s history, or about how its use is governed and traced.</p>\n\n\n\n<h2 class=\"wp-block-heading\">What we did</h2>\n\n\n\n<p class=\"wp-block-paragraph\">We proposed two complementary tools and applied them to the literature:</p>\n\n\n\n<ul class=\"wp-block-list\">\n<li>A <strong>four-level technical taxonomy</strong> that classifies clinical LLM systems by model type and architectural complexity.</li>\n\n<li>The <strong>Evidence-Based Capability Alignment Framework (E-CAF)</strong>, which scores how thoroughly each paper reports on six dimensions: clinical specialty grounding, time-series analysis, architectural complexity, real-world data validation, traceable governance and adaptive alignment.</li>\n\n<li>An inventory of 42 clinical LLM systems identified through a structured PubMed search, scored with E-CAF and published as open data.</li>\n</ul>\n\n\n\n<h2 class=\"wp-block-heading\">Main results</h2>\n\n\n\n<ul class=\"wp-block-list\">\n<li>General-purpose LLMs are common in the systems analyzed.</li>\n\n<li>They are rarely accompanied by evidence of the longitudinal reasoning or the governance needed for safe clinical use.</li>\n\n<li>The framework makes these gaps visible and can guide the design of more reliable clinical systems.</li>\n</ul>\n\n\n\n<h2 class=\"wp-block-heading\">Why it matters for trustworthy algorithms</h2>\n\n\n\n<p class=\"wp-block-paragraph\">This work is about assessing trustworthiness rather than building a single system. It asks for evidence of <strong>correctness</strong> in real conditions (validation with real-world data, not only benchmarks) and for traceable governance, a requirement of <strong>accountability</strong>.</p>\n\n\n\n<p class=\"wp-block-paragraph\">It applies the same idea that runs through this site: trust has to be justified by documented evidence for specific properties, not by a single accuracy number. See the <a href=\"https://trustworthy-algorithms.com/what-makes-algorithms-trustworthy/#technical-dimension\">technical dimension</a> and the <a href=\"https://trustworthy-algorithms.com/what-makes-algorithms-trustworthy/#social-dimension\">social dimension</a> in the core article.</p>\n\n\n\n<h2 class=\"wp-block-heading\">Read the full paper</h2>\n\n\n\n<p class=\"wp-block-paragraph\">The paper defines the taxonomy and each E-CAF dimension, explains the literature search, and discusses the gaps found in current clinical LLM systems.</p>\n\n\n\n<div class=\"wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex\">\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"https://doi.org/10.1109/FLICS70075.2026.11621915\" target=\"_blank\" rel=\"noreferrer noopener\">Read the paper in FLICS 2026</a></div>\n</div>\n\n\n\n<p class=\"wp-block-paragraph\"><em>This summary is a simplified, informal introduction. The published paper is the reference for methods, results and limitations.</em></p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>We propose a taxonomy and a scoring framework to check whether clinical systems based on large language models report the evidence needed for safe clinical use, beyond benchmark accuracy.</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "comment_status": "open",
+  "ping_status": "open",
+  "sticky": false,
+  "template": "",
+  "format": "standard",
+  "meta": {
+   "footnotes": ""
+  },
+  "categories": [
+   14
+  ],
+  "tags": [
+   22,
+   41
+  ],
+  "class_list": [
+   "post-345",
+   "post",
+   "type-post",
+   "status-publish",
+   "format-standard",
+   "hentry",
+   "category-research",
+   "tag-accountability",
+   "tag-correctness"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/posts/345",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/posts"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/types/post"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/comments?post=345"
+    }
+   ],
+   "version-history": [
+    {
+     "count": 0,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/posts/345/revisions"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/media?parent=345"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "category",
+     "embeddable": true,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/categories?post=345"
+    },
+    {
+     "taxonomy": "post_tag",
+     "embeddable": true,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/tags?post=345"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 344,
+  "date": "2026-12-05T12:59:31",
+  "date_gmt": "2026-12-05T12:59:31",
+  "guid": {
+   "rendered": "https://trustworthy-algorithms.com/explainable-alzheimers-diagnosis-why-clinical-ai-demands-explanations-that-stay-stable/"
+  },
+  "modified": "2026-12-05T12:59:31",
+  "modified_gmt": "2026-12-05T12:59:31",
+  "slug": "explainable-alzheimers-diagnosis-why-clinical-ai-demands-explanations-that-stay-stable",
+  "status": "publish",
+  "type": "post",
+  "link": "https://trustworthy-algorithms.com/explainable-alzheimers-diagnosis-why-clinical-ai-demands-explanations-that-stay-stable/",
+  "title": {
+   "rendered": "Explainable Alzheimer&#8217;s diagnosis: why clinical AI demands explanations that stay stable"
+  },
+  "content": {
+   "rendered": "\n<h2 class=\"wp-block-heading\">The paper at a glance</h2>\n\n\n\n<ul class=\"wp-block-list\">\n<li><strong>Paper:</strong> <em>Stability-Aware Explainable LSTM with Attention and TimeSHAP for Robust Early Alzheimer’s Disease Diagnosis under Noisy Conditions</em></li>\n\n<li><strong>Authors:</strong> Milad Jafari Barani, Vicente García-Díaz, Edward Rolando Núñez-Valdez</li>\n\n<li><strong>Published in:</strong> 2nd International Conference on Federated Learning and Intelligent Computing Systems (FLICS 2026), 317–325</li>\n\n<li><strong>Properties:</strong> <a href=\"https://trustworthy-algorithms.com/tag/explainability/\">Explainability</a> <span style=\"opacity:.7\">(socio-technical)</span> · <a href=\"https://trustworthy-algorithms.com/tag/robustness/\">Robustness</a> <span style=\"opacity:.7\">(technical)</span> · <a href=\"https://trustworthy-algorithms.com/tag/correctness/\">Correctness</a> <span style=\"opacity:.7\">(technical)</span></li>\n\n<li><strong>Read it:</strong> <a href=\"https://doi.org/10.1109/FLICS70075.2026.11621957\" target=\"_blank\" rel=\"noreferrer noopener\">DOI: 10.1109/FLICS70075.2026.11621957</a></li>\n</ul>\n\n\n\n<h2 class=\"wp-block-heading\">In one sentence</h2>\n\n\n\n<p class=\"wp-block-paragraph\">We propose a model for early Alzheimer’s diagnosis whose explanations stay stable when the input data are noisy, so that clinicians have a reason to rely on them.</p>\n\n\n\n<h2 class=\"wp-block-heading\">The problem</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Detecting Alzheimer’s disease early, at the stage of <strong>mild cognitive impairment</strong>, is when clinical decisions can still change the course of the disease. Deep learning models can reach high diagnostic accuracy, and explainable AI (XAI) methods can show which data drove each prediction.</p>\n\n\n\n<p class=\"wp-block-paragraph\">But an explanation is only useful if it is dependable. If a small perturbation in the input data changes the explanation, a doctor has little reason to act on it. Most work evaluates the accuracy of the model, not the stability of its explanations.</p>\n\n\n\n<h2 class=\"wp-block-heading\">What we did</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Starting from the question “can the explanations we generate remain stable under perturbation?”, we:</p>\n\n\n\n<ul class=\"wp-block-list\">\n<li>Built an <strong>attention-based LSTM</strong>, a neural network designed for sequences, to capture how the disease progresses over time.</li>\n\n<li>Kept a <strong>strict subject-level separation</strong> between training and evaluation data, so that information about the same patient cannot leak from one to the other.</li>\n\n<li>Examined the model with three complementary explanation methods: temporal attention, <strong>TimeSHAP</strong> and saliency maps.</li>\n\n<li>Evaluated clinical reliability separately from standard validation, by measuring how explanations behave under controlled noise.</li>\n</ul>\n\n\n\n<h2 class=\"wp-block-heading\">Main results</h2>\n\n\n\n<ul class=\"wp-block-list\">\n<li>The explanations remained stable when noise was added to the data.</li>\n\n<li>The classification performance of the model was competitive.</li>\n</ul>\n\n\n\n<h2 class=\"wp-block-heading\">Why it matters for trustworthy algorithms</h2>\n\n\n\n<p class=\"wp-block-paragraph\">This work connects two properties that are usually studied separately: <strong>explainability</strong>, giving clinicians a reason for each prediction, and <strong>robustness</strong>, applied here not only to the prediction but to the explanation itself. The careful separation of patients in the evaluation is a matter of <strong>correctness</strong>: without it, reported results can be overly optimistic.</p>\n\n\n\n<p class=\"wp-block-paragraph\">The general lesson is that an explanation is also an output of the system, and should be tested as carefully as the prediction. See the <a href=\"https://trustworthy-algorithms.com/what-makes-algorithms-trustworthy/#socio-technical-dimension\">socio-technical dimension</a> and the <a href=\"https://trustworthy-algorithms.com/what-makes-algorithms-trustworthy/#technical-dimension\">technical dimension</a> in the core article.</p>\n\n\n\n<h2 class=\"wp-block-heading\">Read the full paper</h2>\n\n\n\n<p class=\"wp-block-paragraph\">The paper describes the model, the three explanation methods, and how the stability of explanations was measured under noise.</p>\n\n\n\n<div class=\"wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex\">\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"https://doi.org/10.1109/FLICS70075.2026.11621957\" target=\"_blank\" rel=\"noreferrer noopener\">Read the paper in FLICS 2026</a></div>\n</div>\n\n\n\n<p class=\"wp-block-paragraph\"><em>This summary is a simplified, informal introduction. The published paper is the reference for methods, results and limitations.</em></p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>We propose a model for early Alzheimer’s diagnosis whose explanations stay stable when the input data are noisy, so that clinicians have a reason to rely on them.</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "comment_status": "open",
+  "ping_status": "open",
+  "sticky": false,
+  "template": "",
+  "format": "standard",
+  "meta": {
+   "footnotes": ""
+  },
+  "categories": [
+   14
+  ],
+  "tags": [
+   41,
+   34,
+   24
+  ],
+  "class_list": [
+   "post-344",
+   "post",
+   "type-post",
+   "status-publish",
+   "format-standard",
+   "hentry",
+   "category-research",
+   "tag-correctness",
+   "tag-explainability",
+   "tag-robustness"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/posts/344",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/posts"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/types/post"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/comments?post=344"
+    }
+   ],
+   "version-history": [
+    {
+     "count": 0,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/posts/344/revisions"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/media?parent=344"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "category",
+     "embeddable": true,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/categories?post=344"
+    },
+    {
+     "taxonomy": "post_tag",
+     "embeddable": true,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/tags?post=344"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 312,
+  "date": "2026-07-08T09:35:30",
+  "date_gmt": "2026-07-08T09:35:30",
+  "guid": {
+   "rendered": "https://trustworthy-algorithms.com/?p=312"
+  },
+  "modified": "2026-12-05T14:35:23",
+  "modified_gmt": "2026-12-05T14:35:23",
+  "slug": "beyond-complex-code-why-usability-is-vital-for-fleet-optimization",
+  "status": "publish",
+  "type": "post",
+  "link": "https://trustworthy-algorithms.com/beyond-complex-code-why-usability-is-vital-for-fleet-optimization/",
+  "title": {
+   "rendered": "Beyond complex code: why usability is vital for fleet optimization"
+  },
+  "content": {
+   "rendered": "\n<h2 class=\"wp-block-heading\">The paper at a glance</h2>\n\n\n\n<ul class=\"wp-block-list\">\n<li><strong>Paper:</strong> <em>An empirical evaluation of a domain-specific language for maintenance scheduling optimization</em></li>\n\n<li><strong>Authors:</strong> David Martínez-Castaño, Vicente García-Díaz, Edward Rolando Núñez-Valdez, Cristian González García, Alberto Gómez Gómez</li>\n\n<li><strong>Published in:</strong> Science of Computer Programming, 254, 103533 (2026)</li>\n\n<li><strong>Properties:</strong> <a href=\"https://trustworthy-algorithms.com/tag/correctness/\">Correctness</a> <span style=\"opacity:.7\">(technical)</span> · <a href=\"https://trustworthy-algorithms.com/tag/supervision/\">Supervision</a> <span style=\"opacity:.7\">(socio-technical)</span></li>\n\n<li><strong>Read it:</strong> <a href=\"https://doi.org/10.1016/j.scico.2026.103533\" target=\"_blank\" rel=\"noreferrer noopener\">DOI: 10.1016/j.scico.2026.103533</a> · Open access (CC BY 4.0)</li>\n</ul>\n\n\n\n<h2 class=\"wp-block-heading\">In one sentence</h2>\n\n\n\n<p class=\"wp-block-paragraph\">A small, readable language lets maintenance experts describe their fleet and constraints and obtain optimized schedules, with less effort than mainstream maintenance software.</p>\n\n\n\n<h2 class=\"wp-block-heading\">The problem</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Organizations that maintain large vehicle fleets often plan periodic maintenance with <strong>computerized maintenance management systems (CMMS)</strong>. These tools are known for low adoption: they rarely optimize schedules automatically and their interfaces are complex and repetitive.</p>\n\n\n\n<p class=\"wp-block-paragraph\">When there are real constraints, such as limited workshop capacity or dependencies between maintenance intervals, planners end up either servicing vehicles too early or postponing work beyond safe limits.</p>\n\n\n\n<h2 class=\"wp-block-heading\">What we did</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Following model-driven engineering principles, we built:</p>\n\n\n\n<ul class=\"wp-block-list\">\n<li>A <strong>domain-specific language (DSL)</strong>: a short, textual way of describing vehicles, maintenance tasks and constraints that domain experts can read and write.</li>\n\n<li>An optimizer based on <strong>Monte Carlo Tree Search</strong> that maximizes vehicle usage while minimizing the number of maintenance operations and respecting the constraints.</li>\n\n<li>An editor with real-time feedback and visual reports of the resulting schedules.</li>\n</ul>\n\n\n\n<h2 class=\"wp-block-heading\">Main results</h2>\n\n\n\n<ul class=\"wp-block-list\">\n<li>In usability tests, completing tasks with the DSL required less time, less mouse movement and fewer keystrokes than with widely used CMMS tools such as UpKeep, MaintainX and IBM Maximo.</li>\n\n<li>The DSL can express constraints, such as workshop capacity and interval dependencies, that the compared tools could not enforce.</li>\n</ul>\n\n\n\n<h2 class=\"wp-block-heading\">Why it matters for trustworthy algorithms</h2>\n\n\n\n<p class=\"wp-block-paragraph\">This work illustrates <strong>supervision</strong>: domain experts, not only programmers, can define, review and control their own maintenance requirements and understand what the optimizer produces, which is what makes their oversight effective. It also supports <strong>correctness</strong>, because constraints are stated explicitly and the generated schedules respect them.</p>\n\n\n\n<p class=\"wp-block-paragraph\">The broader lesson is that an algorithm is only trustworthy in practice if the people who depend on it can work with it. See the <a href=\"https://trustworthy-algorithms.com/what-makes-algorithms-trustworthy/#socio-technical-dimension\">socio-technical dimension</a> and the <a href=\"https://trustworthy-algorithms.com/what-makes-algorithms-trustworthy/#technical-dimension\">technical dimension</a> in the core article.</p>\n\n\n\n<h2 class=\"wp-block-heading\">Read the full paper</h2>\n\n\n\n<p class=\"wp-block-paragraph\">The paper presents the metamodel of the DSL, the optimization approach, and the detailed results of the usability study, including effort metrics and subjective ratings.</p>\n\n\n\n<div class=\"wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex\">\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"https://doi.org/10.1016/j.scico.2026.103533\" target=\"_blank\" rel=\"noreferrer noopener\">Read the paper in Science of Computer Programming</a></div>\n</div>\n\n\n\n<p class=\"wp-block-paragraph\"><em>This summary is a simplified, informal introduction. The published paper is the reference for methods, results and limitations.</em></p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>A small, readable language lets maintenance experts describe their fleet and constraints and obtain optimized schedules, with less effort than mainstream maintenance software.</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 315,
+  "comment_status": "closed",
+  "ping_status": "open",
+  "sticky": false,
+  "template": "",
+  "format": "standard",
+  "meta": {
+   "footnotes": ""
+  },
+  "categories": [
+   14
+  ],
+  "tags": [
+   41,
+   36
+  ],
+  "class_list": [
+   "post-312",
+   "post",
+   "type-post",
+   "status-publish",
+   "format-standard",
+   "has-post-thumbnail",
+   "hentry",
+   "category-research",
+   "tag-correctness",
+   "tag-supervision"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/posts/312",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/posts"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/types/post"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/comments?post=312"
+    }
+   ],
+   "version-history": [
+    {
+     "count": 6,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/posts/312/revisions"
+    }
+   ],
+   "predecessor-version": [
+    {
+     "id": 360,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/posts/312/revisions/360"
+    }
+   ],
+   "wp:featuredmedia": [
+    {
+     "embeddable": true,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/media/315"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/media?parent=312"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "category",
+     "embeddable": true,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/categories?post=312"
+    },
+    {
+     "taxonomy": "post_tag",
+     "embeddable": true,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/tags?post=312"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 220,
+  "date": "2026-06-25T17:23:47",
+  "date_gmt": "2026-06-25T17:23:47",
+  "guid": {
+   "rendered": "https://trustworthy-algorithms.com/?p=220"
+  },
+  "modified": "2026-12-05T12:59:30",
+  "modified_gmt": "2026-12-05T12:59:30",
+  "slug": "beyond-the-black-cloud-why-true-zero-trust-requires-dynamic-component-hardening",
+  "status": "publish",
+  "type": "post",
+  "link": "https://trustworthy-algorithms.com/beyond-the-black-cloud-why-true-zero-trust-requires-dynamic-component-hardening/",
+  "title": {
+   "rendered": "Beyond the black cloud: why true zero trust requires dynamic component hardening"
+  },
+  "content": {
+   "rendered": "\n<h2 class=\"wp-block-heading\">The paper at a glance</h2>\n\n\n\n<ul class=\"wp-block-list\">\n<li><strong>Paper:</strong> <em>SecureSDP: a novel software-defined perimeter implementation for enhanced network security and scalability</em></li>\n\n<li><strong>Authors:</strong> Antonio Paya, Vicente García-Díaz, Alberto Gómez</li>\n\n<li><strong>Published in:</strong> International Journal of Information Security, 23(4), 2793–2808 (2024)</li>\n\n<li><strong>Properties:</strong> <a href=\"https://trustworthy-algorithms.com/tag/security/\">Security</a> <span style=\"opacity:.7\">(technical)</span> · <a href=\"https://trustworthy-algorithms.com/tag/containment/\">Containment</a> <span style=\"opacity:.7\">(technical)</span> · <a href=\"https://trustworthy-algorithms.com/tag/resilience/\">Resilience</a> <span style=\"opacity:.7\">(technical)</span></li>\n\n<li><strong>Read it:</strong> <a href=\"https://doi.org/10.1007/s10207-024-00863-7\" target=\"_blank\" rel=\"noreferrer noopener\">DOI: 10.1007/s10207-024-00863-7</a></li>\n</ul>\n\n\n\n<h2 class=\"wp-block-heading\">In one sentence</h2>\n\n\n\n<p class=\"wp-block-paragraph\">SecureSDP extends software-defined perimeters so that each component of the network is hardened individually and the system scales without a single bottleneck.</p>\n\n\n\n<h2 class=\"wp-block-heading\">The problem</h2>\n\n\n\n<p class=\"wp-block-paragraph\">A <strong>software-defined perimeter (SDP)</strong> hides an organization&#8217;s services from the outside and grants access only after verifying who is connecting, an approach aligned with <strong>Zero Trust</strong> (never assume a connection is safe).</p>\n\n\n\n<p class=\"wp-block-paragraph\">Traditional SDPs focus on protecting the connections between components, but the components themselves, such as the controller and the hosts that accept connections, may still run on poorly secured systems. They also face scalability limits when a single controller must handle all authentication.</p>\n\n\n\n<h2 class=\"wp-block-heading\">What we did</h2>\n\n\n\n<p class=\"wp-block-paragraph\">We designed SecureSDP with two main additions:</p>\n\n\n\n<ul class=\"wp-block-list\">\n<li><strong>Dynamic hardening:</strong> through Egida, an orchestration tool with its own domain-specific language, the controller can apply or withdraw security controls on each host according to its current needs.</li>\n\n<li><strong>Bridge architecture:</strong> authentication work is distributed across several hierarchically organized controllers, reducing bottlenecks.</li>\n</ul>\n\n\n\n<h2 class=\"wp-block-heading\">Main results</h2>\n\n\n\n<ul class=\"wp-block-list\">\n<li>Hosts protected by SecureSDP obtained higher hardening scores in standard auditing tools such as Lynis and Chef InSpec.</li>\n\n<li>The bridge model improved scalability compared with a single central controller.</li>\n</ul>\n\n\n\n<h2 class=\"wp-block-heading\">Why it matters for trustworthy algorithms</h2>\n\n\n\n<p class=\"wp-block-paragraph\">This work illustrates <strong>security</strong> applied to every component, not only to the perimeter, and <strong>containment</strong>: hardening each host limits how far an attacker can go after a breach. Distributing authentication across controllers also improves <strong>resilience</strong>, since the system no longer depends on a single point of failure.</p>\n\n\n\n<p class=\"wp-block-paragraph\">See the <a href=\"https://trustworthy-algorithms.com/what-makes-algorithms-trustworthy/#technical-dimension\">technical dimension</a> in the core article.</p>\n\n\n\n<h2 class=\"wp-block-heading\">Read the full paper</h2>\n\n\n\n<p class=\"wp-block-paragraph\">The paper explains the bridge architecture, the integration of Egida, and the experiments with auditing tools.</p>\n\n\n\n<div class=\"wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex\">\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"https://doi.org/10.1007/s10207-024-00863-7\" target=\"_blank\" rel=\"noreferrer noopener\">Read the paper in the International Journal of Information Security</a></div>\n</div>\n\n\n\n<p class=\"wp-block-paragraph\"><em>This summary is a simplified, informal introduction. The published paper is the reference for methods, results and limitations.</em></p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>SecureSDP extends software-defined perimeters so that each component of the network is hardened individually and the system scales without a single bottleneck.</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "comment_status": "closed",
+  "ping_status": "open",
+  "sticky": false,
+  "template": "",
+  "format": "standard",
+  "meta": {
+   "footnotes": ""
+  },
+  "categories": [
+   14
+  ],
+  "tags": [
+   27,
+   30,
+   25
+  ],
+  "class_list": [
+   "post-220",
+   "post",
+   "type-post",
+   "status-publish",
+   "format-standard",
+   "hentry",
+   "category-research",
+   "tag-containment",
+   "tag-resilience",
+   "tag-security"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/posts/220",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/posts"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/types/post"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/comments?post=220"
+    }
+   ],
+   "version-history": [
+    {
+     "count": 2,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/posts/220/revisions"
+    }
+   ],
+   "predecessor-version": [
+    {
+     "id": 342,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/posts/220/revisions/342"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/media?parent=220"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "category",
+     "embeddable": true,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/categories?post=220"
+    },
+    {
+     "taxonomy": "post_tag",
+     "embeddable": true,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/tags?post=220"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 209,
+  "date": "2026-06-25T17:03:44",
+  "date_gmt": "2026-06-25T17:03:44",
+  "guid": {
+   "rendered": "https://trustworthy-algorithms.com/?p=209"
+  },
+  "modified": "2026-12-05T12:59:30",
+  "modified_gmt": "2026-12-05T12:59:30",
+  "slug": "the-end-of-implicit-trust-why-modern-networks-demand-continuous-algorithmic-verification",
+  "status": "publish",
+  "type": "post",
+  "link": "https://trustworthy-algorithms.com/the-end-of-implicit-trust-why-modern-networks-demand-continuous-algorithmic-verification/",
+  "title": {
+   "rendered": "The end of implicit trust: why modern networks demand continuous algorithmic verification"
+  },
+  "content": {
+   "rendered": "\n<h2 class=\"wp-block-heading\">The paper at a glance</h2>\n\n\n\n<ul class=\"wp-block-list\">\n<li><strong>Paper:</strong> <em>Enhancing software-defined perimeters with integrated identity solutions and threat detection for robust zero trust security</em></li>\n\n<li><strong>Authors:</strong> Antonio Paya, Vicente García-Díaz, Alberto Gómez</li>\n\n<li><strong>Published in:</strong> International Journal of Information Security, 24(4), 178 (2025)</li>\n\n<li><strong>Properties:</strong> <a href=\"https://trustworthy-algorithms.com/tag/security/\">Security</a> <span style=\"opacity:.7\">(technical)</span> · <a href=\"https://trustworthy-algorithms.com/tag/observability/\">Observability</a> <span style=\"opacity:.7\">(technical)</span> · <a href=\"https://trustworthy-algorithms.com/tag/resilience/\">Resilience</a> <span style=\"opacity:.7\">(technical)</span></li>\n\n<li><strong>Read it:</strong> <a href=\"https://doi.org/10.1007/s10207-025-01099-9\" target=\"_blank\" rel=\"noreferrer noopener\">DOI: 10.1007/s10207-025-01099-9</a></li>\n</ul>\n\n\n\n<h2 class=\"wp-block-heading\">In one sentence</h2>\n\n\n\n<p class=\"wp-block-paragraph\">We extend software-defined perimeters so that trust is checked continuously during a session, not only once at login.</p>\n\n\n\n<h2 class=\"wp-block-heading\">The problem</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Many networks follow an &#8220;authenticate and forget&#8221; model: once a user has logged in, the system trusts them for the rest of the session. A single stolen credential can then let an attacker move freely through the network.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Software-defined perimeters (SDP) improve on this, but they often depend on one central controller, which becomes a single point of failure, and they rarely watch what users do after they have been admitted.</p>\n\n\n\n<h2 class=\"wp-block-heading\">What we did</h2>\n\n\n\n<p class=\"wp-block-paragraph\">We proposed an enhanced SDP architecture that combines:</p>\n\n\n\n<ul class=\"wp-block-list\">\n<li><strong>Identity management at each host:</strong> using Keycloak, every host verifies credentials and enforces role-based access control by itself, instead of relying only on a central controller.</li>\n\n<li><strong>Continuous behavior monitoring:</strong> the Apollon intrusion detection system analyzes user and entity behavior during the session and can terminate connections that deviate from expected patterns.</li>\n\n<li><strong>Mutual authentication and service cloaking:</strong> mutual TLS and Single Packet Authorization ensure that client and server verify each other and that services stay invisible to unauthorized parties.</li>\n</ul>\n\n\n\n<h2 class=\"wp-block-heading\">Main results</h2>\n\n\n\n<ul class=\"wp-block-list\">\n<li>The paper evaluates the architecture on different network topologies and reports its performance and security behavior.</li>\n\n<li>The design removes the dependence on a single controller and adds detection after login, closing the &#8220;authenticate and forget&#8221; gap.</li>\n</ul>\n\n\n\n<h2 class=\"wp-block-heading\">Why it matters for trustworthy algorithms</h2>\n\n\n\n<p class=\"wp-block-paragraph\">This work illustrates <strong>security</strong> built into the architecture, <strong>observability</strong> in the form of continuous monitoring of what happens during a session, and <strong>resilience</strong>, since decentralized verification avoids a single point of failure.</p>\n\n\n\n<p class=\"wp-block-paragraph\">The general idea is that trust should be re-evaluated continuously, not granted once. See the <a href=\"https://trustworthy-algorithms.com/what-makes-algorithms-trustworthy/#technical-dimension\">technical dimension</a> in the core article.</p>\n\n\n\n<h2 class=\"wp-block-heading\">Read the full paper</h2>\n\n\n\n<p class=\"wp-block-paragraph\">The paper presents the architecture, the integration of identity management and behavior analytics, and the evaluation on several network topologies.</p>\n\n\n\n<div class=\"wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex\">\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"https://doi.org/10.1007/s10207-025-01099-9\" target=\"_blank\" rel=\"noreferrer noopener\">Read the paper in the International Journal of Information Security</a></div>\n</div>\n\n\n\n<p class=\"wp-block-paragraph\"><em>This summary is a simplified, informal introduction. The published paper is the reference for methods, results and limitations.</em></p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>We extend software-defined perimeters so that trust is checked continuously during a session, not only once at login.</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "comment_status": "closed",
+  "ping_status": "open",
+  "sticky": false,
+  "template": "",
+  "format": "standard",
+  "meta": {
+   "footnotes": ""
+  },
+  "categories": [
+   14
+  ],
+  "tags": [
+   20,
+   30,
+   25
+  ],
+  "class_list": [
+   "post-209",
+   "post",
+   "type-post",
+   "status-publish",
+   "format-standard",
+   "hentry",
+   "category-research",
+   "tag-observability",
+   "tag-resilience",
+   "tag-security"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/posts/209",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/posts"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/types/post"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/comments?post=209"
+    }
+   ],
+   "version-history": [
+    {
+     "count": 3,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/posts/209/revisions"
+    }
+   ],
+   "predecessor-version": [
+    {
+     "id": 341,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/posts/209/revisions/341"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/media?parent=209"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "category",
+     "embeddable": true,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/categories?post=209"
+    },
+    {
+     "taxonomy": "post_tag",
+     "embeddable": true,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/tags?post=209"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 180,
+  "date": "2026-06-23T06:18:28",
+  "date_gmt": "2026-06-23T06:18:28",
+  "guid": {
+   "rendered": "https://trustworthy-algorithms.com/?p=180"
+  },
+  "modified": "2026-12-05T12:59:30",
+  "modified_gmt": "2026-12-05T12:59:30",
+  "slug": "apollon-why-intrusion-detection-systems-demand-robust-and-secure-algorithms",
+  "status": "publish",
+  "type": "post",
+  "link": "https://trustworthy-algorithms.com/apollon-why-intrusion-detection-systems-demand-robust-and-secure-algorithms/",
+  "title": {
+   "rendered": "Apollon: why intrusion detection systems demand robust and secure algorithms"
+  },
+  "content": {
+   "rendered": "\n<h2 class=\"wp-block-heading\">The paper at a glance</h2>\n\n\n\n<ul class=\"wp-block-list\">\n<li><strong>Paper:</strong> <em>Apollon: A robust defense system against Adversarial Machine Learning attacks in Intrusion Detection Systems</em></li>\n\n<li><strong>Authors:</strong> Antonio Paya, Sergio Arroni, Vicente García-Díaz, Alberto Gómez</li>\n\n<li><strong>Published in:</strong> Computers &amp; Security, 136, 103546 (2024)</li>\n\n<li><strong>Properties:</strong> <a href=\"https://trustworthy-algorithms.com/tag/robustness/\">Robustness</a> <span style=\"opacity:.7\">(technical)</span> · <a href=\"https://trustworthy-algorithms.com/tag/security/\">Security</a> <span style=\"opacity:.7\">(technical)</span></li>\n\n<li><strong>Read it:</strong> <a href=\"https://doi.org/10.1016/j.cose.2023.103546\" target=\"_blank\" rel=\"noreferrer noopener\">DOI: 10.1016/j.cose.2023.103546</a></li>\n</ul>\n\n\n\n<h2 class=\"wp-block-heading\">In one sentence</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Apollon protects machine-learning intrusion detection systems against evasion attacks by changing, input by input, which classifier makes the decision.</p>\n\n\n\n<h2 class=\"wp-block-heading\">The problem</h2>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>Intrusion detection systems (IDS)</strong> monitor network traffic to spot attacks, and many of them now use machine learning. Attackers have learned to fight back with <strong>adversarial machine learning</strong>: they study how the detector behaves and craft traffic that is slightly modified so that it slips through undetected.</p>\n\n\n\n<p class=\"wp-block-paragraph\">A detector that always responds in the same way is a fixed target: once an attacker has learned it, the attacker can evade it.</p>\n\n\n\n<h2 class=\"wp-block-heading\">What we did</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Apollon introduces controlled uncertainty into the defense:</p>\n\n\n\n<ul class=\"wp-block-list\">\n<li>It relies on a <strong>diverse set of classifiers</strong> instead of a single model.</li>\n\n<li>For each network input, it uses <strong>Multi-Armed Bandits with Thompson sampling</strong>, a technique for choosing among options while learning from feedback, to select the classifier or combination of classifiers that will decide.</li>\n\n<li>Because the decision-maker keeps changing, it becomes much harder for an attacker to learn the system&#8217;s behavior and generate inputs that fool it.</li>\n</ul>\n\n\n\n<h2 class=\"wp-block-heading\">Main results</h2>\n\n\n\n<ul class=\"wp-block-list\">\n<li>Evaluated on recent intrusion detection datasets, Apollon kept a high detection performance in the presence of adversarial attacks.</li>\n\n<li>The paper reports its behavior against both white-box attacks (the attacker knows the models) and black-box attacks (the attacker only observes the outputs).</li>\n</ul>\n\n\n\n<h2 class=\"wp-block-heading\">Why it matters for trustworthy algorithms</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Apollon illustrates two properties of the technical dimension: <strong>robustness</strong>, keeping acceptable performance when inputs are deliberately manipulated, and <strong>security</strong>, resisting an adversary who tries to exploit the system.</p>\n\n\n\n<p class=\"wp-block-paragraph\">The broader point is that accuracy measured on clean data is not enough: an algorithm used in security must be evaluated against someone who is actively trying to defeat it. See the <a href=\"https://trustworthy-algorithms.com/what-makes-algorithms-trustworthy/#technical-dimension\">technical dimension</a> in the core article.</p>\n\n\n\n<h2 class=\"wp-block-heading\">Read the full paper</h2>\n\n\n\n<p class=\"wp-block-paragraph\">The paper describes the architecture of Apollon, how Thompson sampling selects classifiers, and the experiments against different attack scenarios.</p>\n\n\n\n<div class=\"wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex\">\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"https://doi.org/10.1016/j.cose.2023.103546\" target=\"_blank\" rel=\"noreferrer noopener\">Read the paper in Computers &amp; Security</a></div>\n</div>\n\n\n\n<p class=\"wp-block-paragraph\"><em>This summary is a simplified, informal introduction. The published paper is the reference for methods, results and limitations.</em></p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>Apollon protects machine-learning intrusion detection systems against evasion attacks by changing, input by input, which classifier makes the decision.</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "comment_status": "closed",
+  "ping_status": "open",
+  "sticky": false,
+  "template": "",
+  "format": "standard",
+  "meta": {
+   "footnotes": ""
+  },
+  "categories": [
+   14
+  ],
+  "tags": [
+   24,
+   25
+  ],
+  "class_list": [
+   "post-180",
+   "post",
+   "type-post",
+   "status-publish",
+   "format-standard",
+   "hentry",
+   "category-research",
+   "tag-robustness",
+   "tag-security"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/posts/180",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/posts"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/types/post"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/comments?post=180"
+    }
+   ],
+   "version-history": [
+    {
+     "count": 4,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/posts/180/revisions"
+    }
+   ],
+   "predecessor-version": [
+    {
+     "id": 340,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/posts/180/revisions/340"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/media?parent=180"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "category",
+     "embeddable": true,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/categories?post=180"
+    },
+    {
+     "taxonomy": "post_tag",
+     "embeddable": true,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/tags?post=180"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 148,
+  "date": "2026-06-22T08:43:17",
+  "date_gmt": "2026-06-22T08:43:17",
+  "guid": {
+   "rendered": "https://trustworthy-algorithms.com/?p=148"
+  },
+  "modified": "2026-12-05T12:59:30",
+  "modified_gmt": "2026-12-05T12:59:30",
+  "slug": "mcts-for-rectangle-packing-why-industrial-optimization-demands-interpretable-algorithms",
+  "status": "publish",
+  "type": "post",
+  "link": "https://trustworthy-algorithms.com/mcts-for-rectangle-packing-why-industrial-optimization-demands-interpretable-algorithms/",
+  "title": {
+   "rendered": "MCTS for rectangle packing: why industrial optimization demands interpretable algorithms"
+  },
+  "content": {
+   "rendered": "\n<h2 class=\"wp-block-heading\">The paper at a glance</h2>\n\n\n\n<ul class=\"wp-block-list\">\n<li><strong>Paper:</strong> <em>Interpretability of rectangle packing solutions with Monte Carlo tree search</em></li>\n\n<li><strong>Authors:</strong> Yeray Galán López, Cristian González García, Vicente García Díaz, Edward Rolando Núñez Valdez, Alberto Gómez Gómez</li>\n\n<li><strong>Published in:</strong> Journal of Heuristics, 30(3–4), 173–198 (2024)</li>\n\n<li><strong>Properties:</strong> <a href=\"https://trustworthy-algorithms.com/tag/interpretability/\">Interpretability</a> <span style=\"opacity:.7\">(socio-technical)</span> · <a href=\"https://trustworthy-algorithms.com/tag/observability/\">Observability</a> <span style=\"opacity:.7\">(technical)</span> · <a href=\"https://trustworthy-algorithms.com/tag/accountability/\">Accountability</a> <span style=\"opacity:.7\">(social)</span></li>\n\n<li><strong>Read it:</strong> <a href=\"https://doi.org/10.1007/s10732-024-09525-2\" target=\"_blank\" rel=\"noreferrer noopener\">DOI: 10.1007/s10732-024-09525-2</a></li>\n</ul>\n\n\n\n<h2 class=\"wp-block-heading\">In one sentence</h2>\n\n\n\n<p class=\"wp-block-paragraph\">We show that Monte Carlo Tree Search can solve rectangle packing problems with competitive quality while also explaining why each piece was placed where it was.</p>\n\n\n\n<h2 class=\"wp-block-heading\">The problem</h2>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>Rectangle packing</strong> means fitting a set of rectangles into a container while wasting as little space as possible, as when cutting parts from a sheet of material or loading goods. For large real-world instances, exact algorithms are too slow, so industry relies on approximate methods.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Many of these methods, especially those based on deep learning, give a good answer but no explanation. When an operator needs to know why one piece was prioritized over another, an opaque optimizer offers nothing to inspect.</p>\n\n\n\n<h2 class=\"wp-block-heading\">What we did</h2>\n\n\n\n<p class=\"wp-block-paragraph\">We proposed three approaches based on Monte Carlo Tree Search (MCTS), an algorithm that builds a tree of the options it has explored:</p>\n\n\n\n<ul class=\"wp-block-list\">\n<li><strong>MCTS on its own</strong>, applied directly to the packing problem.</li>\n\n<li><strong>MCTS combined with metaheuristics</strong>, to improve the quality of the solutions.</li>\n\n<li><strong>MCTS combined with deep learning models</strong>, to guide the search.</li>\n\n<li>In all three, the explored tree is kept, so that the decisions behind a solution can be traced and knowledge can be extracted from them.</li>\n</ul>\n\n\n\n<h2 class=\"wp-block-heading\">Main results</h2>\n\n\n\n<ul class=\"wp-block-list\">\n<li>On well-known benchmarks, the approaches match the quality of state-of-the-art methods, and are faster than some of them.</li>\n\n<li>Solutions come with an explanation: the tree shows which placements were evaluated, compared and discarded.</li>\n\n<li>The explored trees can be mined for rules of thumb that are useful to people and to other heuristics.</li>\n</ul>\n\n\n\n<h2 class=\"wp-block-heading\">Why it matters for trustworthy algorithms</h2>\n\n\n\n<p class=\"wp-block-paragraph\">This work illustrates <strong>interpretability</strong> by design: the structure of the algorithm itself can be read by an expert. Because the search can be inspected while and after it runs, it also supports <strong>observability</strong> and makes it possible to <strong>account</strong> for each decision.</p>\n\n\n\n<p class=\"wp-block-paragraph\">The main message is that good performance and auditability do not have to be traded off. See the <a href=\"https://trustworthy-algorithms.com/what-makes-algorithms-trustworthy/#socio-technical-dimension\">socio-technical dimension</a> and the <a href=\"https://trustworthy-algorithms.com/what-makes-algorithms-trustworthy/#social-dimension\">social dimension</a> in the core article.</p>\n\n\n\n<h2 class=\"wp-block-heading\">Read the full paper</h2>\n\n\n\n<p class=\"wp-block-paragraph\">The paper details how states and actions are formulated for packing, how the three approaches are combined, and how they compare with existing methods on standard benchmarks.</p>\n\n\n\n<div class=\"wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex\">\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"https://doi.org/10.1007/s10732-024-09525-2\" target=\"_blank\" rel=\"noreferrer noopener\">Read the paper in Journal of Heuristics</a></div>\n</div>\n\n\n\n<p class=\"wp-block-paragraph\"><em>This summary is a simplified, informal introduction. The published paper is the reference for methods, results and limitations.</em></p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>We show that Monte Carlo Tree Search can solve rectangle packing problems with competitive quality while also explaining why each piece was placed where it was.</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "comment_status": "closed",
+  "ping_status": "open",
+  "sticky": false,
+  "template": "",
+  "format": "standard",
+  "meta": {
+   "footnotes": ""
+  },
+  "categories": [
+   14
+  ],
+  "tags": [
+   22,
+   23,
+   20
+  ],
+  "class_list": [
+   "post-148",
+   "post",
+   "type-post",
+   "status-publish",
+   "format-standard",
+   "hentry",
+   "category-research",
+   "tag-accountability",
+   "tag-interpretability",
+   "tag-observability"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/posts/148",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/posts"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/types/post"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/comments?post=148"
+    }
+   ],
+   "version-history": [
+    {
+     "count": 7,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/posts/148/revisions"
+    }
+   ],
+   "predecessor-version": [
+    {
+     "id": 338,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/posts/148/revisions/338"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/media?parent=148"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "category",
+     "embeddable": true,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/categories?post=148"
+    },
+    {
+     "taxonomy": "post_tag",
+     "embeddable": true,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/tags?post=148"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 121,
+  "date": "2026-06-21T09:04:06",
+  "date_gmt": "2026-06-21T09:04:06",
+  "guid": {
+   "rendered": "https://trustworthy-algorithms.com/?p=121"
+  },
+  "modified": "2026-12-05T12:59:30",
+  "modified_gmt": "2026-12-05T12:59:30",
+  "slug": "the-student-who-tried-to-dodge-an-exam-at-mit-and-ended-up-creating-the-algorithm-that-compresses-the-internet",
+  "status": "publish",
+  "type": "post",
+  "link": "https://trustworthy-algorithms.com/the-student-who-tried-to-dodge-an-exam-at-mit-and-ended-up-creating-the-algorithm-that-compresses-the-internet/",
+  "title": {
+   "rendered": "The student who tried to dodge an exam at MIT and ended up creating the algorithm that compresses the Internet"
+  },
+  "content": {
+   "rendered": "\n<p class=\"wp-block-paragraph\">Every time you send a photo on WhatsApp, load a website, or play a song on your phone, there’s a mathematical idea from the early 1950s working silently deep inside your device. It was born from a desperate attempt by a student to avoid a university exam, and it ended up becoming one of the structural pillars of the digital age.</p>\n\n\n\n<p class=\"wp-block-paragraph\">It all began in the fall of 1951, in the classrooms of the Massachusetts Institute of Technology (MIT). Professor Robert Fano made his graduate students an unusual offer: they could either face the dreaded final exam in Information Theory, or skip it entirely if they managed to solve an open problem. The challenge was to find the most efficient possible way to encode information in binary.</p>\n\n\n\n<p class=\"wp-block-paragraph\">It was no small task. Fano himself had not managed to find the optimal solution, and neither had the legendary Claude Shannon, the father of information theory. Even so, David Huffman, a twenty‑something student, decided to give it a shot. He wasn’t driven by academic ambition, but by the simple desire to avoid taking that exam.</p>\n\n\n\n<p class=\"wp-block-paragraph\">For weeks he made no progress. Shortly before the deadline, frustrated and about to give up, he was ready to throw his notes away. And that’s when he saw it: a simple, elegant idea that turned out to be mathematically optimal. He was spared the exam, his method beat the one his own professors had proposed, and he had created an algorithm that, more than seventy years later, is still compressing the world.</p>\n\n\n\n<h2 class=\"wp-block-heading\">The “flat‑rate” problem of bits</h2>\n\n\n\n<p class=\"wp-block-paragraph\">To understand the magnitude of Huffman’s breakthrough, it’s enough to look at how we usually store text: we assume that every symbol takes up exactly the same space.</p>\n\n\n\n<p class=\"wp-block-paragraph\">In standard systems like traditional <strong>ASCII</strong>, each character gets a fixed block of bits (typically 8 bits, or 1 byte), no matter which one it is. The vowel “<strong>E</strong>”, which appears all the time, costs 8 bits; the consonant “<strong>W</strong>”, almost anecdotal in Spanish, also pays 8 bits.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Same storage price for symbols with radically different usage: a true flat‑rate for bits that becomes deeply inefficient once you scale up to massive databases or cloud servers. In the end, you consume more space, clog bandwidth, and push costs up.</p>\n\n\n\n<h2 class=\"wp-block-heading\">The CARRERA experiment: paying according to usage</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Let’s put some numbers on this waste with a word that feels very appropriate for these hectic times: <strong>CARRERA</strong> (Spanish for “race”).</p>\n\n\n\n<p class=\"wp-block-paragraph\">It has 7 characters. In a fixed‑length system (ASCII at 8 bits per character), the math is straightforward: 7 characters × 8 bits = 56 bits.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Now let’s apply Huffman’s way of looking at things and do a quick frequency audit:</p>\n\n\n\n<ul class=\"wp-block-list\">\n<li>C: 1 time</li>\n\n\n\n<li>E: 1 time</li>\n\n\n\n<li>A: 2 times</li>\n\n\n\n<li>R: 3 times</li>\n</ul>\n\n\n\n<p class=\"wp-block-paragraph\">There’s no single letter that completely dominates the message, but the traditional system ignores these differences entirely and charges the same resources to all of them.</p>\n\n\n\n<h2 class=\"wp-block-heading\">How to build the tree step by step</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Huffman attacked this problem by building a <strong>binary tree</strong> with a single, simple rule: always join the two least frequent symbols into the same branch.</p>\n\n\n\n<p class=\"wp-block-paragraph\">In the case of CARRERA (Spanish for “race”), the process works like this:</p>\n\n\n\n<ol start=\"1\" class=\"wp-block-list\">\n<li>We sort the letters by frequency, from the least repeated to the one that appears the most (in this case, <strong>R</strong>).</li>\n</ol>\n\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-full\"><img loading=\"lazy\" decoding=\"async\" width=\"860\" height=\"126\" src=\"https://trustworthy-algorithms.com/wp-content/uploads/2026/06/huffman1.png\" alt=\"Step 1 of building the Huffman tree for the word CARRERA\" class=\"wp-image-122\" srcset=\"https://trustworthy-algorithms.com/wp-content/uploads/2026/06/huffman1.png 860w, https://trustworthy-algorithms.com/wp-content/uploads/2026/06/huffman1-300x44.png 300w, https://trustworthy-algorithms.com/wp-content/uploads/2026/06/huffman1-768x113.png 768w\" sizes=\"auto, (max-width: 860px) 100vw, 860px\" /></figure>\n</div>\n\n\n<ol start=\"2\" class=\"wp-block-list\">\n<li>We take the two least frequent ones (<strong>C </strong>and <strong>E</strong>) and join them into a branch; their combined frequency becomes 2.</li>\n</ol>\n\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-full\"><img loading=\"lazy\" decoding=\"async\" width=\"611\" height=\"288\" src=\"https://trustworthy-algorithms.com/wp-content/uploads/2026/06/huffman2.png\" alt=\"Step 2 of building the Huffman tree for the word CARRERA\" class=\"wp-image-123\" srcset=\"https://trustworthy-algorithms.com/wp-content/uploads/2026/06/huffman2.png 611w, https://trustworthy-algorithms.com/wp-content/uploads/2026/06/huffman2-300x141.png 300w\" sizes=\"auto, (max-width: 611px) 100vw, 611px\" /></figure>\n</div>\n\n\n<ol start=\"3\" class=\"wp-block-list\">\n<li>We repeat the process, always grouping together the elements with the lowest frequency.</li>\n</ol>\n\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-full\"><img loading=\"lazy\" decoding=\"async\" width=\"628\" height=\"417\" src=\"https://trustworthy-algorithms.com/wp-content/uploads/2026/06/huffman3.png\" alt=\"Step 3 of building the Huffman tree for the word CARRERA\" class=\"wp-image-124\" srcset=\"https://trustworthy-algorithms.com/wp-content/uploads/2026/06/huffman3.png 628w, https://trustworthy-algorithms.com/wp-content/uploads/2026/06/huffman3-300x199.png 300w\" sizes=\"auto, (max-width: 628px) 100vw, 628px\" /></figure>\n</div>\n\n\n<ol start=\"4\" class=\"wp-block-list\">\n<li>…until there is only a single root node left that accounts for all 7 occurrences. </li>\n</ol>\n\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-full\"><img loading=\"lazy\" decoding=\"async\" width=\"671\" height=\"553\" src=\"https://trustworthy-algorithms.com/wp-content/uploads/2026/06/huffman4.png\" alt=\"Step 4 of building the Huffman tree for the word CARRERA\" class=\"wp-image-125\" srcset=\"https://trustworthy-algorithms.com/wp-content/uploads/2026/06/huffman4.png 671w, https://trustworthy-algorithms.com/wp-content/uploads/2026/06/huffman4-300x247.png 300w\" sizes=\"auto, (max-width: 671px) 100vw, 671px\" /></figure>\n</div>\n\n\n<p class=\"wp-block-paragraph\">Once we have the tree, we assign <strong>0</strong> when we go down a left branch and <strong>1</strong> when we go down a right branch, until we reach each letter.</p>\n\n\n\n<p class=\"wp-block-paragraph\">The result is a coding system where the most used letters get the shortest codes:</p>\n\n\n\n<ul class=\"wp-block-list\">\n<li>R: 0 (1 bit)</li>\n\n\n\n<li>A: 10 (2 bits)</li>\n\n\n\n<li>C: 110 (3 bits)</li>\n\n\n\n<li>E: 111 (3 bits)</li>\n</ul>\n\n\n\n<h2 class=\"wp-block-heading\">Counting the bits</h2>\n\n\n\n<p class=\"wp-block-paragraph\">If we translate&nbsp;<strong>CARRERA</strong>&nbsp;using these new codes, the numbers leave little room for doubt:</p>\n\n\n\n<ul class=\"wp-block-list\">\n<li>R: 3 times × 1 bit = 3 bits</li>\n\n\n\n<li>A: 2 times × 2 bits = 4 bits</li>\n\n\n\n<li>C: 1 time × 3 bits = 3 bits</li>\n\n\n\n<li>E: 1 time × 3 bits = 3 bits</li>\n</ul>\n\n\n\n<p class=\"wp-block-paragraph\">Adding them up (3 + 4 + 3 + 3), the total size drops to <strong>13 bits</strong>.</p>\n\n\n\n<p class=\"wp-block-paragraph\">We have gone from 56 down to 13 bits, saving 43 bits along the way: a reduction of almost <strong>77%</strong> in size for a single word.</p>\n\n\n\n<p class=\"wp-block-paragraph\">To be fair, most of that saving comes from a simpler fact: CARRERA only uses four different letters. A fixed-length code designed just for those four letters would need 2 bits each, 14 bits in total. Huffman’s code still wins, with 13, and its advantage grows the more unequal the frequencies are, as in real texts, images and sounds. There is also a small price to pay: the receiver needs to know the code table, which matters for very short messages but becomes negligible for large files.</p>\n\n\n\n<p class=\"wp-block-paragraph\">The remarkable part is that Huffman’s method is not just good: it is <strong>provably optimal</strong>. No other code that assigns a whole number of bits to each symbol, and that can be decoded without separators, can produce a shorter result for the same frequencies.</p>\n\n\n\n<h2 class=\"wp-block-heading\">The technical brilliance: a code without separators</h2>\n\n\n\n<p class=\"wp-block-paragraph\">This is where Huffman’s algorithm shows its elegance in computer architecture.</p>\n\n\n\n<p class=\"wp-block-paragraph\">It is a <strong>prefix code</strong>: the bit sequence for one letter is never the beginning of the code for another. For example, A’s <strong>10</strong> does not overlap with C’s <strong>110</strong>.</p>\n\n\n\n<p class=\"wp-block-paragraph\">This means you can read a long sequence of bits from left to right with no explicit separators and still reconstruct the original message unambiguously, which is critical in telecommunications and compression systems.</p>\n\n\n\n<h2 class=\"wp-block-heading\">An invisible engine in your pocket</h2>\n\n\n\n<p class=\"wp-block-paragraph\">The discovery of young David Huffman did not remain a mere academic curiosity of the 1950s. His algorithm is now a foundational piece of modern data compression: it is used in <strong>ZIP</strong> and <strong>gzip</strong> files (through the DEFLATE method that also compresses many web pages), in <strong>JPEG</strong> images, in <strong>MP3</strong> audio, and in the header compression of the HTTP/2 protocol that browsers use every day. Many video and voice standards rely on variable-length codes built on the same principle.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Every photo you upload, every document you attach, and a large share of the telemetry travelling across the network pass, in one way or another, through an idea that was born to avoid a final exam.</p>\n\n\n\n<p class=\"wp-block-paragraph\">It is tempting to think that the internet runs this smoothly only thanks to 5G networks, giant data centers, or faster solid‑state drives. However, beneath that hardware surface lies a layer of mathematical efficiency that keeps the network from collapsing under its own weight: Huffman did not build faster cables or more powerful processors; he simply made it so that we need to <strong>send less data</strong>.</p>\n\n\n\n<p class=\"wp-block-paragraph\">The internet does not operate at this scale just because we have more technological brute force, but because, seventy years ago, someone decided there was no point in wasting bits.</p>\n\n\n\n<h2 class=\"wp-block-heading\">Why this matters for trustworthy algorithms</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Huffman’s algorithm is also a small lesson in what makes an algorithm worthy of trust. It comes with a proof that it does what it promises (<em>correctness</em>: the code is optimal), its prefix property guarantees that every message is decoded without ambiguity, and it does all this with very few resources (<em>efficiency</em>). Seventy-five years later, we still rely on it not because it is fashionable, but because its guarantees have been verified again and again. You can read more about these properties in <a href=\"https://trustworthy-algorithms.com/what-makes-algorithms-trustworthy/\">What makes algorithms trustworthy?</a>.</p>\n\n\n\n<h2 class=\"wp-block-heading\">Further reading</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Huffman, D. A. (1952). A method for the construction of minimum-redundancy codes. <em>Proceedings of the IRE</em>, 40(9), 1098–1101. <a href=\"https://doi.org/10.1109/JRPROC.1952.273898\" target=\"_blank\" rel=\"noreferrer noopener\">https://doi.org/10.1109/JRPROC.1952.273898</a></p>\n\n\n\n<p class=\"wp-block-paragraph\"></p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>How a student trying to skip an exam in 1951 invented Huffman coding, the optimal and still ubiquitous way of not wasting bits.</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "comment_status": "closed",
+  "ping_status": "open",
+  "sticky": false,
+  "template": "",
+  "format": "standard",
+  "meta": {
+   "footnotes": ""
+  },
+  "categories": [
+   18
+  ],
+  "tags": [
+   41,
+   19
+  ],
+  "class_list": [
+   "post-121",
+   "post",
+   "type-post",
+   "status-publish",
+   "format-standard",
+   "hentry",
+   "category-popular-science",
+   "tag-correctness",
+   "tag-efficiency"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/posts/121",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/posts"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/types/post"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/comments?post=121"
+    }
+   ],
+   "version-history": [
+    {
+     "count": 2,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/posts/121/revisions"
+    }
+   ],
+   "predecessor-version": [
+    {
+     "id": 337,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/posts/121/revisions/337"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/media?parent=121"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "category",
+     "embeddable": true,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/categories?post=121"
+    },
+    {
+     "taxonomy": "post_tag",
+     "embeddable": true,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/tags?post=121"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 119,
+  "date": "2026-06-10T17:17:39",
+  "date_gmt": "2026-06-10T17:17:39",
+  "guid": {
+   "rendered": "https://trustworthy-algorithms.com/?p=119"
+  },
+  "modified": "2026-12-05T14:17:57",
+  "modified_gmt": "2026-12-05T14:17:57",
+  "slug": "jgraphs-why-interpretable-ai-demands-algorithmic-observability-tools",
+  "status": "publish",
+  "type": "post",
+  "link": "https://trustworthy-algorithms.com/jgraphs-why-interpretable-ai-demands-algorithmic-observability-tools/",
+  "title": {
+   "rendered": "JGraphs: why interpretable AI demands algorithmic observability tools"
+  },
+  "content": {
+   "rendered": "\n<h2 class=\"wp-block-heading\">The paper at a glance</h2>\n\n\n\n<ul class=\"wp-block-list\">\n<li><strong>Paper:</strong> <em>JGraphs: A Toolset to Work with Monte-Carlo Tree Search-Based Algorithms</em></li>\n\n<li><strong>Authors:</strong> Vicente García-Díaz, Edward Rolando Núñez-Valdez, Cristian González García, Alberto Gómez-Gómez, Rubén González Crespo</li>\n\n<li><strong>Published in:</strong> International Journal of Uncertainty, Fuzziness and Knowledge-Based Systems, 28(Supp02), 1–22 (2020)</li>\n\n<li><strong>Properties:</strong> <a href=\"https://trustworthy-algorithms.com/tag/observability/\">Observability</a> <span style=\"opacity:.7\">(technical)</span> · <a href=\"https://trustworthy-algorithms.com/tag/correctness/\">Correctness</a> <span style=\"opacity:.7\">(technical)</span> · <a href=\"https://trustworthy-algorithms.com/tag/interpretability/\">Interpretability</a> <span style=\"opacity:.7\">(socio-technical)</span></li>\n\n<li><strong>Read it:</strong> <a href=\"https://doi.org/10.1142/S0218488520400115\" target=\"_blank\" rel=\"noreferrer noopener\">DOI: 10.1142/S0218488520400115</a> · <a href=\"https://github.com/vicegd/jgraphs\" target=\"_blank\" rel=\"noreferrer noopener\">Source code on GitHub</a></li>\n</ul>\n\n\n\n<h2 class=\"wp-block-heading\">In one sentence</h2>\n\n\n\n<p class=\"wp-block-paragraph\">JGraphs is an open-source Java toolset that makes algorithms based on Monte Carlo Tree Search easier to build, inspect step by step, and reproduce.</p>\n\n\n\n<h2 class=\"wp-block-heading\">The problem</h2>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>Monte Carlo Tree Search (MCTS)</strong> is a family of algorithms that decide what to do by simulating many possible futures and gradually building a tree with the most promising options. It is behind game-playing programs and many optimization methods, and its tree can, in principle, be read by a person.</p>\n\n\n\n<p class=\"wp-block-paragraph\">In practice, however, researchers often implement MCTS from scratch, inspect its internal tree with ad hoc print statements, and find it hard to repeat someone else&#8217;s experiment exactly. An algorithm that is interpretable on paper becomes opaque when the tools around it are.</p>\n\n\n\n<h2 class=\"wp-block-heading\">What we did</h2>\n\n\n\n<p class=\"wp-block-paragraph\">We built a reusable toolset so that researchers do not have to reinvent the wheel each time they work with MCTS. Its main features are:</p>\n\n\n\n<ul class=\"wp-block-list\">\n<li><strong>Step-by-step tracing:</strong> the search can be paused and followed node by node to see which options are being explored and why.</li>\n\n<li><strong>Visualization:</strong> search trees are exported as diagrams (with Graphviz) so that they can be inspected visually.</li>\n\n<li><strong>Saving and reloading runs:</strong> the state of an execution can be stored (as JSON) and loaded again, so that other researchers can repeat and check an experiment.</li>\n\n<li><strong>Extensibility:</strong> new problems and MCTS variants can be added on top of the framework.</li>\n</ul>\n\n\n\n<h2 class=\"wp-block-heading\">Main results</h2>\n\n\n\n<ul class=\"wp-block-list\">\n<li>A working, openly available framework for developing and testing MCTS-based applications.</li>\n\n<li>A practical way to reuse and re-run experiments carried out by others, instead of re-implementing them.</li>\n</ul>\n\n\n\n<h2 class=\"wp-block-heading\">Why it matters for trustworthy algorithms</h2>\n\n\n\n<p class=\"wp-block-paragraph\">JGraphs is about <strong>observability</strong>: making the internal state of an algorithm visible while it runs. It also supports <strong>correctness</strong>, in the sense of reproducible results, and makes the reasoning of MCTS easier to <strong>interpret</strong>.</p>\n\n\n\n<p class=\"wp-block-paragraph\">The lesson is simple: trust is not only built into the algorithm, but also into the tools used to develop, debug and audit it. See the <a href=\"https://trustworthy-algorithms.com/what-makes-algorithms-trustworthy/#technical-dimension\">technical dimension</a> in the core article for the full definitions.</p>\n\n\n\n<h2 class=\"wp-block-heading\">Read the full paper</h2>\n\n\n\n<p class=\"wp-block-paragraph\">The paper describes the architecture of the toolset, its tracing and persistence subsystems, and how to extend it for new MCTS-based applications.</p>\n\n\n\n<div class=\"wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex\">\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"https://doi.org/10.1142/S0218488520400115\" target=\"_blank\" rel=\"noreferrer noopener\">Read the paper in IJUFKS</a></div>\n</div>\n\n\n\n<p class=\"wp-block-paragraph\"><em>This summary is a simplified, informal introduction. The published paper is the reference for methods, results and limitations.</em></p>\n",
+   "protected": false
+  },
+  "excerpt": {
+   "rendered": "<p>JGraphs is an open-source Java toolset that makes algorithms based on Monte Carlo Tree Search easier to build, inspect step by step, and reproduce.</p>\n",
+   "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "comment_status": "closed",
+  "ping_status": "open",
+  "sticky": false,
+  "template": "",
+  "format": "standard",
+  "meta": {
+   "footnotes": ""
+  },
+  "categories": [
+   14
+  ],
+  "tags": [
+   41,
+   23,
+   20
+  ],
+  "class_list": [
+   "post-119",
+   "post",
+   "type-post",
+   "status-publish",
+   "format-standard",
+   "hentry",
+   "category-research",
+   "tag-correctness",
+   "tag-interpretability",
+   "tag-observability"
+  ],
+  "_links": {
+   "self": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/posts/119",
+     "targetHints": {
+      "allow": [
+       "GET"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/posts"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/types/post"
+    }
+   ],
+   "author": [
+    {
+     "embeddable": true,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/users/1"
+    }
+   ],
+   "replies": [
+    {
+     "embeddable": true,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/comments?post=119"
+    }
+   ],
+   "version-history": [
+    {
+     "count": 6,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/posts/119/revisions"
+    }
+   ],
+   "predecessor-version": [
+    {
+     "id": 354,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/posts/119/revisions/354"
+    }
+   ],
+   "wp:attachment": [
+    {
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/media?parent=119"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "category",
+     "embeddable": true,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/categories?post=119"
+    },
+    {
+     "taxonomy": "post_tag",
+     "embeddable": true,
+     "href": "https://trustworthy-algorithms.com/wp-json/wp/v2/tags?post=119"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ }
+]
