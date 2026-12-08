@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunktrustworthy_algorithms=globalThis.webpackChunktrustworthy_algorithms||[]).push([[861],{9723(t,r,s){s.r(r),s.d(r,{default:()=>i});s(6540);var u=s(9056),h=s(4848);function i(){return(0,h.jsx)(u.A,{slug:"reversibility"})}}}]);
