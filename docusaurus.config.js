@@ -102,7 +102,7 @@ const config = {
           name: 'Vicente García Díaz',
           url: 'https://www.vicentegarciadiaz.com',
           affiliation: {'@type': 'CollegeOrUniversity', name: 'University of Oviedo', url: 'https://www.uniovi.es'},
-          sameAs: ['https://www.linkedin.com/in/vicegd', 'https://x.com/vicegd', 'https://github.com/vicegd'],
+          sameAs: ['https://orcid.org/0000-0003-2037-8548', 'https://www.linkedin.com/in/vicegd', 'https://x.com/vicegd', 'https://github.com/vicegd'],
         },
       }),
     },
