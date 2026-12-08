@@ -26,7 +26,6 @@ export const DIMENSIONS = [
 
 export const SECTIONS = {
   research: {label: 'Research', to: '/research', kind: 'Research summary'},
-  'popular-science': {label: 'Popular science', to: '/popular-science', kind: 'Popular science'},
 };
 
 /** Properties of one dimension, in the order of the framework's reference table. */

@@ -43,7 +43,6 @@ function FrameworkBand() {
 
 export default function Home() {
   const research = posts.filter((p) => p.category === 'research').slice(0, 3);
-  const popular = posts.filter((p) => p.category === 'popular-science').slice(0, 3);
   return (
     <Layout
       title="What makes an algorithm worthy of trust?"
@@ -80,20 +79,6 @@ export default function Home() {
         </section>
 
         <FrameworkBand />
-
-        {popular.length > 0 && (
-          <section className={styles.part}>
-            <div className={styles.partHead}>
-              <h2 className={styles.partTitle}>Popular science</h2>
-              <Link to="/popular-science">All articles →</Link>
-            </div>
-            <div className={styles.posts}>
-              {popular.map((p) => (
-                <PostCard key={p.url} post={p} />
-              ))}
-            </div>
-          </section>
-        )}
       </main>
     </Layout>
   );

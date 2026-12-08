@@ -116,20 +116,6 @@
     "image": null
   },
   {
-    "url": "/popular-science/huffman-coding",
-    "slug": "the-student-who-tried-to-dodge-an-exam-at-mit-and-ended-up-creating-the-algorithm-that-compresses-the-internet",
-    "title": "The student who tried to dodge an exam at MIT and ended up creating the algorithm that compresses the Internet",
-    "date": "2026-06-21",
-    "updated": "2026-12-05",
-    "category": "popular-science",
-    "properties": [
-      "correctness",
-      "efficiency"
-    ],
-    "excerpt": "How a student trying to skip an exam in 1951 invented Huffman coding, the optimal and still ubiquitous way of not wasting bits.",
-    "image": null
-  },
-  {
     "url": "/research/jgraphs",
     "slug": "jgraphs-why-interpretable-ai-demands-algorithmic-observability-tools",
     "title": "JGraphs: why interpretable AI demands algorithmic observability tools",

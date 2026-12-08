@@ -4,7 +4,7 @@ import {PropChips} from './PropChip';
 import {SECTIONS, formatDate} from './siteData';
 import styles from './PostCard.module.css';
 
-/** Summary of a research or popular science article, for lists. */
+/** Summary of a research article, for lists. */
 export default function PostCard({post, showKind = false}) {
   return (
     <article className={styles.card}>

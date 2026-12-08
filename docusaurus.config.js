@@ -1,5 +1,6 @@
 // @ts-check
 import {themes as prismThemes} from 'prism-react-renderer';
+import pluginLocalSearch from './src/plugins/docusaurus-plugin-local-search.js';
 
 // Production address. To preview the site on GitHub Pages before the domain points
 // to it, the deploy workflow sets SITE_URL and BASE_URL (see .github/workflows/deploy.yml).
@@ -23,6 +24,7 @@ const config = {
     hooks: {onBrokenMarkdownLinks: 'throw'},
   },
   i18n: {defaultLocale: 'en', locales: ['en']},
+  plugins: [pluginLocalSearch],
 
   presets: [
     [
@@ -51,7 +53,7 @@ const config = {
           {to: '/framework', label: 'Framework', position: 'left'},
           {to: '/properties', label: 'Properties', position: 'left'},
           {to: '/research', label: 'Research', position: 'left'},
-          {to: '/popular-science', label: 'Popular science', position: 'left'},
+          {type: 'search', position: 'right'},
           {
             type: 'html',
             position: 'right',
