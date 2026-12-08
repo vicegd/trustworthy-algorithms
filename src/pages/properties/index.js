@@ -18,6 +18,10 @@ export default function Properties() {
           <Link to="/framework">What makes algorithms trustworthy?</Link> Open a property to see the articles that
           illustrate it.
         </p>
+        <p className={styles.lead}>
+          To apply the framework, use the <Link to="/checklist">self-assessment checklist</Link> or download{' '}
+          <Link to="/framework-data">the framework as data</Link> (JSON and CSV).
+        </p>
         <FrameworkMap />
         <div className={styles.dimGrid}>
           {DIMENSIONS.map((d) => {

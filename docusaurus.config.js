@@ -2,6 +2,7 @@
 import {themes as prismThemes} from 'prism-react-renderer';
 import pluginLocalSearch from './src/plugins/docusaurus-plugin-local-search.js';
 import pluginFeed from './src/plugins/docusaurus-plugin-feed.js';
+import pluginFrameworkData from './src/plugins/docusaurus-plugin-framework-data.js';
 
 // Production address. To preview the site on GitHub Pages before the domain points
 // to it, the deploy workflow sets SITE_URL and BASE_URL (see .github/workflows/deploy.yml).
@@ -25,7 +26,7 @@ const config = {
     hooks: {onBrokenMarkdownLinks: 'throw'},
   },
   i18n: {defaultLocale: 'en', locales: ['en']},
-  plugins: [pluginLocalSearch, pluginFeed],
+  plugins: [pluginLocalSearch, pluginFeed, pluginFrameworkData],
 
   presets: [
     [
