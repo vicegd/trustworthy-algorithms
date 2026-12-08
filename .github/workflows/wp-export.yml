@@ -1,0 +1,24 @@
+name: Export WordPress content (one-off migration)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [wp-import]
+    paths: [tools/wp_export.py, .github/workflows/wp-export.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/wp_export.py
+      - name: Commit the export
+        run: |
+          git config user.name "Vicente García Díaz"
+          git config user.email "vicegd@gmail.com"
+          git add wp-export
+          git commit -m "Export of the WordPress site (posts, pages, taxonomies, media)" || echo "nothing new"
+          git push
