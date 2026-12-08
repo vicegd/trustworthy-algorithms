@@ -1,0 +1,61 @@
+---
+title: "JGraphs: why interpretable AI demands algorithmic observability tools"
+description: "JGraphs is an open-source Java toolset that makes algorithms based on Monte Carlo Tree Search easier to build, inspect step by step, and reproduce."
+date: 2026-06-10
+last_update:
+  date: 2026-12-05
+category: research
+properties: ["correctness", "interpretability", "observability"]
+hide_table_of_contents: true
+wrapperClassName: post-page
+---
+
+import PostHeader from '@site/src/components/PostHeader';
+
+<PostHeader url="/research/jgraphs" />
+
+## The paper at a glance
+
+- **Paper:** *JGraphs: A Toolset to Work with Monte-Carlo Tree Search-Based Algorithms*
+- **Authors:** Vicente García-Díaz, Edward Rolando Núñez-Valdez, Cristian González García, Alberto Gómez-Gómez, Rubén González Crespo
+- **Published in:** International Journal of Uncertainty, Fuzziness and Knowledge-Based Systems, 28(Supp02), 1–22 (2020)
+- **Properties:** [Observability](/properties/observability) · [Correctness](/properties/correctness) · [Interpretability](/properties/interpretability)
+- **Read it:** [DOI: 10.1142/S0218488520400115](https://doi.org/10.1142/S0218488520400115) · [Source code on GitHub](https://github.com/vicegd/jgraphs)
+
+## In one sentence
+
+JGraphs is an open-source Java toolset that makes algorithms based on Monte Carlo Tree Search easier to build, inspect step by step, and reproduce.
+
+## The problem
+
+**Monte Carlo Tree Search (MCTS)** is a family of algorithms that decide what to do by simulating many possible futures and gradually building a tree with the most promising options. It is behind game-playing programs and many optimization methods, and its tree can, in principle, be read by a person.
+
+In practice, however, researchers often implement MCTS from scratch, inspect its internal tree with ad hoc print statements, and find it hard to repeat someone else’s experiment exactly. An algorithm that is interpretable on paper becomes opaque when the tools around it are.
+
+## What we did
+
+We built a reusable toolset so that researchers do not have to reinvent the wheel each time they work with MCTS. Its main features are:
+
+- **Step-by-step tracing:** the search can be paused and followed node by node to see which options are being explored and why.
+- **Visualization:** search trees are exported as diagrams (with Graphviz) so that they can be inspected visually.
+- **Saving and reloading runs:** the state of an execution can be stored (as JSON) and loaded again, so that other researchers can repeat and check an experiment.
+- **Extensibility:** new problems and MCTS variants can be added on top of the framework.
+
+## Main results
+
+- A working, openly available framework for developing and testing MCTS-based applications.
+- A practical way to reuse and re-run experiments carried out by others, instead of re-implementing them.
+
+## Why it matters for trustworthy algorithms
+
+JGraphs is about **observability**: making the internal state of an algorithm visible while it runs. It also supports **correctness**, in the sense of reproducible results, and makes the reasoning of MCTS easier to **interpret**.
+
+The lesson is simple: trust is not only built into the algorithm, but also into the tools used to develop, debug and audit it. See the [technical dimension](/framework#technical-dimension) in the core article for the full definitions.
+
+## Read the full paper
+
+The paper describes the architecture of the toolset, its tracing and persistence subsystems, and how to extend it for new MCTS-based applications.
+
+[Read the paper in IJUFKS](https://doi.org/10.1142/S0218488520400115)
+
+*This summary is a simplified, informal introduction. The published paper is the reference for methods, results and limitations.*

@@ -1,0 +1,60 @@
+---
+title: "Learning from the machine: why AI recommendations demand explanations people can learn from"
+description: "We built a tool that not only recommends moves in board games, but explains them so that people can learn from the algorithm."
+date: 2026-12-05
+last_update:
+  date: 2026-12-05
+category: research
+properties: ["communication", "explainability"]
+hide_table_of_contents: true
+wrapperClassName: post-page
+---
+
+import PostHeader from '@site/src/components/PostHeader';
+
+<PostHeader url="/research/learning-from-the-machine" />
+
+## The paper at a glance
+
+- **Paper:** *Monte Carlo Tree Search as a Tool for Self-Learning and Teaching People to Play Complete Information Board Games*
+- **Authors:** Víctor Gonzalo-Cristóbal, Edward Rolando Núñez-Valdez, Vicente García-Díaz, Cristian González García, Alba Cotarelo, Alberto Gómez
+- **Published in:** Electronics, 10(21), 2609 (2021)
+- **Properties:** [Explainability](/properties/explainability) · [Communication](/properties/communication)
+- **Read it:** [DOI: 10.3390/electronics10212609](https://doi.org/10.3390/electronics10212609) · Open access
+
+## In one sentence
+
+We built a tool that not only recommends moves in board games, but explains them so that people can learn from the algorithm.
+
+## The problem
+
+AI systems can make expert-level decisions, but the knowledge behind those decisions is rarely passed on to the people who use them. A system that only says “play this move” helps you win a game, but does not help you become a better player.
+
+If people are expected to understand and, eventually, question the recommendations of an algorithm, the algorithm has to show its reasons in a form they can follow.
+
+## What we did
+
+We developed a tool around a Monte Carlo Tree Search (MCTS) algorithm combined with neural networks that:
+
+- Displays the state of the game as a **tree** with all the moves available from the current position and their possible continuations.
+- Lets users **query** all the information the algorithm has about each possible move.
+- Produces a **short textual explanation** for the moves it recommends and for those it advises against.
+
+## Main results
+
+- We ran user tests in which participants used the tool, observing and assessing how they learned while using it.
+- The paper reports how the explanations helped participants understand which moves to avoid and which to choose.
+
+## Why it matters for trustworthy algorithms
+
+This work illustrates **explainability**, giving people the reasons behind a recommendation, and **communication**, presenting those reasons in a way that non-experts can use. Board games are a safe setting to test an idea that matters far beyond games: people should be able to learn from algorithmic advice, not only follow it.
+
+See the [socio-technical dimension](/framework#socio-technical-dimension) in the core article.
+
+## Read the full paper
+
+The paper describes the tool, the way explanations are generated from the MCTS tree, and the user study.
+
+[Read the paper in Electronics](https://doi.org/10.3390/electronics10212609)
+
+*This summary is a simplified, informal introduction. The published paper is the reference for methods, results and limitations.*

@@ -1,0 +1,281 @@
+/*
+ * Global styles. Same look as learnalgorithms.dev (dark navbar and footer, cards,
+ * pills), with the violet of the trustworthy-algorithms.com icon.
+ */
+
+:root {
+  --ifm-color-primary: #6d28d9;
+  --ifm-color-primary-dark: #6224c3;
+  --ifm-color-primary-darker: #5d22b8;
+  --ifm-color-primary-darkest: #4c1c97;
+  --ifm-color-primary-light: #7c3aed;
+  --ifm-color-primary-lighter: #8b5cf6;
+  --ifm-color-primary-lightest: #a78bfa;
+  --ifm-code-font-size: 90%;
+  --ifm-navbar-background-color: #170f2e;
+  --ifm-navbar-link-color: #cbd5e1;
+  --ifm-navbar-link-hover-color: #c4b5fd;
+  --ifm-footer-background-color: #303846;
+  --ta-soft: #f3efff;
+  --ta-dim-technical: #2563eb;
+  --ta-dim-socio: #d97706;
+  --ta-dim-social: #db2777;
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #a78bfa;
+  --ifm-color-primary-dark: #9775f8;
+  --ifm-color-primary-darker: #8b66f7;
+  --ifm-color-primary-darkest: #6d3ff2;
+  --ifm-color-primary-light: #b7a0fb;
+  --ifm-color-primary-lighter: #c4b5fd;
+  --ifm-color-primary-lightest: #ddd6fe;
+  --ta-soft: #241a3d;
+  --ta-dim-technical: #60a5fa;
+  --ta-dim-socio: #fbbf24;
+  --ta-dim-social: #f472b6;
+}
+
+/* ── Navbar (dark, like learnalgorithms.dev) ─────────────── */
+.navbar {
+  box-shadow: none;
+}
+
+.navbar__title {
+  color: #f1f5f9;
+  font-weight: 700;
+}
+
+.navbar__link--active {
+  color: var(--ifm-navbar-link-hover-color);
+}
+
+@media (max-width: 996px) {
+  .navbar__toggle {
+    color: var(--ifm-navbar-link-color);
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar__title {
+    display: none;
+  }
+}
+
+.navbar-sidebar .menu__link {
+  color: var(--ifm-navbar-link-color);
+}
+
+.navbar-sidebar .menu__link:hover,
+.navbar-sidebar .menu__link--active {
+  color: var(--ifm-navbar-link-hover-color);
+}
+
+.navbar-sidebar__back {
+  color: #e2e8f0;
+  background: rgb(255 255 255 / 6%);
+}
+
+.navbar [class*='colorModeToggle'] button,
+.navbar-sidebar [class*='colorModeToggle'] button,
+.navbar [class*='toggleButton'],
+.navbar-sidebar [class*='toggleButton'] {
+  color: #f1f5f9 !important;
+  background: rgb(255 255 255 / 8%);
+  border: 1px solid rgb(255 255 255 / 22%);
+}
+
+.navbar [class*='colorModeToggle'] button:hover,
+.navbar-sidebar [class*='colorModeToggle'] button:hover,
+.navbar [class*='toggleButton']:hover,
+.navbar-sidebar [class*='toggleButton']:hover {
+  background: rgb(255 255 255 / 18%);
+  color: #ffffff !important;
+}
+
+/* ── Footer (same as learnalgorithms.dev) ────────────────── */
+.footer__copyright {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.la-footer-credit {
+  font-size: 0.9rem;
+}
+
+.la-footer-credit a {
+  color: #c4b5fd;
+  text-decoration: none;
+}
+
+.la-footer-credit a:hover {
+  color: #ffffff;
+}
+
+.la-footer-tech {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+  font-size: 0.78rem;
+  opacity: 0.75;
+}
+
+.la-footer-tech a {
+  color: inherit;
+}
+
+.fam-family {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem 1.25rem;
+  font-size: 0.78rem;
+  border-top: 1px solid rgb(255 255 255 / 12%);
+  padding-top: 0.9rem;
+  max-width: 960px;
+  width: 100%;
+}
+
+.fam-family a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #cbd5e1;
+  text-decoration: none;
+}
+
+.fam-family a:hover {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.fam-family a[aria-current] {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.fam-family img {
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 25%);
+}
+
+/* ── Reading pages ───────────────────────────────────────── */
+html,
+body {
+  overflow-x: clip;
+}
+
+main article,
+.markdown {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.markdown {
+  font-size: 1.04rem;
+  line-height: 1.75;
+}
+
+.markdown h1 {
+  font-size: clamp(1.9rem, 4vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.markdown h2 {
+  margin-top: 2.5rem;
+}
+
+.markdown table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.markdown table thead tr {
+  background: var(--ta-soft);
+}
+
+.markdown blockquote {
+  border-left-color: var(--ifm-color-primary);
+  background: var(--ta-soft);
+  padding: 0.75rem 1rem;
+  border-radius: 0 8px 8px 0;
+}
+
+.markdown img {
+  border-radius: 8px;
+}
+
+/* Text pages (about, indexes, summaries): a comfortable reading width */
+.text-page main .container,
+.post-page main .container {
+  max-width: 820px;
+}
+
+/* ── Property chips (links to /properties/<name>) ─────────── */
+.prop-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.15rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-color-emphasis-800);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+
+.prop-chip:hover {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
+}
+
+.prop-chip::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.prop-chip[data-dimension='Technical']::before {
+  background: var(--ta-dim-technical);
+  opacity: 1;
+}
+
+.prop-chip[data-dimension='Socio-technical']::before {
+  background: var(--ta-dim-socio);
+  opacity: 1;
+}
+
+.prop-chip[data-dimension='Social']::before {
+  background: var(--ta-dim-social);
+  opacity: 1;
+}
+
+.prop-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media print {
+  .navbar,
+  .footer {
+    display: none !important;
+  }
+}

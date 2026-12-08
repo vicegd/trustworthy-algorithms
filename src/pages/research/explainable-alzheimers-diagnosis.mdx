@@ -1,0 +1,61 @@
+---
+title: "Explainable Alzheimer’s diagnosis: why clinical AI demands explanations that stay stable"
+description: "We propose a model for early Alzheimer’s diagnosis whose explanations stay stable when the input data are noisy, so that clinicians have a reason to rely on them."
+date: 2026-12-05
+last_update:
+  date: 2026-12-05
+category: research
+properties: ["correctness", "explainability", "robustness"]
+hide_table_of_contents: true
+wrapperClassName: post-page
+---
+
+import PostHeader from '@site/src/components/PostHeader';
+
+<PostHeader url="/research/explainable-alzheimers-diagnosis" />
+
+## The paper at a glance
+
+- **Paper:** *Stability-Aware Explainable LSTM with Attention and TimeSHAP for Robust Early Alzheimer’s Disease Diagnosis under Noisy Conditions*
+- **Authors:** Milad Jafari Barani, Vicente García-Díaz, Edward Rolando Núñez-Valdez
+- **Published in:** 2nd International Conference on Federated Learning and Intelligent Computing Systems (FLICS 2026), 317–325
+- **Properties:** [Explainability](/properties/explainability) · [Robustness](/properties/robustness) · [Correctness](/properties/correctness)
+- **Read it:** [DOI: 10.1109/FLICS70075.2026.11621957](https://doi.org/10.1109/FLICS70075.2026.11621957)
+
+## In one sentence
+
+We propose a model for early Alzheimer’s diagnosis whose explanations stay stable when the input data are noisy, so that clinicians have a reason to rely on them.
+
+## The problem
+
+Detecting Alzheimer’s disease early, at the stage of **mild cognitive impairment**, is when clinical decisions can still change the course of the disease. Deep learning models can reach high diagnostic accuracy, and explainable AI (XAI) methods can show which data drove each prediction.
+
+But an explanation is only useful if it is dependable. If a small perturbation in the input data changes the explanation, a doctor has little reason to act on it. Most work evaluates the accuracy of the model, not the stability of its explanations.
+
+## What we did
+
+Starting from the question “can the explanations we generate remain stable under perturbation?”, we:
+
+- Built an **attention-based LSTM**, a neural network designed for sequences, to capture how the disease progresses over time.
+- Kept a **strict subject-level separation** between training and evaluation data, so that information about the same patient cannot leak from one to the other.
+- Examined the model with three complementary explanation methods: temporal attention, **TimeSHAP** and saliency maps.
+- Evaluated clinical reliability separately from standard validation, by measuring how explanations behave under controlled noise.
+
+## Main results
+
+- The explanations remained stable when noise was added to the data.
+- The classification performance of the model was competitive.
+
+## Why it matters for trustworthy algorithms
+
+This work connects two properties that are usually studied separately: **explainability**, giving clinicians a reason for each prediction, and **robustness**, applied here not only to the prediction but to the explanation itself. The careful separation of patients in the evaluation is a matter of **correctness**: without it, reported results can be overly optimistic.
+
+The general lesson is that an explanation is also an output of the system, and should be tested as carefully as the prediction. See the [socio-technical dimension](/framework#socio-technical-dimension) and the [technical dimension](/framework#technical-dimension) in the core article.
+
+## Read the full paper
+
+The paper describes the model, the three explanation methods, and how the stability of explanations was measured under noise.
+
+[Read the paper in FLICS 2026](https://doi.org/10.1109/FLICS70075.2026.11621957)
+
+*This summary is a simplified, informal introduction. The published paper is the reference for methods, results and limitations.*

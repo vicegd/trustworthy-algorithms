@@ -1,0 +1,60 @@
+---
+title: "The end of implicit trust: why modern networks demand continuous algorithmic verification"
+description: "We extend software-defined perimeters so that trust is checked continuously during a session, not only once at login."
+date: 2026-06-25
+last_update:
+  date: 2026-12-05
+category: research
+properties: ["observability", "resilience", "security"]
+hide_table_of_contents: true
+wrapperClassName: post-page
+---
+
+import PostHeader from '@site/src/components/PostHeader';
+
+<PostHeader url="/research/the-end-of-implicit-trust" />
+
+## The paper at a glance
+
+- **Paper:** *Enhancing software-defined perimeters with integrated identity solutions and threat detection for robust zero trust security*
+- **Authors:** Antonio Paya, Vicente García-Díaz, Alberto Gómez
+- **Published in:** International Journal of Information Security, 24(4), 178 (2025)
+- **Properties:** [Security](/properties/security) · [Observability](/properties/observability) · [Resilience](/properties/resilience)
+- **Read it:** [DOI: 10.1007/s10207-025-01099-9](https://doi.org/10.1007/s10207-025-01099-9)
+
+## In one sentence
+
+We extend software-defined perimeters so that trust is checked continuously during a session, not only once at login.
+
+## The problem
+
+Many networks follow an “authenticate and forget” model: once a user has logged in, the system trusts them for the rest of the session. A single stolen credential can then let an attacker move freely through the network.
+
+Software-defined perimeters (SDP) improve on this, but they often depend on one central controller, which becomes a single point of failure, and they rarely watch what users do after they have been admitted.
+
+## What we did
+
+We proposed an enhanced SDP architecture that combines:
+
+- **Identity management at each host:** using Keycloak, every host verifies credentials and enforces role-based access control by itself, instead of relying only on a central controller.
+- **Continuous behavior monitoring:** the Apollon intrusion detection system analyzes user and entity behavior during the session and can terminate connections that deviate from expected patterns.
+- **Mutual authentication and service cloaking:** mutual TLS and Single Packet Authorization ensure that client and server verify each other and that services stay invisible to unauthorized parties.
+
+## Main results
+
+- The paper evaluates the architecture on different network topologies and reports its performance and security behavior.
+- The design removes the dependence on a single controller and adds detection after login, closing the “authenticate and forget” gap.
+
+## Why it matters for trustworthy algorithms
+
+This work illustrates **security** built into the architecture, **observability** in the form of continuous monitoring of what happens during a session, and **resilience**, since decentralized verification avoids a single point of failure.
+
+The general idea is that trust should be re-evaluated continuously, not granted once. See the [technical dimension](/framework#technical-dimension) in the core article.
+
+## Read the full paper
+
+The paper presents the architecture, the integration of identity management and behavior analytics, and the evaluation on several network topologies.
+
+[Read the paper in the International Journal of Information Security](https://doi.org/10.1007/s10207-025-01099-9)
+
+*This summary is a simplified, informal introduction. The published paper is the reference for methods, results and limitations.*

@@ -1,0 +1,60 @@
+---
+title: "Beyond complex code: why usability is vital for fleet optimization"
+description: "A small, readable language lets maintenance experts describe their fleet and constraints and obtain optimized schedules, with less effort than mainstream maintenance software."
+date: 2026-07-08
+last_update:
+  date: 2026-12-05
+category: research
+properties: ["correctness", "supervision"]
+hide_table_of_contents: true
+wrapperClassName: post-page
+---
+
+import PostHeader from '@site/src/components/PostHeader';
+
+<PostHeader url="/research/beyond-complex-code" />
+
+## The paper at a glance
+
+- **Paper:** *An empirical evaluation of a domain-specific language for maintenance scheduling optimization*
+- **Authors:** David Martínez-Castaño, Vicente García-Díaz, Edward Rolando Núñez-Valdez, Cristian González García, Alberto Gómez Gómez
+- **Published in:** Science of Computer Programming, 254, 103533 (2026)
+- **Properties:** [Correctness](/properties/correctness) · [Supervision](/properties/supervision)
+- **Read it:** [DOI: 10.1016/j.scico.2026.103533](https://doi.org/10.1016/j.scico.2026.103533) · Open access (CC BY 4.0)
+
+## In one sentence
+
+A small, readable language lets maintenance experts describe their fleet and constraints and obtain optimized schedules, with less effort than mainstream maintenance software.
+
+## The problem
+
+Organizations that maintain large vehicle fleets often plan periodic maintenance with **computerized maintenance management systems (CMMS)**. These tools are known for low adoption: they rarely optimize schedules automatically and their interfaces are complex and repetitive.
+
+When there are real constraints, such as limited workshop capacity or dependencies between maintenance intervals, planners end up either servicing vehicles too early or postponing work beyond safe limits.
+
+## What we did
+
+Following model-driven engineering principles, we built:
+
+- A **domain-specific language (DSL)**: a short, textual way of describing vehicles, maintenance tasks and constraints that domain experts can read and write.
+- An optimizer based on **Monte Carlo Tree Search** that maximizes vehicle usage while minimizing the number of maintenance operations and respecting the constraints.
+- An editor with real-time feedback and visual reports of the resulting schedules.
+
+## Main results
+
+- In usability tests, completing tasks with the DSL required less time, less mouse movement and fewer keystrokes than with widely used CMMS tools such as UpKeep, MaintainX and IBM Maximo.
+- The DSL can express constraints, such as workshop capacity and interval dependencies, that the compared tools could not enforce.
+
+## Why it matters for trustworthy algorithms
+
+This work illustrates **supervision**: domain experts, not only programmers, can define, review and control their own maintenance requirements and understand what the optimizer produces, which is what makes their oversight effective. It also supports **correctness**, because constraints are stated explicitly and the generated schedules respect them.
+
+The broader lesson is that an algorithm is only trustworthy in practice if the people who depend on it can work with it. See the [socio-technical dimension](/framework#socio-technical-dimension) and the [technical dimension](/framework#technical-dimension) in the core article.
+
+## Read the full paper
+
+The paper presents the metamodel of the DSL, the optimization approach, and the detailed results of the usability study, including effort metrics and subjective ratings.
+
+[Read the paper in Science of Computer Programming](https://doi.org/10.1016/j.scico.2026.103533)
+
+*This summary is a simplified, informal introduction. The published paper is the reference for methods, results and limitations.*

@@ -1,0 +1,120 @@
+.narrow {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4rem;
+}
+
+.wide {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4rem;
+}
+
+.back {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ifm-color-emphasis-600);
+  margin-bottom: 0.4rem;
+}
+
+.title {
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+
+.question {
+  font-size: 1.3rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--ifm-color-emphasis-800);
+  border-left: 4px solid var(--ifm-color-primary);
+  padding-left: 1rem;
+  margin-bottom: 1rem;
+}
+
+.lead {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.h2 {
+  font-size: 1.2rem;
+  margin: 2.25rem 0 1rem;
+}
+
+.list {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.empty {
+  color: var(--ifm-color-emphasis-600);
+}
+
+/* Properties index */
+.dimGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.dimCard {
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  background: var(--ifm-background-surface-color);
+  border-top: 4px solid var(--dim-color);
+}
+
+.dimTitle {
+  font-size: 1.25rem;
+  margin-bottom: 0.3rem;
+}
+
+.dimText {
+  font-size: 0.9rem;
+  color: var(--ifm-color-emphasis-700);
+  margin-bottom: 1rem;
+}
+
+.propList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.propItem {
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.propName {
+  font-weight: 700;
+}
+
+.propCount {
+  float: right;
+  font-size: 0.75rem;
+  color: var(--ifm-color-emphasis-600);
+}
+
+.propQuestion {
+  display: block;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--ifm-color-emphasis-700);
+  margin-top: 0.15rem;
+}

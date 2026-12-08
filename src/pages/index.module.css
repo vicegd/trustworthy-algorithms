@@ -1,0 +1,200 @@
+/* Same layout as the learnalgorithms.dev home page, in violet. */
+.main {
+  padding: 5rem 2rem;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.intro {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 3.5rem;
+}
+
+.heroEyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ifm-color-primary-darkest);
+  margin-bottom: 1.1rem;
+}
+
+[data-theme='dark'] .heroEyebrow {
+  color: var(--ifm-color-primary-lighter);
+}
+
+.introTitle {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 0 0 1.25rem;
+}
+
+.introText {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--ifm-color-emphasis-700);
+  margin-bottom: 2rem;
+}
+
+.heroButtons {
+  display: flex;
+  justify-content: center;
+}
+
+.btnPrimary {
+  background: #6d28d9 !important;
+  border-color: #6d28d9 !important;
+  color: #fff !important;
+  font-weight: 600;
+}
+
+.btnPrimary:hover {
+  background: #4c1c97 !important;
+  border-color: #4c1c97 !important;
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.card {
+  flex: 0 1 calc((100% - 4rem) / 3);
+  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+  border-radius: 12px;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  background: var(--ifm-background-surface-color);
+  border-top: 4px solid var(--card-accent);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 10%);
+}
+
+.accentTechnical {
+  --card-accent: var(--ta-dim-technical);
+}
+
+.accentSocio {
+  --card-accent: var(--ta-dim-socio);
+}
+
+.accentSocial {
+  --card-accent: var(--ta-dim-social);
+}
+
+.cardEyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ifm-color-emphasis-600);
+  margin: 0 0 0.35rem;
+}
+
+.cardTitle {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 0 0 0.6rem;
+}
+
+.cardTitleLink {
+  color: var(--ifm-heading-color);
+}
+
+.cardTitleLink:hover {
+  color: var(--card-accent);
+  text-decoration: none;
+}
+
+.cardDescription {
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: var(--ifm-color-emphasis-700);
+  margin-bottom: 1.1rem;
+}
+
+.cardTopics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.25rem;
+}
+
+.cardTopic {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  color: var(--ifm-color-emphasis-700);
+  text-decoration: none !important;
+}
+
+.cardTopicUsed {
+  border-color: var(--card-accent);
+  color: var(--card-accent);
+  background: color-mix(in srgb, var(--card-accent) 10%, transparent);
+}
+
+.cardTopic:hover {
+  border-color: var(--card-accent);
+  color: var(--card-accent);
+}
+
+.cardFooter {
+  margin-top: auto;
+}
+
+.cardLink {
+  font-weight: 700;
+  color: var(--card-accent);
+}
+
+.legend {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--ifm-color-emphasis-600);
+  margin-top: 1.25rem;
+}
+
+.part {
+  margin-top: 4rem;
+}
+
+.partHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.partTitle {
+  font-size: 1.6rem;
+  margin: 0;
+}
+
+.posts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+@media (max-width: 640px) {
+  .main {
+    padding: 3rem 1.25rem;
+  }
+}

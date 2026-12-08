@@ -1,0 +1,62 @@
+---
+title: "MCTS for rectangle packing: why industrial optimization demands interpretable algorithms"
+description: "We show that Monte Carlo Tree Search can solve rectangle packing problems with competitive quality while also explaining why each piece was placed where it was."
+date: 2026-06-22
+last_update:
+  date: 2026-12-05
+category: research
+properties: ["accountability", "interpretability", "observability"]
+hide_table_of_contents: true
+wrapperClassName: post-page
+---
+
+import PostHeader from '@site/src/components/PostHeader';
+
+<PostHeader url="/research/mcts-for-rectangle-packing" />
+
+## The paper at a glance
+
+- **Paper:** *Interpretability of rectangle packing solutions with Monte Carlo tree search*
+- **Authors:** Yeray Galán López, Cristian González García, Vicente García Díaz, Edward Rolando Núñez Valdez, Alberto Gómez Gómez
+- **Published in:** Journal of Heuristics, 30(3–4), 173–198 (2024)
+- **Properties:** [Interpretability](/properties/interpretability) · [Observability](/properties/observability) · [Accountability](/properties/accountability)
+- **Read it:** [DOI: 10.1007/s10732-024-09525-2](https://doi.org/10.1007/s10732-024-09525-2)
+
+## In one sentence
+
+We show that Monte Carlo Tree Search can solve rectangle packing problems with competitive quality while also explaining why each piece was placed where it was.
+
+## The problem
+
+**Rectangle packing** means fitting a set of rectangles into a container while wasting as little space as possible, as when cutting parts from a sheet of material or loading goods. For large real-world instances, exact algorithms are too slow, so industry relies on approximate methods.
+
+Many of these methods, especially those based on deep learning, give a good answer but no explanation. When an operator needs to know why one piece was prioritized over another, an opaque optimizer offers nothing to inspect.
+
+## What we did
+
+We proposed three approaches based on Monte Carlo Tree Search (MCTS), an algorithm that builds a tree of the options it has explored:
+
+- **MCTS on its own**, applied directly to the packing problem.
+- **MCTS combined with metaheuristics**, to improve the quality of the solutions.
+- **MCTS combined with deep learning models**, to guide the search.
+- In all three, the explored tree is kept, so that the decisions behind a solution can be traced and knowledge can be extracted from them.
+
+## Main results
+
+- On well-known benchmarks, the approaches match the quality of state-of-the-art methods, and are faster than some of them.
+- Solutions come with an explanation: the tree shows which placements were evaluated, compared and discarded.
+- The explored trees can be mined for rules of thumb that are useful to people and to other heuristics.
+
+## Why it matters for trustworthy algorithms
+
+This work illustrates **interpretability** by design: the structure of the algorithm itself can be read by an expert. Because the search can be inspected while and after it runs, it also supports **observability** and makes it possible to **account** for each decision.
+
+The main message is that good performance and auditability do not have to be traded off. See the [socio-technical dimension](/framework#socio-technical-dimension) and the [social dimension](/framework#social-dimension) in the core article.
+
+## Read the full paper
+
+The paper details how states and actions are formulated for packing, how the three approaches are combined, and how they compare with existing methods on standard benchmarks.
+
+[Read the paper in Journal of Heuristics](https://doi.org/10.1007/s10732-024-09525-2)
+
+*This summary is a simplified, informal introduction. The published paper is the reference for methods, results and limitations.*

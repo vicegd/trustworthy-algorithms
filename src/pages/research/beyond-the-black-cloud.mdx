@@ -1,0 +1,59 @@
+---
+title: "Beyond the black cloud: why true zero trust requires dynamic component hardening"
+description: "SecureSDP extends software-defined perimeters so that each component of the network is hardened individually and the system scales without a single bottleneck."
+date: 2026-06-25
+last_update:
+  date: 2026-12-05
+category: research
+properties: ["containment", "resilience", "security"]
+hide_table_of_contents: true
+wrapperClassName: post-page
+---
+
+import PostHeader from '@site/src/components/PostHeader';
+
+<PostHeader url="/research/beyond-the-black-cloud" />
+
+## The paper at a glance
+
+- **Paper:** *SecureSDP: a novel software-defined perimeter implementation for enhanced network security and scalability*
+- **Authors:** Antonio Paya, Vicente García-Díaz, Alberto Gómez
+- **Published in:** International Journal of Information Security, 23(4), 2793–2808 (2024)
+- **Properties:** [Security](/properties/security) · [Containment](/properties/containment) · [Resilience](/properties/resilience)
+- **Read it:** [DOI: 10.1007/s10207-024-00863-7](https://doi.org/10.1007/s10207-024-00863-7)
+
+## In one sentence
+
+SecureSDP extends software-defined perimeters so that each component of the network is hardened individually and the system scales without a single bottleneck.
+
+## The problem
+
+A **software-defined perimeter (SDP)** hides an organization’s services from the outside and grants access only after verifying who is connecting, an approach aligned with **Zero Trust** (never assume a connection is safe).
+
+Traditional SDPs focus on protecting the connections between components, but the components themselves, such as the controller and the hosts that accept connections, may still run on poorly secured systems. They also face scalability limits when a single controller must handle all authentication.
+
+## What we did
+
+We designed SecureSDP with two main additions:
+
+- **Dynamic hardening:** through Egida, an orchestration tool with its own domain-specific language, the controller can apply or withdraw security controls on each host according to its current needs.
+- **Bridge architecture:** authentication work is distributed across several hierarchically organized controllers, reducing bottlenecks.
+
+## Main results
+
+- Hosts protected by SecureSDP obtained higher hardening scores in standard auditing tools such as Lynis and Chef InSpec.
+- The bridge model improved scalability compared with a single central controller.
+
+## Why it matters for trustworthy algorithms
+
+This work illustrates **security** applied to every component, not only to the perimeter, and **containment**: hardening each host limits how far an attacker can go after a breach. Distributing authentication across controllers also improves **resilience**, since the system no longer depends on a single point of failure.
+
+See the [technical dimension](/framework#technical-dimension) in the core article.
+
+## Read the full paper
+
+The paper explains the bridge architecture, the integration of Egida, and the experiments with auditing tools.
+
+[Read the paper in the International Journal of Information Security](https://doi.org/10.1007/s10207-024-00863-7)
+
+*This summary is a simplified, informal introduction. The published paper is the reference for methods, results and limitations.*

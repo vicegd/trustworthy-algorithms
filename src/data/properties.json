@@ -1,0 +1,117 @@
+{
+  "containment": {
+    "name": "Containment",
+    "dimension": "Technical",
+    "question": "How far can a failure or a compromise spread?"
+  },
+  "correctness": {
+    "name": "Correctness",
+    "dimension": "Technical",
+    "question": "Does it do what its specification requires under nominal conditions, reproducibly?"
+  },
+  "efficiency": {
+    "name": "Efficiency",
+    "dimension": "Technical",
+    "question": "Does it achieve its function within bounds of time, memory, and energy?"
+  },
+  "integrity": {
+    "name": "Integrity",
+    "dimension": "Technical",
+    "question": "Do data and computations remain free of corruption and unauthorized change?"
+  },
+  "observability": {
+    "name": "Observability",
+    "dimension": "Technical",
+    "question": "Can its internal state be inferred from outside while it runs?"
+  },
+  "privacy": {
+    "name": "Privacy",
+    "dimension": "Technical",
+    "question": "Does it limit what can be learned about a person from it?"
+  },
+  "provenance": {
+    "name": "Provenance",
+    "dimension": "Technical",
+    "question": "Where does each data item or model come from, and under which conditions may it be used?"
+  },
+  "resilience": {
+    "name": "Resilience",
+    "dimension": "Technical",
+    "question": "Does it keep its essential function and recover when components fail?"
+  },
+  "reversibility": {
+    "name": "Reversibility",
+    "dimension": "Technical",
+    "question": "Can the effects of an action be undone, returning to a valid state?"
+  },
+  "robustness": {
+    "name": "Robustness",
+    "dimension": "Technical",
+    "question": "Does output quality hold under noisy, unexpected, or shifted inputs?"
+  },
+  "safety": {
+    "name": "Safety",
+    "dimension": "Technical",
+    "question": "Does it avoid causing unacceptable harm to people, organizations, or the environment?"
+  },
+  "security": {
+    "name": "Security",
+    "dimension": "Technical",
+    "question": "Does it resist someone who deliberately tries to exploit it?"
+  },
+  "communication": {
+    "name": "Communication",
+    "dimension": "Socio-technical",
+    "question": "Do users know what the system does, what it cannot do, and when they are interacting with it?"
+  },
+  "explainability": {
+    "name": "Explainability",
+    "dimension": "Socio-technical",
+    "question": "Can it give those who need them the reasons for a specific output?"
+  },
+  "interpretability": {
+    "name": "Interpretability",
+    "dimension": "Socio-technical",
+    "question": "Can an expert read the model and anticipate its behavior without approximations?"
+  },
+  "reliance": {
+    "name": "Reliance",
+    "dimension": "Socio-technical",
+    "question": "Do people depend on the system as much as it warrants, no more and no less?"
+  },
+  "supervision": {
+    "name": "Supervision",
+    "dimension": "Socio-technical",
+    "question": "Can people intervene, override, or stop the system in time?"
+  },
+  "accessibility": {
+    "name": "Accessibility",
+    "dimension": "Social",
+    "question": "Can people with diverse abilities use it on equal terms?"
+  },
+  "accountability": {
+    "name": "Accountability",
+    "dimension": "Social",
+    "question": "Is someone identifiably responsible for each decision, and can a third party verify it?"
+  },
+  "autonomy": {
+    "name": "Autonomy",
+    "dimension": "Social",
+    "question": "Can affected people decide for themselves, free of manipulation by the system?"
+  },
+  "beneficence": {
+    "name": "Beneficence",
+    "dimension": "Social",
+    "question": "Is its cumulative effect on society and the environment positive?"
+  },
+  "contestability": {
+    "name": "Contestability",
+    "dimension": "Social",
+    "question": "Can an affected person challenge a decision and obtain a review?"
+  },
+  "fairness": {
+    "name": "Fairness",
+    "dimension": "Social",
+    "question": "Does it treat people and groups without unjustified discrimination?"
+  }
+}

@@ -1,0 +1,60 @@
+---
+title: "Apollon: why intrusion detection systems demand robust and secure algorithms"
+description: "Apollon protects machine-learning intrusion detection systems against evasion attacks by changing, input by input, which classifier makes the decision."
+date: 2026-06-23
+last_update:
+  date: 2026-12-05
+category: research
+properties: ["robustness", "security"]
+hide_table_of_contents: true
+wrapperClassName: post-page
+---
+
+import PostHeader from '@site/src/components/PostHeader';
+
+<PostHeader url="/research/apollon" />
+
+## The paper at a glance
+
+- **Paper:** *Apollon: A robust defense system against Adversarial Machine Learning attacks in Intrusion Detection Systems*
+- **Authors:** Antonio Paya, Sergio Arroni, Vicente García-Díaz, Alberto Gómez
+- **Published in:** Computers & Security, 136, 103546 (2024)
+- **Properties:** [Robustness](/properties/robustness) · [Security](/properties/security)
+- **Read it:** [DOI: 10.1016/j.cose.2023.103546](https://doi.org/10.1016/j.cose.2023.103546)
+
+## In one sentence
+
+Apollon protects machine-learning intrusion detection systems against evasion attacks by changing, input by input, which classifier makes the decision.
+
+## The problem
+
+**Intrusion detection systems (IDS)** monitor network traffic to spot attacks, and many of them now use machine learning. Attackers have learned to fight back with **adversarial machine learning**: they study how the detector behaves and craft traffic that is slightly modified so that it slips through undetected.
+
+A detector that always responds in the same way is a fixed target: once an attacker has learned it, the attacker can evade it.
+
+## What we did
+
+Apollon introduces controlled uncertainty into the defense:
+
+- It relies on a **diverse set of classifiers** instead of a single model.
+- For each network input, it uses **Multi-Armed Bandits with Thompson sampling**, a technique for choosing among options while learning from feedback, to select the classifier or combination of classifiers that will decide.
+- Because the decision-maker keeps changing, it becomes much harder for an attacker to learn the system’s behavior and generate inputs that fool it.
+
+## Main results
+
+- Evaluated on recent intrusion detection datasets, Apollon kept a high detection performance in the presence of adversarial attacks.
+- The paper reports its behavior against both white-box attacks (the attacker knows the models) and black-box attacks (the attacker only observes the outputs).
+
+## Why it matters for trustworthy algorithms
+
+Apollon illustrates two properties of the technical dimension: **robustness**, keeping acceptable performance when inputs are deliberately manipulated, and **security**, resisting an adversary who tries to exploit the system.
+
+The broader point is that accuracy measured on clean data is not enough: an algorithm used in security must be evaluated against someone who is actively trying to defeat it. See the [technical dimension](/framework#technical-dimension) in the core article.
+
+## Read the full paper
+
+The paper describes the architecture of Apollon, how Thompson sampling selects classifiers, and the experiments against different attack scenarios.
+
+[Read the paper in Computers & Security](https://doi.org/10.1016/j.cose.2023.103546)
+
+*This summary is a simplified, informal introduction. The published paper is the reference for methods, results and limitations.*
