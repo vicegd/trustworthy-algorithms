@@ -239,6 +239,18 @@ html.article-page main.container {
   margin-right: auto;
 }
 
+/* Docusaurus gives MDX pages 8 + 2 of 12 columns, which leaves a third of the
+   width empty: the long article takes 9 columns and the table of contents 3. */
+@media (min-width: 997px) {
+  html.article-page main.container > .row > .col--8 {
+    --ifm-col-width: 75%;
+  }
+
+  html.article-page main.container > .row > .col--2 {
+    --ifm-col-width: 25%;
+  }
+}
+
 /* ── Property chips (links to /properties/<name>) ─────────── */
 .prop-chip {
   display: inline-flex;
