@@ -33,7 +33,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add src/data/readings.json
           if git diff --cached --quiet; then echo "No papers ticked."; exit 0; fi
-          git commit -m "Recent reading: ${{ github.event.issue.title }}"
+          git commit -m "${{ github.event.issue.title }}: ticked papers published"
           git push
           # A push made with this token does not start other workflows: ask for the deploy.
           gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/dispatches" -f ref=main
