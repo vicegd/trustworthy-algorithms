@@ -53,7 +53,6 @@ export default function Home() {
       description="A framework of 23 properties of trustworthy algorithms, and plain-language summaries of the research behind it.">
       <main className={styles.main}>
         <header className={styles.intro}>
-          <p className={styles.heroEyebrow}>trustworthy-algorithms.com</p>
           <h1 className={styles.introTitle}>What makes an algorithm worthy of trust?</h1>
           <p className={styles.introText}>
             Research on trustworthy algorithms by{' '}

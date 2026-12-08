@@ -16,7 +16,7 @@ export default function PostHeader({url}) {
       </Link>
       <h1 className={styles.title}>{post.title}</h1>
       <p className={styles.meta}>
-        {section.kind} · <time dateTime={post.date}>{formatDate(post.date)}</time>
+        {section.kind} · Summary posted <time dateTime={post.date}>{formatDate(post.date)}</time>
       </p>
       {post.properties.length > 0 && (
         <div className={styles.props}>

@@ -10,7 +10,7 @@ export default function PostCard({post, showKind = false}) {
     <article className={styles.card}>
       <p className={styles.meta}>
         {showKind && <span>{SECTIONS[post.category]?.kind} · </span>}
-        <time dateTime={post.date}>{formatDate(post.date)}</time>
+        Summary posted <time dateTime={post.date}>{formatDate(post.date)}</time>
       </p>
       <h3 className={styles.title}>
         <Link to={post.url}>{post.title}</Link>
