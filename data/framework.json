@@ -1,0 +1,403 @@
+{
+  "title": "What makes algorithms trustworthy?",
+  "author": "Vicente García-Díaz",
+  "version": "3.0",
+  "doi": "10.5281/zenodo.21224094",
+  "source": "https://trustworthy-algorithms.com/framework",
+  "license": "CC BY 4.0",
+  "generated": "2026-12-08",
+  "dimensions": [
+    "Technical",
+    "Socio-technical",
+    "Social"
+  ],
+  "properties": [
+    {
+      "id": "containment",
+      "name": "Containment",
+      "dimension": "Technical",
+      "question": "How far can a failure or a compromise spread?",
+      "definition": "This property refers to the ability of an algorithm to limit the propagation and impact of faults, errors, or perturbations, ensuring that their effects remain confined to a bounded portion of the system rather than affecting the entire computation (Holzmann and Joshi, 2005). A trustworthy algorithm must possess architectural boundaries that restrict the blast radius of an unexpected execution failure, ensuring that a compromised component cannot induce a system-wide collapse. For instance, in autonomous or modular algorithmic pipelines, containment implies that if a specific sub-routine or external third-party API enters an infinite loop, returns corrupted outputs, or undergoes an adversarial exploit, the system isolates that execution path within a secure sandbox or independent container. Consequently, the core algorithmic architecture continues to function unimpeded, preventing the failure from cascading and destabilizing the entire operational environment.",
+      "euRequirements": [
+        "Technical Robustness & Safety"
+      ],
+      "aiActProvisions": [
+        "Art. 9 – Risk management system"
+      ],
+      "otherFrameworks": "Not named as such in the frameworks reviewed; added here (Section 3.1)",
+      "distinctFrom": "Resilience (continuity of service), reversibility (undoing effects)",
+      "url": "https://trustworthy-algorithms.com/properties/containment"
+    },
+    {
+      "id": "correctness",
+      "name": "Correctness",
+      "dimension": "Technical",
+      "question": "Does it do what its specification requires under nominal conditions, reproducibly?",
+      "definition": "This property refers to the ability of an algorithm to produce the outputs required by its specification for every valid input under nominal operating conditions and, for learned or statistical components, to reach a validated and reproducible level of accuracy on data representative of its intended use (Hoare, 1969). While robustness concerns behavior under imperfect inputs and changing conditions, correctness establishes the baseline that every other guarantee presupposes: an algorithm that is wrong under normal conditions cannot be made trustworthy by any other property. For instance, in automated eligibility or scoring pipelines, correctness implies that deterministic components are verified against their specification through formal methods or systematic testing, that learned components are evaluated on held-out data with documented accuracy and error rates, and that results can be reproduced from versioned code, data, and configuration. For probabilistic outputs, the confidence attached to an output is part of the output and must itself be correct: a system that reports 90% confidence should be right about 90% of the time, a property known as calibration (Guo et al., 2017). Consequently, the system’s nominal behavior is known, documented, and repeatable before it is exposed to the conditions addressed by the remaining properties.",
+      "euRequirements": [
+        "Technical Robustness & Safety"
+      ],
+      "aiActProvisions": [
+        "Art. 15 – Accuracy, robustness and cybersecurity"
+      ],
+      "otherFrameworks": "HLEG (accuracy, reproducibility); AI Act Art. 15 (accuracy); NIST (valid and reliable); ISO/IEC 25010 (functional correctness)",
+      "distinctFrom": "Robustness (imperfect inputs)",
+      "url": "https://trustworthy-algorithms.com/properties/correctness"
+    },
+    {
+      "id": "efficiency",
+      "name": "Efficiency",
+      "dimension": "Technical",
+      "question": "Does it achieve its function within bounds of time, memory, and energy?",
+      "definition": "This property refers to the ability of an algorithm to achieve its intended objectives while minimizing the consumption of computational resources, such as execution time, memory usage, energy expenditure, or communication overhead (Knuth, 1997). A trustworthy algorithm must operate within viable, deterministic hardware bounds to guarantee scalability and operational viability in high-throughput production environments. For instance, in complex processing streams or real-time decision-making systems, efficiency implies that the algorithm utilizes advanced data structures or pruning techniques to minimize CPU and RAM consumption under peak workloads. Consequently, the architecture prevents performance degradation and resource exhaustion, ensuring that the system remains responsive and sustainable without exceeding infrastructure constraints. Efficiency measures resource use on the system; the environmental consequences of that use are assessed under beneficence.",
+      "euRequirements": [
+        "Societal & Environmental Well-being"
+      ],
+      "aiActProvisions": [],
+      "otherFrameworks": "ISO/IEC 25010 (performance efficiency); HLEG (environmental well-being, indirectly)",
+      "distinctFrom": "Beneficence (environmental consequences)",
+      "url": "https://trustworthy-algorithms.com/properties/efficiency"
+    },
+    {
+      "id": "integrity",
+      "name": "Integrity",
+      "dimension": "Technical",
+      "question": "Do data and computations remain free of corruption and unauthorized change?",
+      "definition": "This property refers to the ability of an algorithm and its associated data to maintain accuracy, completeness, and consistency throughout their lifecycle, ensuring that information and computational processes remain unaltered except through authorized and intended operations (Wang and Strong, 1996). While provenance records the origin, lineage, and authorization of the data, integrity demands that the actual, binary content of the data remains structurally uncorrupted and statistically valid across the entire execution loop. For instance, in high-throughput data processing or automated decision systems, integrity implies that the architecture continuously runs automated schema validations, checksum verifications, and statistical drift detection tests. Consequently, the system immediately flags and isolates any missing values, truncated fields, or corrupted inputs before they can propagate into the model and distort its operational outputs.",
+      "euRequirements": [
+        "Privacy & Data Governance",
+        "Accountability"
+      ],
+      "aiActProvisions": [
+        "Art. 10 – Data and data governance"
+      ],
+      "otherFrameworks": "HLEG (quality and integrity of data); AI Act Art. 10; ISO/IEC 25010 and Avižienis et al. (integrity)",
+      "distinctFrom": "Security (one cause of loss of integrity), provenance (origin)",
+      "url": "https://trustworthy-algorithms.com/properties/integrity"
+    },
+    {
+      "id": "observability",
+      "name": "Observability",
+      "dimension": "Technical",
+      "question": "Can its internal state be inferred from outside while it runs?",
+      "definition": "This property refers to the ability of an algorithmic system to make its internal states and behaviors inferable from telemetry, logs, traces, metrics, and other external outputs, enabling real-time monitoring, diagnosis, and auditing of its operation (Majors et al., 2026). Although its main beneficiaries are human supervisors and auditors, observability is placed in the technical dimension because it can be verified on the system itself, by checking the coverage and fidelity of its instrumentation. Distinct from explainability, which translates outputs post-hoc for users, observability provides real-time telemetry and structural visualization for engineers to audit execution while it occurs. For instance, in production-grade retrieval-augmented generation pipelines or graph-based decision networks, observability implies the implementation of live evaluation frameworks—such as continuous evaluation metrics or real-time token tracing dashboards—that display dynamic execution graphs and confidence scores. Thus, the architecture transforms opaque execution flows into clear diagnostic environments, allowing the instant detection of operational anomalies, semantic drifts, or silent failures.",
+      "euRequirements": [
+        "Human Agency & Oversight",
+        "Transparency",
+        "Accountability"
+      ],
+      "aiActProvisions": [
+        "Art. 12 – Record-keeping",
+        "Art. 72 – Post-market monitoring"
+      ],
+      "otherFrameworks": "HLEG (traceability); AI Act Arts. 12 and 72",
+      "distinctFrom": "Interpretability (model logic), explainability (single decision), accountability (who answers)",
+      "url": "https://trustworthy-algorithms.com/properties/observability"
+    },
+    {
+      "id": "privacy",
+      "name": "Privacy",
+      "dimension": "Technical",
+      "question": "Does it limit what can be learned about a person from it?",
+      "definition": "This property refers to the ability of an algorithm to protect personal and sensitive information from unauthorized access, disclosure, or inference, while preserving individuals’ control over when, how, and to what extent information about them is collected, used, and shared (Westin, 1967). Distinct from provenance, which records access rights and the lineage of the data, privacy focuses on the algorithmic resistance against data leakage during both training and live inference phases. For instance, in distributed or cloud-based predictive architectures, privacy implies the use of techniques such as differential privacy, which provides a formal, quantifiable bound on how much any output can reveal about a single individual (Dwork and Roth, 2014), often combined with federated learning. Federated learning alone is not sufficient, since shared gradients can leak training data (Zhu et al., 2019). Consequently, the algorithm limits, in a measurable way, what an adversary can infer from its outputs or updated parameters about the individual subjects contained in the underlying training data.",
+      "euRequirements": [
+        "Privacy & Data Governance"
+      ],
+      "aiActProvisions": [
+        "Art. 10 – Data and data governance"
+      ],
+      "otherFrameworks": "HLEG (privacy and data governance); NIST (privacy-enhanced)",
+      "distinctFrom": "Security (unauthorized access), provenance (lineage and rights)",
+      "url": "https://trustworthy-algorithms.com/properties/privacy"
+    },
+    {
+      "id": "provenance",
+      "name": "Provenance",
+      "dimension": "Technical",
+      "question": "Where does each data item or model come from, and under which conditions may it be used?",
+      "definition": "This property refers to the ability of an algorithmic system to record and expose the origin, lineage, licensing, and authorization status of the data, models, and artifacts it uses, so that every input can be traced to its source and to the conditions under which it may be used (Moreau and Missier, 2013; Gebru et al., 2021). Distinct from integrity, which ensures that the content of the data remains uncorrupted, provenance concerns where the data come from and who is allowed to use or modify them. For instance, in distributed automated architectures or retrieval-augmented pipelines, provenance implies that every operational document or training instance carries tamper-evident metadata detailing its origin, collection method, licensing constraints, and access permissions, and that training datasets are accompanied by documentation of how they were collected and which populations they represent. Consequently, the system can demonstrate that it processes information within its legal and operational boundaries, and auditors can trace any output back to the data that produced it.",
+      "euRequirements": [
+        "Privacy & Data Governance",
+        "Transparency",
+        "Diversity, Non-discrimination & Fairness",
+        "Accountability"
+      ],
+      "aiActProvisions": [
+        "Art. 10 – Data and data governance",
+        "Art. 11 – Technical documentation"
+      ],
+      "otherFrameworks": "HLEG (traceability, access to data); AI Act Arts. 10 and 11; ISO/IEC 25010 (authenticity, non-repudiation)",
+      "distinctFrom": "Integrity (content preserved)",
+      "url": "https://trustworthy-algorithms.com/properties/provenance"
+    },
+    {
+      "id": "resilience",
+      "name": "Resilience",
+      "dimension": "Technical",
+      "question": "Does it keep its essential function and recover when components fail?",
+      "definition": "This property refers to the ability of an algorithm to sustain its required operation by adapting to, absorbing, and recovering from faults, disruptions, or unexpected environmental changes while continuing to achieve its intended objectives (Hollnagel et al., 2006). It includes availability and fault tolerance, the parts of reliability that concern faults rather than nominal correctness. While robustness demands that the algorithm maintains high calculation accuracy in the presence of noisy data, resilience focuses on survivability and infrastructure uptime during severe execution shocks. For instance, in decentralized decision networks or real-time control pipelines, resilience implies that if a primary compute node goes offline or network topologies experience sudden, critical dropouts, the architecture automatically activates fallback execution modes or degraded operational states. Consequently, the algorithm prevents sudden, hard system crashes and guarantees the continuity of vital processes under duress.",
+      "euRequirements": [
+        "Technical Robustness & Safety"
+      ],
+      "aiActProvisions": [
+        "Art. 9 – Risk management system",
+        "Art. 15 – Accuracy, robustness and cybersecurity"
+      ],
+      "otherFrameworks": "HLEG (resilience, fallback plan); AI Act Art. 15; NIST (secure and resilient); ISO/IEC 25010 (availability, fault tolerance, recoverability); Avižienis et al. (availability)",
+      "distinctFrom": "Robustness (bad inputs), containment (spread), reversibility (undoing)",
+      "url": "https://trustworthy-algorithms.com/properties/resilience"
+    },
+    {
+      "id": "reversibility",
+      "name": "Reversibility",
+      "dimension": "Technical",
+      "question": "Can the effects of an action be undone, returning to a valid state?",
+      "definition": "This property refers to the ability of an algorithm or system to undo, roll back, or safely reverse the effects of previously executed actions, restoring a prior valid state without causing unacceptable loss, inconsistency, or harm (Vidal, 2023). Distinct from supervision, which centers on the supervisor’s active decision workflow, reversibility focuses on the underlying technical capability to safely unwind algorithmic actions without leaving corrupted dependencies behind. For instance, in automated database synchronization or transactional algorithmic workflows, reversibility implies that if an optimization path encounters an execution anomaly or is manually overridden, the system triggers an automated state-rollback sequence. Consequently, the architecture ensures that all modified data fields are reverted to their baseline states, preventing systemic corruption and leaving the environment ready for a safe manual intervention.",
+      "euRequirements": [
+        "Human Agency & Oversight",
+        "Accountability"
+      ],
+      "aiActProvisions": [
+        "Art. 14 – Human oversight"
+      ],
+      "otherFrameworks": "HLEG (fallback plan); AI Act Art. 15 (fail-safe plans)",
+      "distinctFrom": "Supervision (the human decision to undo)",
+      "url": "https://trustworthy-algorithms.com/properties/reversibility"
+    },
+    {
+      "id": "robustness",
+      "name": "Robustness",
+      "dimension": "Technical",
+      "question": "Does output quality hold under noisy, unexpected, or shifted inputs?",
+      "definition": "This property refers to the ability of an algorithm to maintain correct and good performance under imperfect inputs and varying operating conditions (Shahrokni and Feldt, 2013). While resilience ensures infrastructure uptime during hardware shocks, and reversibility dictates how to roll back states after a failure, robustness demands that the algorithm’s internal mathematical logic natively absorbs statistical anomalies without collapsing. For instance, in automated decision-making or pattern-matching systems, robustness implies that if the incoming input data streams experience significant structural drift or become partially corrupted during high-throughput execution, the algorithm does not experience a hard mathematical failure or output volatile, unpredictable anomalies. Instead, its performance degrades gradually and predictably, and it flags inputs on which its confidence falls below a validated threshold rather than silently producing unreliable outputs. Consequently, the architecture prevents algorithmic volatility, ensuring consistency even when production data diverges from training assumptions.",
+      "euRequirements": [
+        "Technical Robustness & Safety"
+      ],
+      "aiActProvisions": [
+        "Art. 15 – Accuracy, robustness and cybersecurity"
+      ],
+      "otherFrameworks": "HLEG (technical robustness); AI Act Art. 15; NIST (valid and reliable)",
+      "distinctFrom": "Correctness (nominal inputs), resilience (component faults)",
+      "url": "https://trustworthy-algorithms.com/properties/robustness"
+    },
+    {
+      "id": "safety",
+      "name": "Safety",
+      "dimension": "Technical",
+      "question": "Does it avoid causing unacceptable harm to people, organizations, or the environment?",
+      "definition": "This property refers to the ability of an algorithm to operate without causing unacceptable harm to individuals, organizations, or the environment, ensuring that its decisions, actions, and outputs remain within defined risk boundaries under both expected and unforeseen conditions (Leveson, 2016). While security focuses on defending the system against hostile, intentional adversaries, safety handles internal structural failures, unexpected edge-case miscalculations, and systemic crashes. For instance, in automated robotics or cyber-physical decision pipelines, safety implies that the algorithm is constrained by rigid, deterministic boundary-checking routines that override probabilistic models if an action risks physical collision. Consequently, the architecture intercepts and blocks unsafe execution commands before they manifest externally, ensuring that the system fails safely without causing collateral damage.",
+      "euRequirements": [
+        "Technical Robustness & Safety"
+      ],
+      "aiActProvisions": [
+        "Art. 9 – Risk management system"
+      ],
+      "otherFrameworks": "HLEG (general safety); NIST (safe); ISO/IEC 25010 and Avižienis et al. (safety); Floridi & Cowls (non-maleficence)",
+      "distinctFrom": "Security (intentional harm), beneficence (net long-term effect)",
+      "url": "https://trustworthy-algorithms.com/properties/safety"
+    },
+    {
+      "id": "security",
+      "name": "Security",
+      "dimension": "Technical",
+      "question": "Does it resist someone who deliberately tries to exploit it?",
+      "definition": "This property refers to the ability of an algorithm and its associated infrastructure to prevent, detect, and respond to unauthorized access, adversarial actions, and intentional threats that may compromise its operation, assets, or decision-making processes (Avizienis et al., 2004). While safety mitigates accidental execution risks, and integrity guarantees the uncorrupted state of data structures, security explicitly addresses a hostile threat model where an attacker attempts to deliberately exploit software vulnerabilities. For instance, in high-stakes classification or authentication pipelines, security implies that the architecture incorporates proactive defenses against adversarial patches, data poisoning vectors, or model-evasion techniques. Consequently, the system maintains its operational defense and trust even when subjected to sophisticated, targeted attempts to deliberately deceive or compromise the algorithmic logic.",
+      "euRequirements": [
+        "Technical Robustness & Safety"
+      ],
+      "aiActProvisions": [
+        "Art. 15 – Accuracy, robustness and cybersecurity"
+      ],
+      "otherFrameworks": "HLEG (resilience to attack and security); AI Act Art. 15 (cybersecurity); NIST (secure and resilient); ISO/IEC 25010 (security); Avižienis et al. (confidentiality)",
+      "distinctFrom": "Safety (accidental harm), privacy (legitimate use)",
+      "url": "https://trustworthy-algorithms.com/properties/security"
+    },
+    {
+      "id": "communication",
+      "name": "Communication",
+      "dimension": "Socio-technical",
+      "question": "Do users know what the system does, what it cannot do, and when they are interacting with it?",
+      "definition": "This property refers to the ability of an algorithmic system to proactively communicate its purpose, capabilities, limitations, operational status, and potential risks to users and stakeholders, ensuring that interactions with the system are informed, transparent, and appropriately contextualized (Felzmann et al., 2020). Distinct from explainability, which details the rationale behind a single output, communication governs the systemic dissemination of what the model can and cannot achieve prior to or during operation. For instance, in deployed predictive or classification pipelines, communication implies that the interface dynamically displays clear notifications regarding the model’s error rates, the recency of its last update, and explicit warnings when a user input approaches out-of-distribution (OOD) thresholds. Thus, the architecture fosters a transparent operational environment, preventing misaligned expectations and mitigating user errors stemming from a lack of system awareness.",
+      "euRequirements": [
+        "Technical Robustness & Safety",
+        "Privacy & Data Governance",
+        "Transparency",
+        "Diversity, Non-discrimination & Fairness"
+      ],
+      "aiActProvisions": [
+        "Art. 13 – Transparency and provision of information to deployers",
+        "Art. 50 – Transparency obligations for certain AI systems"
+      ],
+      "otherFrameworks": "HLEG (communication, under transparency); AI Act Arts. 13 and 50",
+      "distinctFrom": "Explainability (a single decision)",
+      "url": "https://trustworthy-algorithms.com/properties/communication"
+    },
+    {
+      "id": "explainability",
+      "name": "Explainability",
+      "dimension": "Socio-technical",
+      "question": "Can it give those who need them the reasons for a specific output?",
+      "definition": "This property refers to the ability of an algorithm to generate human-understandable explanations that describe the reasons, causal factors, and decision-making processes underlying its outputs, predictions, or actions (Miller, 2019). While interpretability focuses on the raw structural legibility of the model’s math, explainability demands post-hoc mechanisms that answer why a specific decision was reached in a user-centric language. For instance, in automated scoring or resource-allocation pipelines, explainability implies that when an application is rejected, the system automatically generates a natural language counterfactual explanation detailing the exact minimum adjustments needed to alter the outcome. That way, the architecture bridges the gap between machine execution and human comprehension, providing the foundation for user understanding and informed trust.",
+      "euRequirements": [
+        "Transparency",
+        "Accountability"
+      ],
+      "aiActProvisions": [
+        "Art. 13 – Transparency and provision of information to deployers",
+        "Art. 86 – Right to explanation of individual decision-making"
+      ],
+      "otherFrameworks": "HLEG (explainability); NIST (explainable and interpretable); AI Act Art. 86; Floridi & Cowls (explicability)",
+      "distinctFrom": "Interpretability (model logic), communication (whole system)",
+      "url": "https://trustworthy-algorithms.com/properties/explainability"
+    },
+    {
+      "id": "interpretability",
+      "name": "Interpretability",
+      "dimension": "Socio-technical",
+      "question": "Can an expert read the model and anticipate its behavior without approximations?",
+      "definition": "This property refers to the degree of structural clarity and mathematical legibility of an algorithmic architecture, enabling its internal operations, weights, and parameter configurations to be directly inspected and comprehended by human experts without requiring post-hoc approximations (Lipton, 2018). Interpretability is placed in the socio-technical dimension because it is assessed with people: a model is interpretable to the extent that a qualified expert can read it and anticipate its behavior without post-hoc approximations. Observability is the symmetric case: it serves people, but it is verified on the system itself. While explainability addresses user-facing representations, interpretability focuses on the “glass-box” nature of the architecture itself, evaluating how easily a human can inspect the model’s inner mechanics. For instance, in risk-modeling or compliance pipelines, interpretability implies utilizing intrinsically constrained models—such as shallow decision trees or generalized additive models—where every internal weight and node split can be traced and verified. Consequently, the system allows engineers to mathematically audit the internal logic, facilitating the direct detection of structural flaws or hidden biases before deployment.",
+      "euRequirements": [
+        "Transparency"
+      ],
+      "aiActProvisions": [
+        "Art. 13 – Transparency and provision of information to deployers"
+      ],
+      "otherFrameworks": "NIST (explainable and interpretable); AI Act Arts. 13 and 14 (interpreting outputs)",
+      "distinctFrom": "Explainability (single decision), observability (runtime state)",
+      "url": "https://trustworthy-algorithms.com/properties/interpretability"
+    },
+    {
+      "id": "reliance",
+      "name": "Reliance",
+      "dimension": "Socio-technical",
+      "question": "Do people depend on the system as much as it warrants, no more and no less?",
+      "definition": "This property refers to the degree to which users can appropriately depend on an algorithm’s outputs, recommendations, or decisions, aligning their reliance behavior with the system’s actual capabilities, performance, and limitations to avoid both over-reliance and under-reliance (Raees and Papangelis, 2026). While supervision establishes the technical buttons to override the system, reliance manages the psychological and cognitive interface cues that ensure those buttons are used correctly. For instance, in automated diagnostic or anomaly-detection pipelines, reliance implies that the interface intentionally introduces cognitive friction—such as forcing the supervisor to review key conflicting data points before accepting a high-confidence recommendation—to combat complacency and alert fatigue. Consequently, the architecture actively balances human-machine collaboration, ensuring the supervisor remains an alert, analytical, and meaningful participant within the Human-in-the-Loop (HITL) framework.",
+      "euRequirements": [
+        "Human Agency & Oversight",
+        "Societal & Environmental Well-being"
+      ],
+      "aiActProvisions": [
+        "Art. 14 – Human oversight"
+      ],
+      "otherFrameworks": "HLEG and ALTAI (over-reliance); AI Act Art. 14(4)(b) (automation bias)",
+      "distinctFrom": "Supervision (ability to intervene), autonomy (influence on affected people)",
+      "url": "https://trustworthy-algorithms.com/properties/reliance"
+    },
+    {
+      "id": "supervision",
+      "name": "Supervision",
+      "dimension": "Socio-technical",
+      "question": "Can people intervene, override, or stop the system in time?",
+      "definition": "This property refers to the ability of human operators to monitor, supervise, intervene in, override, or halt the operation of an algorithm when necessary, ensuring that meaningful human control is maintained throughout the system’s lifecycle and decision-making processes (Amershi et al., 2019). Distinct from reversibility, which focuses on the automated technical rollback mechanism itself, supervision establishes the human-in-the-loop (HITL) or human-on-the-loop (HOTL) protocols required to govern execution. Oversight is only effective if operators can understand and use the controls within the time available; the usability of the oversight interface is therefore part of the evidence for supervision. For instance, in high-stakes clinical decision or financial risk pipelines, supervision implies that the algorithm cannot finalize a critical action without an explicit digital signature from a verified human supervisor, who is presented with clear veto options. Thus, the system ensures that ultimate control remains in human hands, preventing unchecked algorithmic autonomy from dictating sensitive operational outcomes.",
+      "euRequirements": [
+        "Human Agency & Oversight",
+        "Accountability"
+      ],
+      "aiActProvisions": [
+        "Art. 14 – Human oversight"
+      ],
+      "otherFrameworks": "HLEG (human oversight); AI Act Art. 14",
+      "distinctFrom": "Reversibility (technical undoing), reliance (behavior)",
+      "url": "https://trustworthy-algorithms.com/properties/supervision"
+    },
+    {
+      "id": "accessibility",
+      "name": "Accessibility",
+      "dimension": "Social",
+      "question": "Can people with diverse abilities use it on equal terms?",
+      "definition": "This property refers to the guarantee that an algorithmic system’s information pipelines, input mechanisms, and output disclosures are structurally designed to be perceived, operated, and understood by individuals with diverse cognitive, sensory, and physical capabilities (W3C, 2023). While explainability provides the rationale behind a decision, and contestability establishes the framework to challenge it, accessibility uniquely governs the multi-modal reachability of these assets. It demands that technical barriers do not prevent diverse populations from independently completing system inputs or consuming system outputs. Conformance with technical guidelines such as WCAG is a means, verified on the system; accessibility itself is placed in the social dimension because its standard is the right of equal access, and it is assessed with the affected populations rather than with the system’s operators. Distinct from fairness, which concerns the equity of outcomes for those who use the system, accessibility concerns whether people can use it at all. For instance, in automated public service platforms, accessibility implies that the system natively operationalizes programmatic semantic tags, flexible text-to-speech rendering, and low-cognitive-load layouts across its entire execution workflow. Consequently, the architecture prevents systemic digital disenfranchisement, ensuring that the interface of the socio-technical system remains an open, non-exclusionary gateway for all citizens.",
+      "euRequirements": [
+        "Diversity, Non-discrimination & Fairness"
+      ],
+      "aiActProvisions": [
+        "Art. 16(l) – Accessibility requirements"
+      ],
+      "otherFrameworks": "HLEG (accessibility and universal design); AI Act Art. 16(l); ISO/IEC 25010 (inclusivity)",
+      "distinctFrom": "Fairness (equity of outcomes)",
+      "url": "https://trustworthy-algorithms.com/properties/accessibility"
+    },
+    {
+      "id": "accountability",
+      "name": "Accountability",
+      "dimension": "Social",
+      "question": "Is someone identifiably responsible for each decision, and can a third party verify it?",
+      "definition": "This property refers to the assignment of responsibility for an algorithmic system’s decisions, actions, and impacts to identifiable parties, together with the evidence, documentation, and traceability that allow an independent third party to verify them throughout the system’s lifecycle (Diakopoulos, 2016). Execution traces and data lineage are the means that observability and provenance provide; accountability is the guarantee that someone answers for what they show. Distinct from observability, which serves engineers monitoring live execution, accountability serves auditors and authorities who must assess past decisions and assign liability. For instance, in high-stakes automated scoring or algorithmic auditing loops, accountability implies that every change in model parameters, data-filtering thresholds, or structural weights is securely logged in an immutable, tamper-evident ledger along with the human rationale behind that architectural modification. Thus, the architecture provides algorithmic and legal traceability, giving independent auditors the documentation needed to review, verify, and assign liability for algorithmic impacts.",
+      "euRequirements": [
+        "Transparency",
+        "Accountability"
+      ],
+      "aiActProvisions": [
+        "Art. 11 – Technical documentation",
+        "Art. 12 – Record-keeping",
+        "Art. 72 – Post-market monitoring"
+      ],
+      "otherFrameworks": "HLEG (accountability, auditability); NIST (accountable and transparent); ISO/IEC 25010 (accountability)",
+      "distinctFrom": "Observability and provenance (the traces), contestability (who triggers it)",
+      "url": "https://trustworthy-algorithms.com/properties/accountability"
+    },
+    {
+      "id": "autonomy",
+      "name": "Autonomy",
+      "dimension": "Social",
+      "question": "Can affected people decide for themselves, free of manipulation by the system?",
+      "definition": "This property refers to the ability of the people affected by an algorithmic system to make their own decisions without being manipulated, deceived, or unduly steered by it, including the option to refuse automated processing or to request a human alternative where this applies (Floridi & Cowls, 2019; Susser et al., 2019). Distinct from supervision, which concerns the operators’ control over the system, and from reliance, which concerns how much users depend on it, autonomy concerns the system’s influence over the people it affects. For instance, in recommender, persuasive, or conversational systems, autonomy implies that the system does not exploit known cognitive biases or vulnerabilities to push people toward choices that serve the operator rather than them, that persuasive intent and personalization are disclosed, and that consequential decisions offer a non-automated path. Consequently, the architecture keeps the system in the role of an aid to human decision-making rather than a substitute for it, consistent with the prohibition of manipulative techniques in Article 5 of the AI Act.",
+      "euRequirements": [
+        "Human Agency & Oversight"
+      ],
+      "aiActProvisions": [
+        "Art. 5 – Prohibited practices (manipulative and exploitative techniques)"
+      ],
+      "otherFrameworks": "HLEG (human agency); AI Act Art. 5; Floridi & Cowls (autonomy)",
+      "distinctFrom": "Supervision (operators), reliance (users’ dependence)",
+      "url": "https://trustworthy-algorithms.com/properties/autonomy"
+    },
+    {
+      "id": "beneficence",
+      "name": "Beneficence",
+      "dimension": "Social",
+      "question": "Is its cumulative effect on society and the environment positive?",
+      "definition": "This property refers to the ability of an algorithmic system to produce beneficial outcomes for individuals and society, maximizing positive impacts and contributing to human welfare, social good, and sustainable progress (Floridi & Cowls, 2019). While efficiency measures internal computational limits like CPU consumption, beneficence extends to systemic externalities, such as the overall carbon footprint of training infrastructure, human de-skilling risks, or political polarization vectors. For instance, in massive automated moderation networks or large-scale optimization deployments, beneficence implies the implementation of continuous sociological and environmental auditing frameworks that track job displacement rates within affected sectors or total megawatt-hour consumption metrics. That way, the architecture ensures that the algorithm’s operational success does not come at the expense of public well-being, climate goals, or democratic stability. Distinct from safety, which prevents specific harms caused by the system’s operation, beneficence requires a net positive effect on society and the environment over the long term.",
+      "euRequirements": [
+        "Societal & Environmental Well-being"
+      ],
+      "aiActProvisions": [],
+      "otherFrameworks": "HLEG (societal and environmental well-being); Floridi & Cowls (beneficence)",
+      "distinctFrom": "Safety (specific operational harms), efficiency (resource use)",
+      "url": "https://trustworthy-algorithms.com/properties/beneficence"
+    },
+    {
+      "id": "contestability",
+      "name": "Contestability",
+      "dimension": "Social",
+      "question": "Can an affected person challenge a decision and obtain a review?",
+      "definition": "This property refers to the ability of an algorithmic system to enable affected individuals and stakeholders to challenge, review, appeal, and seek correction of its decisions, outputs, or underlying processes, ensuring that potentially harmful, erroneous, or unfair outcomes can be meaningfully scrutinized and contested (Moreira et al., 2025). While supervision manages the live supervisor’s control during execution, contestability governs the rights and mechanisms available to the external end-user after a decision has been finalized. Distinct from accountability, which is triggered by auditors and authorities, contestability is triggered by the affected person, and it presupposes accountability: a decision can only be contested before someone who answers for it. For instance, in automated credit scoring or automated recruitment pipelines, contestability implies that the system interface provides an immediate “Dispute Decision” mechanism that automatically pauses the automated workflow and routes the entire case file—including its generated explanations—to an independent human review panel for manual override. Consequently, the architecture protects individual autonomy, transforming absolute algorithmic enforcement into an open, accountable process capable of manual correction.",
+      "euRequirements": [
+        "Human Agency & Oversight",
+        "Accountability"
+      ],
+      "aiActProvisions": [
+        "Art. 86 – Right to explanation of individual decision-making"
+      ],
+      "otherFrameworks": "HLEG (redress); AI Act Arts. 85 and 86",
+      "distinctFrom": "Accountability (auditors), supervision (live control)",
+      "url": "https://trustworthy-algorithms.com/properties/contestability"
+    },
+    {
+      "id": "fairness",
+      "name": "Fairness",
+      "dimension": "Social",
+      "question": "Does it treat people and groups without unjustified discrimination?",
+      "definition": "This property refers to the ability of an algorithmic system to make decisions and produce outcomes in a manner that avoids unjustified discrimination, bias, or disparate treatment, ensuring that individuals and groups are treated equitably according to relevant and legitimate criteria (Barocas et al., 2023). Distinct from beneficence, which assesses broad macro-environmental consequences, fairness targets specific group and individual equity metrics inside the model’s predictive distribution. For instance, in algorithmic predictive profiling or resource-allocation systems, fairness implies selecting the group fairness criterion appropriate to the context—such as equalized odds or demographic parity—enforcing it during training or post-processing, and monitoring it in operation across protected attributes like gender, race, or socio-economic background. Because these criteria cannot, in general, be satisfied simultaneously (Kleinberg et al., 2017; Chouldechova, 2017), the chosen criterion and its trade-offs must be documented. Thus, the architecture makes equity measurable and its trade-offs explicit, supporting compliance with non-discrimination standards.",
+      "euRequirements": [
+        "Privacy & Data Governance",
+        "Diversity, Non-discrimination & Fairness"
+      ],
+      "aiActProvisions": [
+        "Art. 10 – Data and data governance"
+      ],
+      "otherFrameworks": "HLEG (diversity, non-discrimination and fairness); AI Act Art. 10(2)(f); NIST (fair, with harmful bias managed); Floridi & Cowls (justice)",
+      "distinctFrom": "Accessibility (equal ability to use)",
+      "url": "https://trustworthy-algorithms.com/properties/fairness"
+    }
+  ]
+}
