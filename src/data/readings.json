@@ -1,1 +1,68 @@
-{}
+{
+  "reversibility": [
+    {
+      "title": "Machine Unlearning: A Comprehensive Survey",
+      "doi": "10.1145/3863934",
+      "year": 2026,
+      "date": "2026-12-01",
+      "authors": "Weiqi Wang, Zhiyi Tian, Chenhan Zhang et al.",
+      "venue": "ACM Computing Surveys",
+      "added": "2026-12-08"
+    }
+  ],
+  "security": [
+    {
+      "title": "Cybersecurity of Large Language Models Across the Deployment Life Cycle in Health Systems",
+      "doi": "10.2196/101715",
+      "year": 2026,
+      "date": "2026-10-08",
+      "authors": "Chun Joo Goh, Haoran Liu, Nethum Devendra et al.",
+      "venue": "JMIR Medical Informatics",
+      "added": "2026-12-08"
+    }
+  ],
+  "communication": [
+    {
+      "title": "Disclosure without the Social Penalty: A Trust-Preserving Standard for AI Transparency",
+      "doi": "10.1177/23794607261483325",
+      "year": 2026,
+      "date": "2026-10-29",
+      "authors": "Oliver S. Schilke, Martin Reimann",
+      "venue": "Behavioral Science & Policy",
+      "added": "2026-12-08"
+    }
+  ],
+  "interpretability": [
+    {
+      "title": "From Saliency Maps to Circuits: An Integrative Survey of Explainable AI and Mechanistic Interpretability",
+      "doi": "10.3390/make8100315",
+      "year": 2026,
+      "date": "2026-10-05",
+      "authors": "Andrei Dugăeșescu, Adina Magda Florea",
+      "venue": "Machine Learning and Knowledge Extraction",
+      "added": "2026-12-08"
+    }
+  ],
+  "reliance": [
+    {
+      "title": "Automation Bias and Deskilling in Radiology AI: A Confidence-stratified Triage Model for Workflow Integration",
+      "doi": "10.1148/ryai.260591",
+      "year": 2026,
+      "date": "2026-10-28",
+      "authors": "Nalan Karunanayake, Javin Schefflein, Binsheng Zhao et al.",
+      "venue": "Radiology Artificial Intelligence",
+      "added": "2026-12-08"
+    }
+  ],
+  "supervision": [
+    {
+      "title": "Triarchic corrigibility: a role-separated governance design pattern for AI-assisted decision-making",
+      "doi": "10.1007/s43681-026-01362-2",
+      "year": 2026,
+      "date": "2026-09-30",
+      "authors": "Markus C. Kolodziej",
+      "venue": "AI and Ethics",
+      "added": "2026-12-08"
+    }
+  ]
+}
