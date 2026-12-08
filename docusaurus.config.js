@@ -53,7 +53,6 @@ const config = {
           {to: '/framework', label: 'Framework', position: 'left'},
           {to: '/properties', label: 'Properties', position: 'left'},
           {to: '/research', label: 'Research', position: 'left'},
-          {type: 'search', position: 'right'},
           {
             type: 'html',
             position: 'right',
