@@ -2,6 +2,8 @@ import React from 'react';
 import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
 import PostCard from './PostCard';
+import ResourceList from './ResourceList';
+import resources from '@site/src/data/resources.json';
 import {DIMENSIONS, properties, postsWith} from './siteData';
 import styles from './Pages.module.css';
 
@@ -36,6 +38,16 @@ export default function PropertyPage({slug}) {
               <PostCard key={post.url} post={post} showKind />
             ))}
           </div>
+        )}
+        {resources.properties[slug]?.length > 0 && (
+          <>
+            <h2 className={styles.h2}>Tools, standards and reading</h2>
+            <p className={styles.lead}>
+              Selected external resources about {p.name.toLowerCase()}. They are also part of the{' '}
+              <Link to="/resources">list of resources</Link>.
+            </p>
+            <ResourceList items={resources.properties[slug]} />
+          </>
         )}
       </main>
     </Layout>
