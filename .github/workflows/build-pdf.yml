@@ -1,0 +1,66 @@
+name: Build framework PDF (ACM CSUR)
+
+# Runs ONLY when the framework article, its LaTeX generator, or its TikZ figures change
+# (never on daily resource-sync cron runs or edits to other pages).
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'src/pages/framework.mdx'
+      - 'tools/build-csur-latex.py'
+      - 'manuscript-csur/figures/**'
+      - '.github/workflows/build-pdf.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: framework-pdf
+  cancel-in-progress: true
+
+jobs:
+  build-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Regenerate LaTeX manuscript and BibTeX from framework.mdx
+        run: python3 tools/build-csur-latex.py
+
+      - name: Compile ACM CSUR manuscript to PDF (pdflatex + bibtex)
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: manuscript-csur
+          root_file: main.tex
+          args: -pdf -bibtex -interaction=nonstopmode -file-line-error
+
+      - name: Copy compiled PDF to static/pdf/
+        run: |
+          mkdir -p static/pdf
+          cp manuscript-csur/main.pdf static/pdf/what-makes-algorithms-trustworthy.pdf
+          ls -lh static/pdf/what-makes-algorithms-trustworthy.pdf
+
+      - name: Commit updated PDF and LaTeX sources and trigger site deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add static/pdf/what-makes-algorithms-trustworthy.pdf manuscript-csur/main.tex manuscript-csur/references.bib
+          if git diff --cached --quiet; then
+            echo "PDF and LaTeX sources unchanged."
+            exit 0
+          fi
+          git commit -m "Update compiled framework PDF and synced LaTeX sources"
+          git push
+          # A push made with GITHUB_TOKEN does not trigger other workflows: explicitly dispatch deploy.yml.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/dispatches" -f ref=main
