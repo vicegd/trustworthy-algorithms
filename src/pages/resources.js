@@ -1,10 +1,17 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
+import Heading from '@theme/Heading';
 import ResourceList from '@site/src/components/ResourceList';
 import {DIMENSIONS, properties} from '@site/src/components/siteData';
 import resources from '@site/src/data/resources.json';
 import styles from '@site/src/components/Pages.module.css';
+
+const DIM_COLORS = {
+  Technical: 'var(--ta-dim-technical)',
+  'Socio-technical': 'var(--ta-dim-socio)',
+  Social: 'var(--ta-dim-social)',
+};
 
 export default function Resources() {
   return (
@@ -21,48 +28,77 @@ export default function Resources() {
         </p>
 
         <nav className={styles.resIndex} aria-label="Contents">
-          <a href="#general">Frameworks, standards and regulation</a>
-          {DIMENSIONS.map((d) => (
-            <p key={d.name}>
-              <a href={`#${d.slug}-dimension`} className={styles.resIndexDim}>
-                {d.name}
+          <div className={styles.resIndexRow}>
+            <span className={styles.resIndexGroup}>General</span>
+            <div className={styles.resIndexItems}>
+              <a href="#general" className={styles.resIndexChip}>
+                Frameworks, standards and regulation
               </a>
-              {Object.entries(properties)
-                .filter(([slug, p]) => p.dimension === d.name && resources.properties[slug]?.length)
-                .map(([slug, p], i) => (
-                  <React.Fragment key={slug}>
-                    {i > 0 && ' · '}
-                    <a href={`#${slug}`}>{p.name}</a>
-                  </React.Fragment>
-                ))}
-            </p>
-          ))}
+            </div>
+          </div>
+
+          <div className={styles.resIndexDims}>
+            {DIMENSIONS.map((d) => {
+              const dimProps = Object.entries(properties).filter(
+                ([slug, p]) => p.dimension === d.name && resources.properties[slug]?.length,
+              );
+              return (
+                <div key={d.name} className={styles.resIndexRow} style={{'--dim-color': DIM_COLORS[d.name]}}>
+                  <a href={`#${d.slug}-dimension`} className={styles.resIndexDim}>
+                    <span className={styles.resIndexDot} aria-hidden="true" />
+                    <span>
+                      {d.name}
+                      <span className={styles.resIndexDimSub}>dimension</span>
+                    </span>
+                  </a>
+                  <div className={styles.resIndexItems}>
+                    {dimProps.map(([slug, p]) => (
+                      <a key={slug} href={`#${slug}`} className={styles.resIndexChip}>
+                        {p.name}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
           {(resources.incidents?.length > 0 || resources.venues?.length > 0) && (
-            <p>
-              {resources.incidents?.length > 0 && <a href="#incidents">Incidents</a>}
-              {resources.incidents?.length > 0 && resources.venues?.length > 0 && ' · '}
-              {resources.venues?.length > 0 && <a href="#venues">Venues</a>}
-            </p>
+            <div className={styles.resIndexRow}>
+              <span className={styles.resIndexGroup}>Reference</span>
+              <div className={styles.resIndexItems}>
+                {resources.incidents?.length > 0 && (
+                  <a href="#incidents" className={styles.resIndexChip}>
+                    Incidents
+                  </a>
+                )}
+                {resources.venues?.length > 0 && (
+                  <a href="#venues" className={styles.resIndexChip}>
+                    Venues
+                  </a>
+                )}
+              </div>
+            </div>
           )}
         </nav>
 
-        <h2 className={styles.h2} id="general">
+        <Heading as="h2" className={styles.h2} id="general">
           Frameworks, standards and regulation
-        </h2>
+        </Heading>
         <ResourceList items={resources.general} />
 
         {DIMENSIONS.map((d) => (
           <section key={d.name}>
-            <h2 className={styles.h2} id={`${d.slug}-dimension`}>
+            <Heading as="h2" className={styles.h2} id={`${d.slug}-dimension`}>
               {d.name} dimension
-            </h2>
+            </Heading>
             {Object.entries(properties)
               .filter(([slug, p]) => p.dimension === d.name && resources.properties[slug]?.length)
               .map(([slug, p]) => (
                 <div key={slug}>
-                  <h3 id={slug}>
+                  <Heading as="h3" id={slug}>
                     <Link to={`/properties/${slug}`}>{p.name}</Link>
-                  </h3>
+                  </Heading>
                   {p.question && <p className={styles.question}>{p.question}</p>}
                   <ResourceList items={resources.properties[slug]} />
                 </div>
@@ -72,9 +108,9 @@ export default function Resources() {
 
         {resources.incidents?.length > 0 && (
           <section>
-            <h2 className={styles.h2} id="incidents">
+            <Heading as="h2" className={styles.h2} id="incidents">
               Incidents
-            </h2>
+            </Heading>
             <p className={styles.lead}>
               Real cases in which an algorithm failed people, with the properties that were missing.
             </p>
@@ -84,9 +120,9 @@ export default function Resources() {
 
         {resources.venues?.length > 0 && (
           <section>
-            <h2 className={styles.h2} id="venues">
+            <Heading as="h2" className={styles.h2} id="venues">
               Venues
-            </h2>
+            </Heading>
             <p className={styles.lead}>Conferences and journals where research on trustworthy algorithms is published.</p>
             <ResourceList items={resources.venues} />
           </section>
