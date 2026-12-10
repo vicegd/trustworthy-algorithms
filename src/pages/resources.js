@@ -25,7 +25,8 @@ export default function Resources() {
           organized by the properties of the <Link to="/framework">framework</Link>. The same list is published on
           GitHub as <a href="https://github.com/vicegd/awesome-trustworthy-algorithms">Awesome Trustworthy Algorithms</a>,
           where suggestions are welcome. For open-source tools hosted on GitHub, stars and last-commit dates are
-          refreshed automatically whenever the site is rebuilt.
+          refreshed automatically whenever the site is rebuilt; a tool is marked <em>Inactive</em> when its
+          repository has had no commit in the last two years.
         </p>
 
         <nav className={styles.resIndex} aria-label="Contents">
