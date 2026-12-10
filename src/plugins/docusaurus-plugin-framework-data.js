@@ -98,7 +98,7 @@ export default function pluginFrameworkData(context) {
         title: 'What makes algorithms trustworthy?',
         author: 'Vicente García-Díaz',
         version,
-        doi: DOI,
+        archivedV1Doi: DOI,
         source: `${site}framework`,
         license: LICENSE,
         generated: new Date().toISOString().slice(0, 10),
