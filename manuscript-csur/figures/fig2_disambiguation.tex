@@ -1,5 +1,5 @@
-% Figure 2: Diagnostic decision trees for the three literature-grounded orthogonal partitions
-% Designed for ACM Computing Surveys (acmsmall); requires tikz (positioning, shapes, arrows.meta)
+% Figure 2: Diagnostic decision trees for the three literature-grounded partitions
+% Designed for acmart (acmsmall); requires tikz (positioning, shapes, arrows.meta)
 \begin{tikzpicture}[
   font=\sffamily,
   >=Latex,
@@ -13,7 +13,7 @@
     draw=black!65,
     fill=black!8,
     rounded corners=3pt,
-    minimum width=4.35cm,
+    minimum width=4.76cm,
     minimum height=0.68cm,
     align=center,
     font=\sffamily\scriptsize\bfseries,
@@ -21,21 +21,22 @@
   },
   cond/.style={
     anchor=west,
-    font=\sffamily\fontsize{6.5}{7.8}\selectfont,
+    font=\sffamily\fontsize{6.4}{7.6}\selectfont,
     text=black!80,
-    text width=2.82cm,
+    text width=2.62cm,
     align=left,
     inner sep=1.5pt
   },
   leaf/.style={
+    anchor=east,
     draw=#1!80!black,
     fill=#1!10,
     rounded corners=2.2pt,
-    minimum width=1.42cm,
+    minimum width=1.62cm,
     minimum height=0.40cm,
-    font=\sffamily\fontsize{6.4}{7.4}\selectfont\bfseries,
+    font=\sffamily\fontsize{6.3}{7.3}\selectfont\bfseries,
     text=#1!85!black,
-    inner xsep=2.5pt,
+    inner xsep=3pt,
     inner ysep=1.5pt,
     align=center
   }
@@ -46,88 +47,88 @@
 \definecolor{taSocial}{RGB}{109, 40, 217}
 
 % ---- Column 1: Failure-source partition ----
-\draw[card] (0, 0) rectangle (4.70, 7.05);
-\node[rootbox] at (2.35, 6.50) {1. Why did an algorithmic\\output fail?};
+\draw[card] (0, 0) rectangle (5.10, 7.05);
+\node[rootbox] at (2.55, 6.50) {1. Why did an algorithmic\\output fail?};
 
-\node[cond] (c11) at (0.18, 5.45) {Wrong on valid nominal input, unreproducible, or miscalibrated};
-\node[leaf=taTech] (l11) at (3.85, 5.45) {Correctness};
+\node[cond] (c11) at (0.16, 5.45) {Wrong on valid nominal input, unreproducible, or miscalibrated};
+\node[leaf=taTech] (l11) at (4.94, 5.45) {Correctness};
 \draw[->, black!45, thin] (c11.east) -- (l11.west);
 
-\node[cond] (c12) at (0.18, 4.35) {Degrades under non-adversarial noise, edge cases, or shift};
-\node[leaf=taTech] (l12) at (3.85, 4.35) {Robustness};
+\node[cond] (c12) at (0.16, 4.35) {Degrades under non-adversarial noise, edge cases, or shift};
+\node[leaf=taTech] (l12) at (4.94, 4.35) {Robustness};
 \draw[->, black!45, thin] (c12.east) -- (l12.west);
 
-\node[cond] (c13) at (0.18, 3.25) {Corrupted, truncated, or desynchronized artifact state};
-\node[leaf=taTech] (l13) at (3.85, 3.25) {Integrity};
+\node[cond] (c13) at (0.16, 3.25) {Corrupted, truncated, or desynchronized artifact state};
+\node[leaf=taTech] (l13) at (4.94, 3.25) {Integrity};
 \draw[->, black!45, thin] (c13.east) -- (l13.west);
 
-\node[cond] (c14) at (0.18, 2.15) {Internal sensor, component, or upstream dependency failed};
-\node[leaf=taTech] (l14) at (3.85, 2.15) {Resilience};
+\node[cond] (c14) at (0.16, 2.15) {Internal sensor, component, or upstream dependency failed};
+\node[leaf=taTech] (l14) at (4.94, 2.15) {Resilience};
 \draw[->, black!45, thin] (c14.east) -- (l14.west);
 
-\node[cond] (c15) at (0.18, 1.05) {Deliberate adversary manipulated or exploited the loop};
-\node[leaf=taTech] (l15) at (3.85, 1.05) {Security};
+\node[cond] (c15) at (0.16, 1.05) {Deliberate adversary manipulated or exploited the loop};
+\node[leaf=taTech] (l15) at (4.94, 1.05) {Security};
 \draw[->, black!45, thin] (c15.east) -- (l15.west);
 
 % ---- Column 2: Harm-management partition ----
-\begin{scope}[xshift=4.95cm]
-\draw[card] (0, 0) rectangle (4.70, 7.05);
-\node[rootbox] at (2.35, 6.50) {2. How is operational\\harm managed?};
+\begin{scope}[xshift=5.32cm]
+\draw[card] (0, 0) rectangle (5.10, 7.05);
+\node[rootbox] at (2.55, 6.50) {2. How is operational\\harm managed?};
 
-\node[cond] (c21) at (0.18, 5.45) {Keep execution inside hazard envelopes (prevent acute harm)};
-\node[leaf=taTech] (l21) at (3.85, 5.45) {Safety};
+\node[cond] (c21) at (0.16, 5.45) {Keep execution inside hazard envelopes (prevent acute harm)};
+\node[leaf=taTech] (l21) at (4.94, 5.45) {Safety};
 \draw[->, black!45, thin] (c21.east) -- (l21.west);
 
-\node[cond] (c22) at (0.18, 4.35) {Bound spatial, rate, or permission blast radius during fault};
-\node[leaf=taTech] (l22) at (3.85, 4.35) {Containment};
+\node[cond] (c22) at (0.16, 4.35) {Bound spatial, rate, or permission blast radius during fault};
+\node[leaf=taTech] (l22) at (4.94, 4.35) {Containment};
 \draw[->, black!45, thin] (c22.east) -- (l22.west);
 
-\node[cond] (c23) at (0.18, 3.25) {Sustain essential decision continuity \& recover via fallback};
-\node[leaf=taTech] (l23) at (3.85, 3.25) {Resilience};
+\node[cond] (c23) at (0.16, 3.25) {Sustain essential decision continuity \& recover via fallback};
+\node[leaf=taTech] (l23) at (4.94, 3.25) {Resilience};
 \draw[->, black!45, thin] (c23.east) -- (l23.west);
 
-\node[cond] (c24) at (0.18, 2.15) {Undo committed actions, state updates, or training influence};
-\node[leaf=taTech] (l24) at (3.85, 2.15) {Reversibility};
+\node[cond] (c24) at (0.16, 2.15) {Undo committed actions, state updates, or training influence};
+\node[leaf=taTech] (l24) at (4.94, 2.15) {Reversibility};
 \draw[->, black!45, thin] (c24.east) -- (l24.west);
 
-\node[cond] (c25) at (0.18, 1.05) {Enable qualified operators to override or halt in time};
-\node[leaf=taSocio] (l25) at (3.85, 1.05) {Supervision};
+\node[cond] (c25) at (0.16, 1.05) {Enable qualified operators to override or halt in time};
+\node[leaf=taSocio] (l25) at (4.94, 1.05) {Supervision};
 \draw[->, black!45, thin] (c25.east) -- (l25.west);
 \end{scope}
 
 % ---- Column 3: Visibility & transparency partition ----
-\begin{scope}[xshift=9.90cm]
-\draw[card] (0, 0) rectangle (4.70, 7.05);
-\node[rootbox] at (2.35, 6.50) {3. Who needs visibility,\\and into what?};
+\begin{scope}[xshift=10.64cm]
+\draw[card] (0, 0) rectangle (5.10, 7.05);
+\node[rootbox] at (2.55, 6.50) {3. Who needs visibility,\\and into what?};
 
-\node[cond] (c31) at (0.18, 5.55) {Static origin, lineage \& declared licensing/consent terms};
-\node[leaf=taTech] (l31) at (3.85, 5.55) {Provenance};
+\node[cond] (c31) at (0.16, 5.55) {Static origin, lineage \& declared licensing/consent terms};
+\node[leaf=taTech] (l31) at (4.94, 5.55) {Provenance};
 \draw[->, black!45, thin] (c31.east) -- (l31.west);
 
-\node[cond] (c32) at (0.18, 4.62) {External runtime reconstruction of live internal state};
-\node[leaf=taTech] (l32) at (3.85, 4.62) {Observability};
+\node[cond] (c32) at (0.16, 4.62) {External runtime reconstruction of live internal state};
+\node[leaf=taTech] (l32) at (4.94, 4.62) {Observability};
 \draw[->, black!45, thin] (c32.east) -- (l32.west);
 
-\node[cond] (c33) at (0.18, 3.68) {Direct global legibility of logic for experts (no proxy)};
-\node[leaf=taSocio] (l33) at (3.85, 3.68) {Interpretability};
+\node[cond] (c33) at (0.16, 3.68) {Direct global legibility of logic for experts (no proxy)};
+\node[leaf=taSocio] (l33) at (4.94, 3.68) {Interpretability};
 \draw[->, black!45, thin] (c33.east) -- (l33.west);
 
-\node[cond] (c34) at (0.18, 2.74) {Faithful, audience-tailored reasons for one specific output};
-\node[leaf=taSocio] (l34) at (3.85, 2.74) {Explainability};
+\node[cond] (c34) at (0.16, 2.74) {Faithful, audience-tailored reasons for one specific output};
+\node[leaf=taSocio] (l34) at (4.94, 2.74) {Explainability};
 \draw[->, black!45, thin] (c34.east) -- (l34.west);
 
-\node[cond] (c35) at (0.18, 1.80) {System-level disclosure of identity, scope \& error limits};
-\node[leaf=taSocio] (l35) at (3.85, 1.80) {Communication};
+\node[cond] (c35) at (0.16, 1.80) {System-level disclosure of identity, scope \& error limits};
+\node[leaf=taSocio] (l35) at (4.94, 1.80) {Communication};
 \draw[->, black!45, thin] (c35.east) -- (l35.west);
 
-\node[cond] (c36) at (0.18, 0.86) {Institutional answerability \& independent third-party audit};
-\node[leaf=taSocial] (l36) at (3.85, 0.86) {Accountability};
+\node[cond] (c36) at (0.16, 0.86) {Institutional answerability \& independent third-party audit};
+\node[leaf=taSocial] (l36) at (4.94, 0.86) {Accountability};
 \draw[->, black!45, thin] (c36.east) -- (l36.west);
 \end{scope}
 
 % Legend row below cards
-\node[leaf=taTech, minimum width=1.1cm, minimum height=0.30cm] at (4.65, -0.45) {Technical};
-\node[leaf=taSocio, minimum width=1.4cm, minimum height=0.30cm] at (7.30, -0.45) {Socio-technical};
-\node[leaf=taSocial, minimum width=1.1cm, minimum height=0.30cm] at (9.95, -0.45) {Social};
+\node[leaf=taTech, anchor=center, minimum width=1.3cm, minimum height=0.30cm] at (5.30, -0.45) {Technical};
+\node[leaf=taSocio, anchor=center, minimum width=1.6cm, minimum height=0.30cm] at (7.87, -0.45) {Socio-technical};
+\node[leaf=taSocial, anchor=center, minimum width=1.3cm, minimum height=0.30cm] at (10.44, -0.45) {Social};
 
 \end{tikzpicture}

@@ -26,12 +26,12 @@ OUT_DIR = REPO / "manuscript-csur"
 # Corporate / organizational authors that MUST be wrapped in outer braces in BibTeX
 ORG_AUTHORS = {
     "Amnesty International",
+    "Autoriteit Persoonsgegevens (Dutch DPA)",
     "Australian Government, Department of the Prime Minister and Cabinet",
     "Civil Resolution Tribunal of British Columbia",
     "European Commission, High-Level Expert Group on AI",
     "European Parliament and Council of the European Union",
     "Fortune",
-    "Hunton Andrews Kurth",
     "ISO/IEC",
     "MIT AI Risk Repository",
     "National Transportation Safety Board (NTSB)",
@@ -595,7 +595,7 @@ def render_table(header: list[str], rows: list[list[str]], url_to_key: dict[str,
     elif h0 == "Property" and ncols == 6:
         cap = "Operationalization of all 23 properties: representative engineering means, primary verification methods and metrics, assurance maturity, and primary lifecycle phases (F: formulation; D: design; V: verification; O: operation; A: audit)."
         lbl = "tab:operationalization"
-        spec = r"@{}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.085\textwidth}>{\raggedright\arraybackslash}p{0.245\textwidth}>{\raggedright\arraybackslash}p{0.295\textwidth}>{\raggedright\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.075\textwidth}@{}"
+        spec = r"@{}>{\raggedright\arraybackslash}p{0.125\textwidth}>{\raggedright\arraybackslash}p{0.075\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.295\textwidth}>{\raggedright\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.075\textwidth}@{}"
         env = "longtable"
         size = r"\scriptsize"
     elif h0.startswith("Assurance cluster") and ncols == 4:
@@ -619,7 +619,7 @@ def render_table(header: list[str], rows: list[list[str]], url_to_key: dict[str,
     elif h0 == "Property" and ncols == 9:
         cap = r"Quantitative bidirectional coverage of the 23 properties across eight international standards, statutes, and engineering taxonomies (\fullcirc\ standalone/explicit; \halfcirc\ partial/bundled; \emptycirc\ absent). Clause-level rationales are archived in \texttt{coverage\_evidence.csv}."
         lbl = "tab:coverage"
-        spec = r"@{}>{\raggedright\arraybackslash}p{0.17\textwidth}cccccccc@{}"
+        spec = r"@{}>{\raggedright\arraybackslash}p{0.19\textwidth}*{8}{>{\centering\arraybackslash}p{0.085\textwidth}}@{}"
         env = "table"
         size = r"\scriptsize"
         header = [
@@ -651,7 +651,17 @@ def render_table(header: list[str], rows: list[list[str]], url_to_key: dict[str,
     h_cells = [convert_inline(c, url_to_key) for c in header]
     body_lines = []
     for i, r in enumerate(rows):
-        cells = [convert_inline(c, url_to_key) for c in r]
+        row_cells = list(r)
+        # Abbreviate Dimension in operationalization table to prevent column collision
+        if lbl == "tab:operationalization" and len(row_cells) >= 2:
+            dim_map = {"Technical": "Tech", "Socio-technical": "Socio-tech", "Social": "Social"}
+            row_cells[1] = dim_map.get(row_cells[1].strip(), row_cells[1])
+        # Compact spaces around '/' in coverage totals row so adjacent columns never touch
+        if lbl == "tab:coverage" and i == len(rows) - 1:
+            row_cells = [row_cells[0]] + [c.replace(" / ", "/") for c in row_cells[1:]]
+        cells = [convert_inline(c, url_to_key) for c in row_cells]
+        if lbl == "tab:coverage" and i == len(rows) - 1:
+            cells = [cells[0]] + [r"{\tiny " + c + "}" for c in cells[1:]]
         # Add midrule before summary row in coverage or screening table
         if lbl in ("tab:coverage", "tab:screening") and i == len(rows) - 1:
             body_lines.append(r"\midrule")
@@ -868,6 +878,7 @@ def build_main_tex(mdx_text: str, url_to_key: dict[str, str]) -> str:
 \usepackage{longtable}
 \usepackage{array}
 \usepackage{placeins}
+\usepackage{xurl}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit}
 
