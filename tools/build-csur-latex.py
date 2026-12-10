@@ -127,12 +127,12 @@ def make_bib_key(raw_authors: str, year: str, title: str, used_keys: set[str]) -
     if raw_authors in ORG_AUTHORS:
         key_map = {
             "Amnesty International": "amnesty",
+            "Autoriteit Persoonsgegevens (Dutch DPA)": "dutchdpa",
             "Australian Government, Department of the Prime Minister and Cabinet": "ausgov",
             "Civil Resolution Tribunal of British Columbia": "crtbc",
             "European Commission, High-Level Expert Group on AI": "euhleg",
             "European Parliament and Council of the European Union": "euaiact",
             "Fortune": "fortune",
-            "Hunton Andrews Kurth": "hunton",
             "ISO/IEC": "isoiec",
             "MIT AI Risk Repository": "mitairisk",
             "National Transportation Safety Board (NTSB)": "ntsb",

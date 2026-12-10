@@ -12,6 +12,7 @@
 \usepackage{longtable}
 \usepackage{array}
 \usepackage{placeins}
+\usepackage{xurl}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit}
 
@@ -488,7 +489,7 @@ To substantiate the claim that all 23 properties are operationalizable---and to 
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
 \renewcommand{\arraystretch}{1.15}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.085\textwidth}>{\raggedright\arraybackslash}p{0.245\textwidth}>{\raggedright\arraybackslash}p{0.295\textwidth}>{\raggedright\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.075\textwidth}@{}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.125\textwidth}>{\raggedright\arraybackslash}p{0.075\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.295\textwidth}>{\raggedright\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.075\textwidth}@{}}
 \caption{Operationalization of all 23 properties: representative engineering means, primary verification methods and metrics, assurance maturity, and primary lifecycle phases (F: formulation; D: design; V: verification; O: operation; A: audit).}\label{tab:operationalization} \\
 \toprule
 \textbf{Property} & \textbf{Dimension} & \textbf{Representative engineering means} & \textbf{Primary verification methods \& metrics} & \textbf{Assurance maturity} & \textbf{Lifecycle} \\
@@ -504,23 +505,23 @@ To substantiate the claim that all 23 properties are operationalizable---and to 
 \endfoot
 \bottomrule
 \endlastfoot
-\textbf{Containment} & Technical & Sandboxes, capability/least-privilege boundaries, circuit breakers, rate/action quotas \citep{holzmann2005reliable} & Fault-injection blast-radius tests, privilege-escalation audits, tool-call scope verification & Moderate & D, V, O \\
-\textbf{Correctness} & Technical & Formal invariants, deterministic builds, post-hoc calibration \citep{hoare1969axiomatic,guo2017calibration} & Formal proofs, property-based testing, task error \& expected calibration error (ECE), seed reproducibility & High & D, V, O \\
-\textbf{Efficiency} & Technical & Pruning, quantization, algorithmic complexity bounds, carbon-aware scheduling \citep{schwartz2020green} & WCET / tail-latency (p99) bounds, peak memory, FLOPs, per-inference joules \& throughput under load & High & D, V, O \\
-\textbf{Integrity} & Technical & Cryptographic checksums, schema validation, artifact signing, immutable feature stores \citep{breck2019data} & Hash/signature verification, continuous schema \& distribution-integrity checks, supply-chain attestations & High & F, D, O \\
-\textbf{Observability} & Technical & Structured telemetry, distributed tracing, drift \& confidence monitors \citep{majors2026observability} & State-reconstruction coverage audits, trace completeness, mean time to detect (MTTD) injected anomalies & High & D, V, O \\
-\textbf{Privacy} & Technical & Differential privacy (DP-SGD), data minimization, federated or encrypted computation \citep{dwork2014algorithmic} & Formal ($\varepsilon$, $\delta$)-privacy budgets, membership-inference \citep{shokri2017membership} \& gradient-leakage attacks \citep{zhu2019deep} & Moderate & F, D, V, O \\
-\textbf{Provenance} & Technical & Lineage graphs (W3C PROV-DM), datasheets, dataset/model registries \citep{moreau2013prov,gebru2021datasheets} & End-to-end lineage completeness, cryptographic origin proofs, automated license \& consent-metadata audits \citep{longpre2024large} & Moderate & F, D, A \\
-\textbf{Resilience} & Technical & Redundant pipelines, rule-based fallbacks, graceful degradation, self-adaptation \citep{weyns2020introduction} & Chaos engineering experiments \citep{basiri2016chaos}, dependency-failure drills, MTTR \& degraded-mode SLOs & High & D, V, O \\
-\textbf{Reversibility} & Technical & Transactional sagas, state snapshots, versioned rollbacks, sharded machine unlearning \citep{garciamolina1987sagas,bourtoule2021machine} & Automated rollback \& compensation drills, state-equivalence checks, unlearning removal-verification audits & Emerging & D, V, O, A \\
-\textbf{Robustness} & Technical & Data augmentation, invariant risk minimization, OOD detectors, selective abstention & Corruption \& shift benchmarks (ImageNet-C, WILDS; \cite{hendrycks2019benchmarking}; \cite{koh2021wilds}), worst-group accuracy, OOD AUROC & Moderate & V, O \\
-\textbf{Safety} & Technical & Control-barrier functions, runtime safety shields, fail-safe interlocks, reward-hacking mitigations \citep{amodei2016concrete} & Hazard analysis (STPA; \cite{leveson2011engineering}), formal invariant checking, worst-case simulation \& safety-case review & Moderate & F, D, V, O \\
-\textbf{Security} & Technical & Adversarial training \citep{madry2018deep}, certified defenses, prompt/input sanitization, rate-limited APIs & Adaptive adversarial evasion/poisoning evaluations \citep{biggio2018wild,vassilev2025adversarial}, red-teaming & Moderate & D, V, O \\
-\textbf{Communication} & Socio-technical & System \& model cards \citep{mitchell2019model}, AI-interaction notices, calibrated uncertainty badges \citep{amershi2019guidelines} & Disclosure-completeness checklists, controlled user-comprehension \& expectation-calibration studies & Moderate & D, V, O \\
-\textbf{Explainability} & Socio-technical & Post-hoc local attributions (LIME, SHAP; \cite{ribeiro2016why}; \cite{lundberg2017unified}), counterfactual recourse \citep{wachter2018counterfactual} & Faithfulness \& stability metrics, counterfactual validity/actionability, human-grounded decision-task evaluations \citep{liao2020questioning} & Moderate & D, V, O, A \\
-\textbf{Interpretability} & Socio-technical & Glass-box architectures (sparse linear/rule lists, generalized additive models, decision trees; \cite{rudin2019stop}) & Application- and human-grounded simulatability \& flaw-detection tests \citep{doshivelez2017rigorous,lipton2018mythos} & Moderate & D, V \\
-\textbf{Reliance} & Socio-technical & Cognitive forcing functions, calibrated confidence displays, selective abstention \& friction prompts & Empirical human--AI studies measuring Appropriate Reliance / Relative AI Reliance (RAIR) \& over-/under-reliance rates \citep{schemmer2023appropriate,raees2026trust} & Emerging & V, O \\
-\textbf{Supervision} & Socio-technical & Human-in-/on-the-loop review queues, dead-man switches, pause/kill controls, escalation workflows & Operator-in-the-loop drills, intervention latency, error-detection recall \& override effectiveness under load \citep{green2022flaws} & Emerging & D, V, O \\
+\textbf{Containment} & Tech & Sandboxes, capability/least-privilege boundaries, circuit breakers, rate/action quotas \citep{holzmann2005reliable} & Fault-injection blast-radius tests, privilege-escalation audits, tool-call scope verification & Moderate & D, V, O \\
+\textbf{Correctness} & Tech & Formal invariants, deterministic builds, post-hoc calibration \citep{hoare1969axiomatic,guo2017calibration} & Formal proofs, property-based testing, task error \& expected calibration error (ECE), seed reproducibility & High & D, V, O \\
+\textbf{Efficiency} & Tech & Pruning, quantization, algorithmic complexity bounds, carbon-aware scheduling \citep{schwartz2020green} & WCET / tail-latency (p99) bounds, peak memory, FLOPs, per-inference joules \& throughput under load & High & D, V, O \\
+\textbf{Integrity} & Tech & Cryptographic checksums, schema validation, artifact signing, immutable feature stores \citep{breck2019data} & Hash/signature verification, continuous schema \& distribution-integrity checks, supply-chain attestations & High & F, D, O \\
+\textbf{Observability} & Tech & Structured telemetry, distributed tracing, drift \& confidence monitors \citep{majors2026observability} & State-reconstruction coverage audits, trace completeness, mean time to detect (MTTD) injected anomalies & High & D, V, O \\
+\textbf{Privacy} & Tech & Differential privacy (DP-SGD), data minimization, federated or encrypted computation \citep{dwork2014algorithmic} & Formal ($\varepsilon$, $\delta$)-privacy budgets, membership-inference \citep{shokri2017membership} \& gradient-leakage attacks \citep{zhu2019deep} & Moderate & F, D, V, O \\
+\textbf{Provenance} & Tech & Lineage graphs (W3C PROV-DM), datasheets, dataset/model registries \citep{moreau2013prov,gebru2021datasheets} & End-to-end lineage completeness, cryptographic origin proofs, automated license \& consent-metadata audits \citep{longpre2024large} & Moderate & F, D, A \\
+\textbf{Resilience} & Tech & Redundant pipelines, rule-based fallbacks, graceful degradation, self-adaptation \citep{weyns2020introduction} & Chaos engineering experiments \citep{basiri2016chaos}, dependency-failure drills, MTTR \& degraded-mode SLOs & High & D, V, O \\
+\textbf{Reversibility} & Tech & Transactional sagas, state snapshots, versioned rollbacks, sharded machine unlearning \citep{garciamolina1987sagas,bourtoule2021machine} & Automated rollback \& compensation drills, state-equivalence checks, unlearning removal-verification audits & Emerging & D, V, O, A \\
+\textbf{Robustness} & Tech & Data augmentation, invariant risk minimization, OOD detectors, selective abstention & Corruption \& shift benchmarks (ImageNet-C, WILDS; \cite{hendrycks2019benchmarking}; \cite{koh2021wilds}), worst-group accuracy, OOD AUROC & Moderate & V, O \\
+\textbf{Safety} & Tech & Control-barrier functions, runtime safety shields, fail-safe interlocks, reward-hacking mitigations \citep{amodei2016concrete} & Hazard analysis (STPA; \cite{leveson2011engineering}), formal invariant checking, worst-case simulation \& safety-case review & Moderate & F, D, V, O \\
+\textbf{Security} & Tech & Adversarial training \citep{madry2018deep}, certified defenses, prompt/input sanitization, rate-limited APIs & Adaptive adversarial evasion/poisoning evaluations \citep{biggio2018wild,vassilev2025adversarial}, red-teaming & Moderate & D, V, O \\
+\textbf{Communication} & Socio-tech & System \& model cards \citep{mitchell2019model}, AI-interaction notices, calibrated uncertainty badges \citep{amershi2019guidelines} & Disclosure-completeness checklists, controlled user-comprehension \& expectation-calibration studies & Moderate & D, V, O \\
+\textbf{Explainability} & Socio-tech & Post-hoc local attributions (LIME, SHAP; \cite{ribeiro2016why}; \cite{lundberg2017unified}), counterfactual recourse \citep{wachter2018counterfactual} & Faithfulness \& stability metrics, counterfactual validity/actionability, human-grounded decision-task evaluations \citep{liao2020questioning} & Moderate & D, V, O, A \\
+\textbf{Interpretability} & Socio-tech & Glass-box architectures (sparse linear/rule lists, generalized additive models, decision trees; \cite{rudin2019stop}) & Application- and human-grounded simulatability \& flaw-detection tests \citep{doshivelez2017rigorous,lipton2018mythos} & Moderate & D, V \\
+\textbf{Reliance} & Socio-tech & Cognitive forcing functions, calibrated confidence displays, selective abstention \& friction prompts & Empirical human--AI studies measuring Appropriate Reliance / Relative AI Reliance (RAIR) \& over-/under-reliance rates \citep{schemmer2023appropriate,raees2026trust} & Emerging & V, O \\
+\textbf{Supervision} & Socio-tech & Human-in-/on-the-loop review queues, dead-man switches, pause/kill controls, escalation workflows & Operator-in-the-loop drills, intervention latency, error-detection recall \& override effectiveness under load \citep{green2022flaws} & Emerging & D, V, O \\
 \textbf{Accessibility} & Social & Inclusive UI \& screen-reader semantics, multimodal disclosures, assistive-technology tolerance \citep{w3c2023web} & Automated \& manual WCAG conformance paired with participatory testing across disabled user groups \citep{trewin2019considerations} & Moderate & D, V, O \\
 \textbf{Accountability} & Social & End-to-end internal audit frameworks (SMACTR; \cite{raji2020closing}), role-responsibility matrices, immutable audit trails & Independent third-party conformity \& algorithmic audits, evidence-chain traceability, liability-assignment verification \citep{wieringa2020what} & Moderate & F, V, O, A \\
 \textbf{Autonomy} & Social & Non-coercive choice architectures, frictionless opt-out, non-algorithmic human alternatives & Dark-pattern \& manipulation audits \citep{susser2019technology}, opt-out usability \& parity checks & Emerging & F, D, V, O \\
@@ -642,7 +643,7 @@ Appendix~\ref{app:reference} records the property-level correspondence across ex
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
 \renewcommand{\arraystretch}{1.15}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}cccccccc@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}*{8}{>{\centering\arraybackslash}p{0.085\textwidth}}@{}}
 \toprule
 \textbf{Property} & \textbf{HLEG} & \textbf{AI Act} & \textbf{NIST} & \textbf{OECD} & \textbf{25010} & \textbf{25059} & \textbf{24028} & \textbf{Avi{\v{z}}.} \\
 \midrule
@@ -670,7 +671,7 @@ Appendix~\ref{app:reference} records the property-level correspondence across ex
 \textbf{Contestability} & \fullcirc{} & \fullcirc{} & \emptycirc{} & \emptycirc{} & \emptycirc{} & \emptycirc{} & \emptycirc{} & \emptycirc{} \\
 \textbf{Fairness} & \fullcirc{} & \fullcirc{} & \fullcirc{} & \fullcirc{} & \emptycirc{} & \emptycirc{} & \fullcirc{} & \emptycirc{} \\
 \midrule
-\textbf{Standalone (\fullcirc{}) / Partial (\halfcirc{}) / Absent (\emptycirc{})} & \textbf{16 / 5 / 2} & \textbf{16 / 6 / 1} & \textbf{3 / 8 / 12} & \textbf{8 / 4 / 11} & \textbf{8 / 2 / 13} & \textbf{5 / 5 / 13} & \textbf{11 / 3 / 9} & \textbf{4 / 3 / 16} \\
+\textbf{Standalone (\fullcirc{}) / Partial (\halfcirc{}) / Absent (\emptycirc{})} & {\tiny \textbf{16/5/2}} & {\tiny \textbf{16/6/1}} & {\tiny \textbf{3/8/12}} & {\tiny \textbf{8/4/11}} & {\tiny \textbf{8/2/13}} & {\tiny \textbf{5/5/13}} & {\tiny \textbf{11/3/9}} & {\tiny \textbf{4/3/16}} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -713,7 +714,7 @@ To test whether the taxonomy captures real failure modes across paradigms withou
 \textbf{Facebook Myanmar amplification} (2017) & ML ranking \& recommender & Engagement-maximizing feed and group recommendation algorithms systematically amplified anti-Rohingya hate speech and incitement to mass violence. & \textit{Beneficence}, \textit{Autonomy}, \textit{Accountability} & \citet{amnesty2022social} \\
 \textbf{Boeing 737 MAX MCAS} (2018) & Cyber-physical control & Flight-control software relied on a single sensor, repeatedly forced the nose down, and was omitted from pilot manuals. & \textit{Safety}, \textit{Resilience}, \textit{Communication}, \textit{Supervision} & \citet{ushouse2020final} \\
 \textbf{Uber ATG / Elaine Herzberg} (2018) & Autonomous vehicle & Perception pipeline failed to classify a pedestrian crossing outside a crosswalk while the safety driver failed to watch the road. & \textit{Safety}, \textit{Robustness}, \textit{Supervision}, \textit{Reliance} & \citet{ntsb2019collision} \\
-\textbf{Clearview AI} (2020) & ML biometrics & Billions of facial images were scraped without consent or legal basis to build an identification search engine. & \textit{Provenance}, \textit{Privacy}, \textit{Autonomy} & \citet{hunton2024dutch} \\
+\textbf{Clearview AI} (2020) & ML biometrics & Billions of facial images were scraped without consent or legal basis to build an identification search engine. & \textit{Provenance}, \textit{Privacy}, \textit{Autonomy} & \citet{dutchdpa2024dutch} \\
 \textbf{Proctorio remote exam proctoring} (2020) & ML monitoring \& detection & Automated gaze- and face-detection algorithms flagged disabled students using assistive zoom or atypical movements as cheating and failed disproportionately on darker skin tones. & \textit{Accessibility}, \textit{Fairness}, \textit{Privacy} & \citet{mitairisk2020incident} \\
 \textbf{UK A-level exam grading} (2020) & Statistical allocation & Standardization algorithm systematically downgraded students from larger, disadvantaged schools without transparent individual review. & \textit{Fairness}, \textit{Explainability}, \textit{Contestability} & \citet{ofqual2020awarding} \\
 \textbf{Dutch childcare benefits scandal} (2021) & Risk scoring system & Risk-profiling system used nationality indicators, wrongly accusing thousands of families of fraud without effective redress. & \textit{Fairness}, \textit{Privacy}, \textit{Contestability}, \textit{Accountability} & \citet{amnesty2021xenophobic} \\
