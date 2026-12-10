@@ -472,9 +472,9 @@
     },
     {
       "name": "Moffatt v. Air Canada",
-      "url": "https://en.wikipedia.org/wiki/Moffatt_v._Air_Canada",
+      "url": "https://www.dww.com/articles/bc-tribunal-finds-air-canada-liable-for-inaccurate-advice-given-by-website-chatbot",
       "year": "2024",
-      "note": "An airline chatbot gave a passenger wrong refund information, and a tribunal held the airline responsible for it.",
+      "note": "An airline chatbot gave a passenger wrong refund information, and the BC Civil Resolution Tribunal (2024 BCCRT 149) held the airline responsible for it.",
       "properties": [
         "correctness",
         "communication",
@@ -483,7 +483,7 @@
     },
     {
       "name": "Dutch childcare benefits scandal",
-      "url": "https://en.wikipedia.org/wiki/Dutch_childcare_benefits_scandal",
+      "url": "https://www.amnesty.nl/content/uploads/2021/10/20211014_FINAL_Xenophobic-Machines.pdf",
       "year": "2021",
       "note": "A risk system of the tax authority, which used nationality as a factor, wrongly accused thousands of families of fraud, and they had no effective way to challenge it.",
       "properties": [
@@ -495,7 +495,7 @@
     },
     {
       "name": "Zillow Offers",
-      "url": "https://en.wikipedia.org/wiki/Zillow",
+      "url": "https://www.businessinsider.com/timeline-of-how-zillow-stopped-buying-homes-over-two-weeks-2021-11",
       "year": "2021",
       "note": "An automated home-valuation model failed under rapid housing-market shifts, delaying anomaly detection while committing irreversible home purchases at large losses.",
       "properties": [
@@ -506,9 +506,9 @@
     },
     {
       "name": "Clearview AI",
-      "url": "https://en.wikipedia.org/wiki/Clearview_AI",
+      "url": "https://www.hunton.com/privacy-and-cybersecurity-law-blog/dutch-regulator-fines-clearview-ai-30-5-million-euros",
       "year": "2020",
-      "note": "Billions of facial images were scraped from the web without consent or legal basis to train a facial-recognition search engine.",
+      "note": "Billions of facial images were scraped from the web without consent or legal basis to train a facial-recognition search engine, resulting in multiple European GDPR fines.",
       "properties": [
         "provenance",
         "privacy",
@@ -528,7 +528,7 @@
     },
     {
       "name": "UK exam grading algorithm",
-      "url": "https://en.wikipedia.org/wiki/2020_United_Kingdom_school_exam_grading_controversy",
+      "url": "https://www.gov.uk/government/publications/awarding-gcse-as-a-levels-in-summer-2020-interim-report",
       "year": "2020",
       "note": "An algorithm that replaced cancelled exams downgraded many students, especially from disadvantaged schools, and was withdrawn after protests.",
       "properties": [
@@ -539,7 +539,7 @@
     },
     {
       "name": "Boeing 737 MAX MCAS",
-      "url": "https://en.wikipedia.org/wiki/Maneuvering_Characteristics_Augmentation_System",
+      "url": "https://democrats-transportation.house.gov/imo/media/doc/2020.09.15%20FINAL%20737%20MAX%20Report%20for%20Public%20Release.pdf",
       "year": "2018",
       "note": "Flight control software that relied on a single sensor repeatedly pushed the nose down, and pilots had not been told it existed.",
       "properties": [
@@ -550,10 +550,10 @@
       ]
     },
     {
-      "name": "Death of Elaine Herzberg",
-      "url": "https://en.wikipedia.org/wiki/Death_of_Elaine_Herzberg",
+      "name": "Death of Elaine Herzberg (Uber ATG)",
+      "url": "https://www.ntsb.gov/investigations/accidentreports/reports/har1903.pdf",
       "year": "2018",
-      "note": "A self-driving test vehicle failed to classify a pedestrian in time while its safety driver was not watching the road.",
+      "note": "A self-driving test vehicle failed to classify a pedestrian in time while its safety driver was not watching the road (NTSB/HAR-19/03).",
       "properties": [
         "safety",
         "robustness",
@@ -574,7 +574,7 @@
     },
     {
       "name": "COMPAS recidivism scores",
-      "url": "https://en.wikipedia.org/wiki/COMPAS_(software)",
+      "url": "https://www.propublica.org/article/machine-bias-risk-assessments-in-criminal-sentencing",
       "year": "2016",
       "note": "Risk scores used by US courts wrongly labelled Black defendants who did not reoffend as high risk almost twice as often as white defendants.",
       "properties": [
@@ -585,7 +585,7 @@
     },
     {
       "name": "Robodebt",
-      "url": "https://en.wikipedia.org/wiki/Robodebt_scheme",
+      "url": "https://www.pmc.gov.au/resources/government-response-royal-commission-robodebt-scheme",
       "year": "2016",
       "note": "An automated Australian scheme estimated welfare debts by averaging annual income and sent hundreds of thousands of incorrect debt notices, shifting the burden of proof to citizens.",
       "properties": [
@@ -607,9 +607,9 @@
     },
     {
       "name": "Knight Capital",
-      "url": "https://en.wikipedia.org/wiki/Knight_Capital_Group",
+      "url": "https://www.wilmerhale.com/en/insights/client-alerts/knight-capital-settles-rule-15c3-5-violations-with-sec-agrees-to-pay-12-million",
       "year": "2012",
-      "note": "A faulty deployment reactivated obsolete trading code that sent erroneous orders for 45 minutes and cost the firm about 440 million dollars.",
+      "note": "A faulty deployment reactivated obsolete trading code that sent erroneous orders for 45 minutes and cost the firm about 440 million dollars (SEC Release No. 34-70694).",
       "properties": [
         "correctness",
         "containment",
@@ -618,8 +618,8 @@
       ]
     },
     {
-      "name": "British Post Office scandal",
-      "url": "https://en.wikipedia.org/wiki/British_Post_Office_scandal",
+      "name": "British Post Office Horizon scandal",
+      "url": "https://www.postofficehorizoninquiry.org.uk/",
       "year": "1999",
       "note": "Errors in the Horizon accounting software were treated as proof of theft, and hundreds of subpostmasters were prosecuted.",
       "properties": [
@@ -641,7 +641,7 @@
     },
     {
       "name": "Ariane 5 Flight 501",
-      "url": "https://en.wikipedia.org/wiki/Ariane_flight_V88",
+      "url": "https://inria.hal.science/inria-00073613/document",
       "year": "1996",
       "note": "A reused inertial-reference velocity conversion overflowed a 16-bit integer and shut down both the primary and backup guidance computers simultaneously.",
       "properties": [
@@ -652,9 +652,9 @@
     },
     {
       "name": "Therac-25",
-      "url": "https://en.wikipedia.org/wiki/Therac-25",
+      "url": "https://web.mit.edu/6.033/2004/wwwdocs/papers/Therac_1.html",
       "year": "1985",
-      "note": "A software race condition combined with the removal of hardware safety interlocks delivered lethal radiation overdoses to patients.",
+      "note": "A software race condition combined with the removal of hardware safety interlocks delivered lethal radiation overdoses to patients (Leveson & Turner, 1993).",
       "properties": [
         "correctness",
         "safety",

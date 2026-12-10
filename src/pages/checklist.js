@@ -128,6 +128,32 @@ export default function Checklist() {
           </label>
         </div>
 
+        <div className={styles.scoringGuide} aria-label="How to score each property">
+          <p>
+            <strong>How to answer (including multi-clause questions):</strong> Several questions combine two or three
+            tightly linked clauses (for instance, <em>Correctness</em> asks about specification conformance and
+            reproducibility). Score each item conservatively:
+          </p>
+          <ul>
+            <li>
+              <strong>Yes:</strong> Every clause of the question is substantiated by verifiable evidence (tests, proofs,
+              audits, or documented operational controls).
+            </li>
+            <li>
+              <strong>Partly:</strong> Only some clauses are met, controls are partial or informal, or verification has
+              not yet been repeated in production—record what is missing in the notes box.
+            </li>
+            <li>
+              <strong>No:</strong> The guarantee is not addressed or has known unmitigated gaps.
+            </li>
+            <li>
+              <strong>N/A:</strong> The property is genuinely not triggered by the system&apos;s algorithmic delegation
+              loop (e.g., personal privacy in non-personal physical telemetry); briefly justify the exclusion in the
+              notes box.
+            </li>
+          </ul>
+        </div>
+
         <div className={styles.archetypeBar}>
           <label className={styles.archetypeSelectWrap}>
             <span>System archetype preset:</span>
@@ -167,84 +193,96 @@ export default function Checklist() {
           </span>
         </div>
 
-        {DIMENSIONS.map((d) => (
-          <section key={d.name} className={styles.dimension} style={{'--dim-color': COLORS[d.name]}}>
-            <h2 className={styles.dimTitle}>{d.name} dimension</h2>
-            <p className={styles.dimText}>{d.text}</p>
-            <ol className={styles.items}>
-              {propertiesOf(d.name).map((p) => {
-                const det = details[p.slug] || {};
-                const archInfo = archetype !== 'custom' ? det.archetypes?.[archetype] : null;
-                return (
-                  <li key={p.slug} className={styles.item}>
-                    <fieldset className={styles.fieldset}>
-                      <legend className={styles.question}>
-                        {archInfo && (
-                          <span className={`${styles.tierPill} ${TIER_CLASS[archInfo.tier] || ''}`}>
-                            {archInfo.tier}
-                          </span>
-                        )}
-                        <Link className={styles.prop} to={`/properties/${p.slug}`}>
-                          {p.name}
-                        </Link>
-                        {p.question}
-                      </legend>
-                      {archInfo?.note && (
-                        <p className={styles.archetypeHint}>
-                          <strong>Archetype focus:</strong> {archInfo.note}
-                        </p>
-                      )}
-                      <div className={styles.options}>
-                        {ANSWERS.map((a) => (
-                          <label key={a} className={styles.option}>
-                            <input
-                              type="radio"
-                              name={p.slug}
-                              value={a}
-                              checked={answers[p.slug] === a}
-                              onChange={() => setAnswers({...answers, [p.slug]: a})}
-                            />
-                            {a}
-                          </label>
-                        ))}
-                      </div>
-                      {(det.verificationMethods || det.engineeringMeans) && (
-                        <details className={styles.evidenceDetails}>
-                          <summary>
-                            Verification methods &amp; engineering means
-                            {det.assuranceMaturity ? ` (maturity: ${det.assuranceMaturity})` : ''}
-                          </summary>
-                          <div className={styles.evidenceBody}>
-                            {det.engineeringMeans && (
-                              <p>
-                                <strong>Engineering means:</strong>{' '}
-                                <span dangerouslySetInnerHTML={{__html: det.engineeringMeans}} />
-                              </p>
+        {(() => {
+          let offset = 1;
+          return DIMENSIONS.map((d) => {
+            const dimProps = propertiesOf(d.name);
+            const startNum = offset;
+            offset += dimProps.length;
+            return (
+              <section key={d.name} className={styles.dimension} style={{'--dim-color': COLORS[d.name]}}>
+                <h2 className={styles.dimTitle}>
+                  {d.name} dimension ({startNum}–{startNum + dimProps.length - 1})
+                </h2>
+                <p className={styles.dimText}>{d.text}</p>
+                <ol className={styles.items} start={startNum}>
+                  {dimProps.map((p) => {
+                    const det = details[p.slug] || {};
+                    const archInfo = archetype !== 'custom' ? det.archetypes?.[archetype] : null;
+                    return (
+                      <li key={p.slug} className={styles.item}>
+                        <fieldset className={styles.fieldset}>
+                          <legend className={styles.question}>
+                            {archInfo && (
+                              <span className={`${styles.tierPill} ${TIER_CLASS[archInfo.tier] || ''}`}>
+                                {archInfo.tier}
+                              </span>
                             )}
-                            {det.verificationMethods && (
-                              <p>
-                                <strong>Verification &amp; metrics:</strong>{' '}
-                                <span dangerouslySetInnerHTML={{__html: det.verificationMethods}} />
-                              </p>
-                            )}
+                            <Link className={styles.prop} to={`/properties/${p.slug}`}>
+                              {p.name}
+                            </Link>
+                            {p.question}
+                          </legend>
+                          {archInfo?.note && (
+                            <p className={styles.archetypeHint}>
+                              <strong>Archetype focus:</strong> {archInfo.note}
+                            </p>
+                          )}
+                          <div className={styles.options}>
+                            {ANSWERS.map((a) => (
+                              <label key={a} className={styles.option}>
+                                <input
+                                  type="radio"
+                                  name={p.slug}
+                                  value={a}
+                                  checked={answers[p.slug] === a}
+                                  onChange={() => setAnswers({...answers, [p.slug]: a})}
+                                />
+                                {a}
+                              </label>
+                            ))}
                           </div>
-                        </details>
-                      )}
-                      <textarea
-                        className={styles.notes}
-                        rows={2}
-                        placeholder="Evidence and notes"
-                        aria-label={`Notes on ${p.name}`}
-                        value={notes[p.slug] || ''}
-                        onChange={(e) => setNotes({...notes, [p.slug]: e.target.value})}
-                      />
-                    </fieldset>
-                  </li>
-                );
-              })}
-            </ol>
-          </section>
-        ))}
+                          {(det.verificationMethods || det.engineeringMeans) && (
+                            <details className={styles.evidenceDetails}>
+                              <summary>
+                                Verification methods &amp; engineering means
+                                {det.assuranceMaturity ? ` (maturity: ${det.assuranceMaturity})` : ''}
+                              </summary>
+                              <div className={styles.evidenceBody}>
+                                {det.engineeringMeans && (
+                                  <p>
+                                    <strong>Engineering means:</strong>{' '}
+                                    <span dangerouslySetInnerHTML={{__html: det.engineeringMeans}} />
+                                  </p>
+                                )}
+                                {det.verificationMethods && (
+                                  <p>
+                                    <strong>Verification &amp; metrics:</strong>{' '}
+                                    <span dangerouslySetInnerHTML={{__html: det.verificationMethods}} />
+                                  </p>
+                                )}
+                              </div>
+                            </details>
+                          )}
+                          <label className={styles.notesLabel}>
+                            Evidence, justification, or gaps
+                            <textarea
+                              className={styles.notes}
+                              rows={2}
+                              placeholder="Cite tests, audits, safeguards, or why this item is Partly / N/A"
+                              value={notes[p.slug] || ''}
+                              onChange={(e) => setNotes({...notes, [p.slug]: e.target.value})}
+                            />
+                          </label>
+                        </fieldset>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </section>
+            );
+          });
+        })()}
 
         <p className={styles.footnote}>
           The questions come from Appendix A of the framework article, verification guidance from Section 7.3, and

@@ -124,6 +124,41 @@
   color: var(--ifm-color-emphasis-700);
 }
 
+.scoringGuide {
+  margin: 1rem 0 1.25rem;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  background: var(--ifm-background-surface-color);
+  font-size: 0.87rem;
+  line-height: 1.5;
+}
+
+.scoringGuide p {
+  margin: 0 0 0.45rem;
+}
+
+.scoringGuide ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.scoringGuide li {
+  margin-bottom: 0.2rem;
+}
+
+.notesLabel {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.notesLabel textarea {
+  margin-top: 0.25rem;
+}
+
 .archetypeBar {
   margin: 0.5rem 0 1rem;
   padding: 0.85rem 1rem;
