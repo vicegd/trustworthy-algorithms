@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunktrustworthy_algorithms=globalThis.webpackChunktrustworthy_algorithms||[]).push([[541],{5895(s,t,r){r.r(t),r.d(t,{default:()=>h});r(6540);var u=r(8001),a=r(4848);function h(){return(0,a.jsx)(u.A,{slug:"fairness"})}}}]);

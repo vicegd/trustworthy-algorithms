@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunktrustworthy_algorithms=globalThis.webpackChunktrustworthy_algorithms||[]).push([[242],{9571(t,r,s){s.r(r),s.d(r,{default:()=>a});s(6540);var u=s(8001),h=s(4848);function a(){return(0,h.jsx)(u.A,{slug:"efficiency"})}}}]);

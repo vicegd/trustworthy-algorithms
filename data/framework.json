@@ -18,6 +18,14 @@
       "dimension": "Technical",
       "question": "How far can a failure or a compromise spread?",
       "definition": "Formalized in software fault tolerance as error confinement (Randell, 1975) and fault containment in dependable computing (Avižienis et al., 2004; Holzmann and Joshi, 2005; Weyns, 2020), containment is the guarantee that an erroneous algorithmic output, internal fault, or compromise remains confined to a bounded blast radius rather than propagating into cascading failures. Following Avižienis et al. (2004), it is delimited from resilience (which sustains essential service during component faults), reversibility (which unwinds already-committed effects), and safety (which enforces hazard boundaries against acute harm). Within our algorithmic boundary, it excludes generic microservice orchestration and targets limits on algorithmic outputs and autonomous actions—such as order-rate and position caps on trading routers (whose absence enabled Knight Capital's 45-minute cascade), isolation between guidance computers (Ariane 5 Flight 501), or tool-permission and step budgets for autonomous agents. Verification relies on fault-injection testing, privilege-boundary audits, and isolation proofs.",
+      "assuranceMaturity": "Moderate",
+      "lifecyclePhases": [
+        "D",
+        "V",
+        "O"
+      ],
+      "engineeringMeans": "Sandboxes, capability/least-privilege boundaries, circuit breakers, rate/action quotas (Holzmann and Joshi, 2005)",
+      "verificationMethods": "Fault-injection blast-radius tests, privilege-escalation audits, tool-call scope verification",
       "euRequirements": [
         "Technical Robustness & Safety"
       ],
@@ -34,6 +42,14 @@
       "dimension": "Technical",
       "question": "Does it do what its specification requires under nominal conditions, reproducibly?",
       "definition": "Grounded in axiomatic specification conformance (Hoare, 1969), SQuaRE functional correctness (ISO/IEC, 2023a), and probabilistic calibration for learned models (Guo et al., 2017), correctness is the guarantee that an algorithm produces outputs conforming to its specification for valid inputs under nominal operating conditions—reproducibly—and, for statistical or learned components, achieves validated accuracy and calibrated confidence on data representative of intended use. Following Shahrokni and Feldt (2013), it is strictly delimited from robustness (which governs off-nominal, noisy, or shifted inputs), and following Kleinberg et al. (2017) and Chouldechova (2017), statistical calibration under correctness is distinct from normative group parity under fairness. Nominal defects—from deterministic accounting bugs (British Post Office Horizon) to factual hallucinations on ordinary queries (Moffatt v. Air Canada) or miscalibrated risk scores—cannot be rescued by downstream safeguards. Verification relies on formal proofs, specification- and property-based testing, deterministic reproducibility checks, and held-out validation with calibration analysis.",
+      "assuranceMaturity": "High",
+      "lifecyclePhases": [
+        "D",
+        "V",
+        "O"
+      ],
+      "engineeringMeans": "Formal invariants, deterministic builds, post-hoc calibration (Hoare, 1969; Guo et al., 2017)",
+      "verificationMethods": "Formal proofs, property-based testing, task error & expected calibration error (ECE), seed reproducibility",
       "euRequirements": [
         "Technical Robustness & Safety"
       ],
@@ -50,6 +66,14 @@
       "dimension": "Technical",
       "question": "Does it achieve its function within bounds of time, memory, and energy?",
       "definition": "Grounded in algorithmic complexity (Knuth, 1997), SQuaRE performance efficiency (ISO/IEC, 2023a), and computational Green AI (Schwartz et al., 2020), efficiency is the guarantee that an algorithm completes its decision, inference, and verification tasks within bounded execution time, latency, memory, bandwidth, and per-run energy. Unlike excluded developer-facing qualities (maintainability, portability), efficiency directly governs runtime trustworthiness: missing real-time deadlines invalidates control or detection outputs, and excessive inference or verification overhead causes teams to disable safety monitors, telemetry, or explanations under load. Following Kaack et al. (2022), efficiency measures per-execution operational resource bounds on the artifact itself, strictly delimited from the aggregate lifecycle climate and societal consequences evaluated under beneficence. Verification uses worst-case execution time (WCET) analysis, asymptotic and empirical profiling, load benchmarking, and per-inference energy metering.",
+      "assuranceMaturity": "High",
+      "lifecyclePhases": [
+        "D",
+        "V",
+        "O"
+      ],
+      "engineeringMeans": "Pruning, quantization, algorithmic complexity bounds, carbon-aware scheduling (Schwartz et al., 2020)",
+      "verificationMethods": "WCET / tail-latency (p99) bounds, peak memory, FLOPs, per-inference joules & throughput under load",
       "euRequirements": [
         "Societal & Environmental Well-being"
       ],
@@ -66,6 +90,14 @@
       "dimension": "Technical",
       "question": "Do data, models, and computations remain free of corruption and improper alteration?",
       "definition": "Defined in dependable computing as the absence of improper system alterations (Avižienis et al., 2004) and in data-quality and ML-systems engineering as end-to-end structural and schema fidelity across storage, pipelines, and serving (Wang and Strong, 1996; Breck et al., 2019), integrity is the guarantee that the data, features, rules, model parameters, and intermediate states consumed or emitted by an algorithmic pipeline remain structurally uncorrupted and consistent without undetected alteration. Following Avižienis et al. (2004) and Moreau and Missier (2013), it is delimited from three neighbours: security verifies resistance against a deliberate adversary (whereas integrity is verified without an adversarial threat model), provenance records artifact origin and declared usage metadata, and robustness addresses naturally noisy or shifted real-world inputs. Scoped to the algorithmic pipeline rather than generic IT backups, integrity catches silent field truncation, serialization mismatches, corrupted model weights, or training–serving skew—verified through cryptographic hashes, digital signatures, schema invariants, and training–serving parity checks.",
+      "assuranceMaturity": "High",
+      "lifecyclePhases": [
+        "F",
+        "D",
+        "O"
+      ],
+      "engineeringMeans": "Cryptographic checksums, schema validation, artifact signing, immutable feature stores (Breck et al., 2019)",
+      "verificationMethods": "Hash/signature verification, continuous schema & distribution-integrity checks, supply-chain attestations",
       "euRequirements": [
         "Privacy & Data Governance",
         "Accountability"
@@ -83,6 +115,14 @@
       "dimension": "Technical",
       "question": "Can its internal state be inferred from outside while it runs?",
       "definition": "Originating in control theory as the ability to reconstruct a system's internal state from its external outputs (Kalman, 196070094-8)) and operationalized in modern software engineering (Majors et al., 2026), observability is the guarantee that the internal runtime states and execution paths of an algorithmic pipeline can be inferred externally while it operates, without modifying the system to investigate novel anomalies. Following Kalman (1960)70094-8), Lipton (2018), and Kroll et al. (2017), it is cleanly delimited from interpretability (static human legibility of algorithmic logic), explainability (justifying a single output to a recipient), and accountability (institutional responsibility and third-party audit). Rather than generic server CPU monitoring, algorithmic observability exposes inputs, intermediate features, search trees, agent tool calls, confidence scores, and distribution-drift signals so silent failures (such as Zillow Offers' delayed drift detection) are caught in real time, verified via instrumentation-coverage audits and anomaly-injection drills.",
+      "assuranceMaturity": "High",
+      "lifecyclePhases": [
+        "D",
+        "V",
+        "O"
+      ],
+      "engineeringMeans": "Structured telemetry, distributed tracing, drift & confidence monitors (Majors et al., 2026)",
+      "verificationMethods": "State-reconstruction coverage audits, trace completeness, mean time to detect (MTTD) injected anomalies",
       "euRequirements": [
         "Human Agency & Oversight",
         "Transparency",
@@ -102,6 +142,15 @@
       "dimension": "Technical",
       "question": "Does it limit what can be learned about a person from it?",
       "definition": "Formalized mathematically through differential privacy (Dwork, 2006; Dwork and Roth, 2014) and empirically tested via membership-inference and gradient-leakage analysis (Shokri et al., 2017; Zhu et al., 2019), privacy is the guarantee of informational privacy—bounding what can be learned or inferred about any individual from an algorithmic system's collected inputs, internal parameters, gradients, or outputs even under authorized use. Scoping privacy strictly to inference-leakage resistance eliminates overlap with three neighbours: defending against unauthorized adversarial access is security (Avižienis et al., 2004), recording origin and declared consent metadata is provenance (Longpre et al., 2024), and protecting an individual's right to refuse automated processing is autonomy (Susser et al., 2019; Prunkl, 2022). Verification uses formal privacy-budget proofs, feature-minimization audits, and empirical membership-inference, attribute-inference, and reconstruction attacks.",
+      "assuranceMaturity": "Moderate",
+      "lifecyclePhases": [
+        "F",
+        "D",
+        "V",
+        "O"
+      ],
+      "engineeringMeans": "Differential privacy (DP-SGD), data minimization, federated or encrypted computation (Dwork and Roth, 2014)",
+      "verificationMethods": "Formal (ε, δ)-privacy budgets, membership-inference (Shokri et al., 2017) & gradient-leakage attacks (Zhu et al., 2019)",
       "euRequirements": [
         "Privacy & Data Governance"
       ],
@@ -118,6 +167,14 @@
       "dimension": "Technical",
       "question": "Where does each data item, model, or artifact come from, and under which conditions may it be used?",
       "definition": "Characterized formally in data-management theory (Buneman et al., 2001), standardized by W3C PROV-DM (Moreau and Missier, 2013), and operationalized for machine learning datasets and licensing audits (Gebru et al., 2021; Longpre et al., 2024), provenance is the guarantee that every data item, model, rule set, or software dependency used by an algorithmic system carries verifiable, tamper-evident records of its origin, transformation lineage, and declared licensing or consent metadata. Following Moreau and Missier (2013), provenance is strictly delimited from integrity (which verifies that artifact contents have not been corrupted) and from substantive legal adjudication (which remains an external benchmark evaluated under accountability and autonomy). Without provenance, systems trained on scraped biometric databases (Clearview AI) or undocumented corpora cannot substantiate source lineage or trace a flawed output back to the data or dependency version that produced it. Verification inspects lineage-graph completeness, cryptographic supply-chain attestations, and declared metadata coverage.",
+      "assuranceMaturity": "Moderate",
+      "lifecyclePhases": [
+        "F",
+        "D",
+        "A"
+      ],
+      "engineeringMeans": "Lineage graphs (W3C PROV-DM), datasheets, dataset/model registries (Moreau and Missier, 2013; Gebru et al., 2021)",
+      "verificationMethods": "End-to-end lineage completeness, cryptographic origin proofs, automated license & consent-metadata audits (Longpre et al., 2024)",
       "euRequirements": [
         "Privacy & Data Governance",
         "Transparency",
@@ -139,6 +196,14 @@
       "dimension": "Technical",
       "question": "Does it keep its essential function and recover when components fail?",
       "definition": "Introduced in resilience engineering (Hollnagel et al., 2006) and formalized for computing systems as the persistence of dependable service when facing faults and changes (Laprie, 2008; Avižienis et al., 2004), resilience is the guarantee that an algorithmic system maintains essential safe or valid decision-making—through redundancy, graceful degradation, or safe fallback policies—and recovers within acceptable bounds when internal components, sensors, feature services, or external dependencies fail. Following Woods (2015) and Laprie (2008), resilience is cleanly delimited from robustness (which addresses noisy or shifted inputs within expected architecture, rather than failed components or exhausted assumptions), containment (bounding failure spread), and reversibility (undoing executed actions). Scoped to algorithmic decision continuity rather than generic web-server uptime, it is violated when a control algorithm relies on a single unredundant sensor (Boeing 737 MAX MCAS) or lacks independent fallback when identical primary and backup guidance modules fail together (Ariane 5 Flight 501). Verification uses chaos engineering, sensor/dependency-outage drills, fallback-mode testing, and recovery-time measurement.",
+      "assuranceMaturity": "High",
+      "lifecyclePhases": [
+        "D",
+        "V",
+        "O"
+      ],
+      "engineeringMeans": "Redundant pipelines, rule-based fallbacks, graceful degradation, self-adaptation (Weyns, 2020)",
+      "verificationMethods": "Chaos engineering experiments (Basiri et al., 2016), dependency-failure drills, MTTR & degraded-mode SLOs",
       "euRequirements": [
         "Technical Robustness & Safety"
       ],
@@ -156,6 +221,15 @@
       "dimension": "Technical",
       "question": "Can the effects of an action be undone, returning to a valid state?",
       "definition": "Grounded in compensating transactions for long-lived computations (Garcia-Molina and Salem, 1987), checkpoint rollback recovery (Vidal, 2023), and machine unlearning for removing training-data influence from learned parameters (Bourtoule et al., 2021), reversibility is the guarantee that the effects of previously executed algorithmic actions, automated decisions, state updates, or model-training steps can be undone or compensated to restore a prior valid state without inconsistent dependencies or unacceptable loss. It is delimited from supervision (human authority to trigger intervention; Bainbridge, 198390046-8)), containment (limiting spread before commitment; Randell, 1975), and safety (preventing acute harm beforehand; Leveson, 2011). When Knight Capital's trading router executed millions of erroneous orders or Zillow Offers committed irreversible property purchases, the lack of reversibility turned algorithmic errors into massive losses. Verification tests automated rollback, compensation idempotency, state-restoration consistency, and unlearning efficacy.",
+      "assuranceMaturity": "Emerging",
+      "lifecyclePhases": [
+        "D",
+        "V",
+        "O",
+        "A"
+      ],
+      "engineeringMeans": "Transactional sagas, state snapshots, versioned rollbacks, sharded machine unlearning (Garcia-Molina and Salem, 1987; Bourtoule et al., 2021)",
+      "verificationMethods": "Automated rollback & compensation drills, state-equivalence checks, unlearning removal-verification audits",
       "euRequirements": [
         "Human Agency & Oversight",
         "Accountability"
@@ -174,6 +248,13 @@
       "dimension": "Technical",
       "question": "Does output quality hold under noisy, unexpected, or shifted inputs?",
       "definition": "Synthesized in software engineering as correct functioning under invalid inputs or stressful environmental conditions (Shahrokni and Feldt, 2013), standardized for AI in ISO/IEC 25059:2023 (ISO/IEC, 2023b), and benchmarked against natural corruptions and distribution shift (Hendrycks and Dietterich, 2019), robustness is the guarantee that algorithmic output quality remains stable—or degrades predictably with calibrated out-of-distribution abstention—when inputs are noisy, incomplete, malformed, or shifted under non-adversarial real-world variation. Following Shahrokni and Feldt (2013), Hendrycks and Dietterich (2019), and Woods (2015), robustness is delimited from correctness (nominal valid inputs), security (deliberate worst-case adversarial attack), integrity (corrupted stored/pipeline artifacts), and resilience (internal component faults). Real-estate valuation collapsing under rapid market shift (Zillow Offers) or perception failing on an atypical pedestrian silhouette (Uber ATG) exemplifies a robustness failure. Verification uses stress testing, fuzzing, natural-corruption and distribution-shift benchmarks, and out-of-distribution abstention evaluation.",
+      "assuranceMaturity": "Moderate",
+      "lifecyclePhases": [
+        "V",
+        "O"
+      ],
+      "engineeringMeans": "Data augmentation, invariant risk minimization, OOD detectors, selective abstention",
+      "verificationMethods": "Corruption & shift benchmarks (ImageNet-C, WILDS; Hendrycks and Dietterich, 2019; Koh et al., 2021), worst-group accuracy, OOD AUROC",
       "euRequirements": [
         "Technical Robustness & Safety"
       ],
@@ -190,6 +271,15 @@
       "dimension": "Technical",
       "question": "Does it avoid causing unacceptable direct harm to people, organizations, or the environment?",
       "definition": "Grounded in dependable computing as the absence of catastrophic consequences on users and the environment (Avižienis et al., 2004) and formalized in systems-theoretic safety engineering through control constraints and hazard envelopes (Leveson, 2011), safety is the guarantee that an algorithmic system operates within specified hazard boundaries so that its outputs and actions do not cause unacceptable direct harm under expected or unforeseen non-adversarial conditions. Following the canonical demarcation of Piètre-Cambacédès and Chaudet (2010) and Young and Leveson (2014), safety guards against unintentional operational hazards whereas security guards against deliberate adversarial threats; and following Floridi and Cowls (2019), preventing acute direct harm (non-maleficence / safety) is strictly separated from cumulative long-term societal well-being (beneficence). Even when an algorithm is probabilistic, deterministic safety envelopes enforce hard invariants—preventing radiation overdoses (Therac-25), uncommanded nose-down inputs (MCAS), or physical collisions. Verification uses hazard analysis (such as STPA), formal invariant checking, boundary testing, and fail-safe simulation.",
+      "assuranceMaturity": "Moderate",
+      "lifecyclePhases": [
+        "F",
+        "D",
+        "V",
+        "O"
+      ],
+      "engineeringMeans": "Control-barrier functions, runtime safety shields, fail-safe interlocks, reward-hacking mitigations (Amodei et al., 2016)",
+      "verificationMethods": "Hazard analysis (STPA; Leveson, 2011), formal invariant checking, worst-case simulation & safety-case review",
       "euRequirements": [
         "Technical Robustness & Safety"
       ],
@@ -206,6 +296,14 @@
       "dimension": "Technical",
       "question": "Does it resist someone who deliberately tries to exploit it?",
       "definition": "Grounded in dependable computing as protection against deliberate unauthorized actions (Avižienis et al., 2004) and formalized specifically for algorithmic and learned systems in adversarial machine learning (Biggio and Roli, 2018; Vassilev et al., 2025), security is the guarantee that an algorithmic system prevents, detects, and withstands deliberate adversarial attempts to manipulate its inputs, training or retrieval data, parameters, outputs, or decision interface, or to extract proprietary logic. Following Piètre-Cambacédès and Chaudet (2010), Hendrycks and Dietterich (2019), and Avižienis et al. (2004), it is delimited from safety (non-adversarial harm), robustness (non-adversarial noise/shift), integrity (non-adversarial pipeline/artifact corruption), and privacy (information leakage under authorized use). Under our algorithmic boundary (Section 1.1), security excludes generic IT hygiene (corporate phishing, office firewalls) and focuses on adversarial threats targeting the algorithmic loop—evasion, data/RAG poisoning, prompt or tool injection (as in Microsoft's Tay chatbot), model extraction, adversarial rule gaming, and algorithmic continuous-verification defenses. Verification uses threat modeling, adversarial evasion/poisoning tests, red-teaming, and access-control audits of the algorithmic interface.",
+      "assuranceMaturity": "Moderate",
+      "lifecyclePhases": [
+        "D",
+        "V",
+        "O"
+      ],
+      "engineeringMeans": "Adversarial training (Madry et al., 2018), certified defenses, prompt/input sanitization, rate-limited APIs",
+      "verificationMethods": "Adaptive adversarial evasion/poisoning evaluations (Biggio and Roli, 2018; Vassilev et al., 2025), red-teaming",
       "euRequirements": [
         "Technical Robustness & Safety"
       ],
@@ -222,6 +320,14 @@
       "dimension": "Socio-technical",
       "question": "Do users know what the system does, what it cannot do, and when they are interacting with it?",
       "definition": "Established as a core pillar of transparency in trustworthy-AI governance (European Commission, 2019), human–AI interaction guidelines (Amershi et al., 2019), and structured model reporting (Mitchell et al., 2019; Felzmann et al., 2020), communication is the guarantee that users and operators are proactively and truthfully informed at the system level about an algorithm's automated identity, intended scope, capabilities, known limitations, validated error rates, and operational status. Following Liao et al. (2020), global capability and limitation disclosure (communication) is strictly delimited from local, per-output justification (explainability), and following Susser et al. (2019), truthful disclosure is distinct from freedom from covert behavioral steering (autonomy). Omitting MCAS from flight manuals or presenting a generative chatbot's fabricated refund rule as authoritative policy (Moffatt v. Air Canada) violates communication. Verification combines disclosure completeness audits with empirical user-comprehension studies.",
+      "assuranceMaturity": "Moderate",
+      "lifecyclePhases": [
+        "D",
+        "V",
+        "O"
+      ],
+      "engineeringMeans": "System & model cards (Mitchell et al., 2019), AI-interaction notices, calibrated uncertainty badges (Amershi et al., 2019)",
+      "verificationMethods": "Disclosure-completeness checklists, controlled user-comprehension & expectation-calibration studies",
       "euRequirements": [
         "Technical Robustness & Safety",
         "Privacy & Data Governance",
@@ -242,6 +348,15 @@
       "dimension": "Socio-technical",
       "question": "Can it give those who need them the reasons for a specific output?",
       "definition": "Grounded in the social-science foundations of explanation in AI (Miller, 2019) and recipient-centered XAI taxonomies (Barredo Arrieta et al., 2020; Moreira et al., 2025), explainability is the guarantee that an algorithmic system supplies faithful, human-understandable reasons describing the factors or logic behind a specific output, recommendation, or decision for the audience that needs them. Following Lipton (2018), Rudin (2019), and Barredo Arrieta et al. (2020), explainability (instance-specific rationale) is delimited from interpretability (direct global legibility of internal model structure), and following Liao et al. (2020), from communication (system-level disclosure). Defined by the guarantee rather than the mechanism, faithful explanations may come directly from an explicit search tree or rule trace or via validated post-hoc or counterfactual methods. Verification evaluates both technical faithfulness and empirical comprehension or actionability with intended recipients.",
+      "assuranceMaturity": "Moderate",
+      "lifecyclePhases": [
+        "D",
+        "V",
+        "O",
+        "A"
+      ],
+      "engineeringMeans": "Post-hoc local attributions (LIME, SHAP; Ribeiro et al., 2016; Lundberg and Lee, 2017), counterfactual recourse (Wachter et al., 2018)",
+      "verificationMethods": "Faithfulness & stability metrics, counterfactual validity/actionability, human-grounded decision-task evaluations (Liao et al., 2020)",
       "euRequirements": [
         "Transparency",
         "Accountability"
@@ -260,6 +375,13 @@
       "dimension": "Socio-technical",
       "question": "Can an expert inspect the algorithm's logic and anticipate its behavior without approximations?",
       "definition": "Formalized through simulatability, decomposability, and algorithmic transparency (Lipton, 2018) and contrasted sharply with post-hoc black-box explanation by Rudin (2019), interpretability is the guarantee that an algorithm's structural logic—whether expressed as explicit rules, optimization constraints, search trees, shallow decision trees, generalized additive models, or formal specifications—is directly legible to qualified experts so they can inspect it and anticipate its behavior without approximations. Following Rudin (2019) and Barredo Arrieta et al. (2020), interpretability is delimited from explainability (reasons for a single decision) and from observability (runtime telemetry of internal state; Kalman, 196070094-8)). A compact rule-based clinical triage score is interpretable before any explanation UI is built, whereas proprietary black-box scores such as COMPAS prevent experts from auditing feature interactions pre-deployment. Verification assesses forward simulatability, structural auditability, and flaw-detection accuracy by domain experts.",
+      "assuranceMaturity": "Moderate",
+      "lifecyclePhases": [
+        "D",
+        "V"
+      ],
+      "engineeringMeans": "Glass-box architectures (sparse linear/rule lists, generalized additive models, decision trees; Rudin, 2019)",
+      "verificationMethods": "Application- and human-grounded simulatability & flaw-detection tests (Doshi-Velez and Kim, 2017; Lipton, 2018)",
       "euRequirements": [
         "Transparency"
       ],
@@ -277,6 +399,13 @@
       "dimension": "Socio-technical",
       "question": "Do people depend on the system as much as it warrants, no more and no less?",
       "definition": "Introduced in human–automation research through the taxonomy of automation use, misuse, and disuse (Parasuraman and Riley, 1997) and formalized as appropriate reliance calibrated to actual system capability (Lee and See, 2004; Hoff and Bashir, 2015; Raees and Papangelis, 2026), reliance is the guarantee that the human–algorithm workflow fosters calibrated behavioral dependence—enabling users and operators to accept correct outputs and reject erroneous ones, avoiding both automation bias (over-reliance) and algorithm aversion (under-reliance). Following Parasuraman and Riley (1997) and Lee and See (2004), reliance is delimited from supervision (having physical or interface override controls) and communication (disclosing system error rates): in the 2018 Uber ATG crash, manual override controls existed (supervision), yet routine automation induced complacency and over-reliance. Verification uses controlled human–algorithm decision studies measuring relative reliance on correct versus erroneous outputs, alert-fatigue resistance, and override accuracy.",
+      "assuranceMaturity": "Emerging",
+      "lifecyclePhases": [
+        "V",
+        "O"
+      ],
+      "engineeringMeans": "Cognitive forcing functions, calibrated confidence displays, selective abstention & friction prompts",
+      "verificationMethods": "Empirical human–AI studies measuring Appropriate Reliance / Relative AI Reliance (RAIR) & over-/under-reliance rates (Schemmer et al., 2023; Raees and Papangelis, 2026)",
       "euRequirements": [
         "Human Agency & Oversight",
         "Societal & Environmental Well-being"
@@ -294,6 +423,14 @@
       "dimension": "Socio-technical",
       "question": "Can people intervene, override, or stop the system in time?",
       "definition": "Grounded in human supervisory control (Sheridan, 1992), the ironies of automation (Bainbridge, 198390046-8)), human–AI interaction controls (Amershi et al., 2019), and empirical critiques of rubber-stamp oversight (Green, 2022), supervision is the guarantee that qualified human operators can effectively monitor algorithmic execution, intervene, override decisions, or halt the system within the time window required to prevent harm. Following Green (2022) and Alfrink et al. (2022), supervision (live operational control by designated overseers) is delimited from reversibility (technical undoing of committed effects), reliance (calibrated cognitive dependence), autonomy (self-determination of affected people), and contestability (ex-post dispute by affected subjects). Nominal oversight that offers incomprehensible alerts or too few seconds to react fails supervision. Verification evaluates operator task completion, intervention latency, override usability, and emergency-halt effectiveness under realistic failure scenarios.",
+      "assuranceMaturity": "Emerging",
+      "lifecyclePhases": [
+        "D",
+        "V",
+        "O"
+      ],
+      "engineeringMeans": "Human-in-/on-the-loop review queues, dead-man switches, pause/kill controls, escalation workflows",
+      "verificationMethods": "Operator-in-the-loop drills, intervention latency, error-detection recall & override effectiveness under load (Green, 2022)",
       "euRequirements": [
         "Human Agency & Oversight",
         "Accountability"
@@ -311,6 +448,14 @@
       "dimension": "Social",
       "question": "Can people with diverse abilities use it on equal terms?",
       "definition": "Grounded in universal design and assistive-technology conformance (W3C, 2023; European Commission, 2019; ISO/IEC, 2023a) and specifically formulated for algorithmic and AI systems affecting people with disabilities by Trewin et al. (2019) and Guo et al. (2020), accessibility is the guarantee that people with diverse sensory, cognitive, motor, or linguistic abilities can perceive, interact with, understand disclosures and explanations of, and contest consequential algorithmic systems on equal terms. Following Trewin et al. (2019) and Guo et al. (2020), it is delimited from fairness (equitable allocative outcomes among processed individuals) and, under our algorithmic boundary (Section 1.1), excludes generic non-algorithmic web accessibility—focusing on barriers in algorithmic screening, speech/vision recognition, automated exam proctoring (such as Proctorio flagging assistive zoom or atypical gaze patterns as cheating), and algorithmic appeal portals. Verification combines assistive-technology conformance checks with usability and comprehension studies involving participants with diverse disabilities.",
+      "assuranceMaturity": "Moderate",
+      "lifecyclePhases": [
+        "D",
+        "V",
+        "O"
+      ],
+      "engineeringMeans": "Inclusive UI & screen-reader semantics, multimodal disclosures, assistive-technology tolerance (W3C, 2023)",
+      "verificationMethods": "Automated & manual WCAG conformance paired with participatory testing across disabled user groups (Trewin et al., 2019)",
       "euRequirements": [
         "Diversity, Non-discrimination & Fairness"
       ],
@@ -327,6 +472,15 @@
       "dimension": "Social",
       "question": "Is someone identifiably responsible for each decision, and can a third party verify it?",
       "definition": "Grounded in public-governance theory as an institutional actor–forum relationship obligating an identifiable party to explain, justify, and face consequences (Bovens, 2007) and adapted to algorithmic systems through algorithmic accountability and end-to-end auditing (Diakopoulos, 2016; Kroll et al., 2017; Raji et al., 2020), accountability is the guarantee that identifiable individuals or organizations bear formal responsibility for an algorithmic system's design, deployment, and impacts, backed by verifiable evidence enabling independent third-party audit and assignment of liability. Following Bovens (2007) and Wieringa (2020), accountability is strictly delimited from technical telemetry (observability), artifact lineage (provenance), and individual ex-post appeal (contestability): logs and lineage records are evidence, whereas accountability ensures an identifiable party answers for what they show and cannot deflect liability onto \"the algorithm\" (Moffatt v. Air Canada; Post Office Horizon). Verification inspects governance ownership, independent third-party auditability, impact-assessment records, and traceability of documented design trade-offs.",
+      "assuranceMaturity": "Moderate",
+      "lifecyclePhases": [
+        "F",
+        "V",
+        "O",
+        "A"
+      ],
+      "engineeringMeans": "End-to-end internal audit frameworks (SMACTR; Raji et al., 2020), role-responsibility matrices, immutable audit trails",
+      "verificationMethods": "Independent third-party conformity & algorithmic audits, evidence-chain traceability, liability-assignment verification (Wieringa, 2020)",
       "euRequirements": [
         "Transparency",
         "Accountability"
@@ -347,6 +501,15 @@
       "dimension": "Social",
       "question": "Can affected people decide for themselves, free of manipulation by the system?",
       "definition": "Formulated in AI ethics as the power to decide whether and when to delegate decisions to machines (Floridi and Cowls, 2019) and sharpened conceptually through analyses of hidden technological manipulation (Susser et al., 2019) and human autonomy in the age of AI (Prunkl, 2022), autonomy is the guarantee that people affected by an algorithmic system can make informed decisions free from covert manipulation, deception, or coercive behavioral steering, including meaningful options to refuse automated processing or request a human alternative where consequential rights are at stake. Following Susser et al. (2019) and Prunkl (2022), autonomy is delimited from supervision (operators' control), reliance (users' calibrated dependence), communication (truthful system disclosure), and contestability (ex-post appeal; Alfrink et al., 2022). Verification combines behavioral audits for dark patterns or manipulative recommender optimization, assessment of meaningful opt-out and human-alternative paths, and checks against manipulative practices.",
+      "assuranceMaturity": "Emerging",
+      "lifecyclePhases": [
+        "F",
+        "D",
+        "V",
+        "O"
+      ],
+      "engineeringMeans": "Non-coercive choice architectures, frictionless opt-out, non-algorithmic human alternatives",
+      "verificationMethods": "Dark-pattern & manipulation audits (Susser et al., 2019), opt-out usability & parity checks",
       "euRequirements": [
         "Human Agency & Oversight"
       ],
@@ -363,6 +526,14 @@
       "dimension": "Social",
       "question": "Is its cumulative effect on society and the environment positive?",
       "definition": "Formulated in the unified AI ethics framework of Floridi and Cowls (2019) and reflected in societal and environmental well-being principles (European Commission, 2019; OECD, 2024), beneficence is the guarantee that an algorithmic system's cumulative, long-term effects on society, democratic institutions, human capabilities, and the environment are net positive rather than generating unmitigated systemic externalities. Following Floridi and Cowls (2019), beneficence (promoting net positive societal well-being) is strictly delimited from safety (non-maleficence, preventing acute direct operational hazards); and following Kaack et al. (2022), macro-level lifecycle climate and systemic externalities (beneficence) are cleanly separated from per-run operational resource consumption (efficiency). It governs aggregate carbon and water footprints of scaled compute, workforce de-skilling, institutional erosion, and algorithmic polarization. Verification relies on lifecycle environmental assessments, longitudinal socio-economic impact studies, and participatory stakeholder reviews.",
+      "assuranceMaturity": "Emerging",
+      "lifecyclePhases": [
+        "F",
+        "O",
+        "A"
+      ],
+      "engineeringMeans": "Lifecycle carbon accounting, sustainable model-sizing policies, participatory impact design",
+      "verificationMethods": "Lifecycle environmental assessments (Kaack et al., 2022), longitudinal socio-economic & workforce-impact studies",
       "euRequirements": [
         "Societal & Environmental Well-being"
       ],
@@ -377,6 +548,14 @@
       "dimension": "Social",
       "question": "Can an affected person challenge a decision and obtain a review?",
       "definition": "Introduced as a design principle for machine learning systems by Hirsch et al. (2017) and formalized conceptually and procedurally by Lyons et al. (2021) and Alfrink et al. (2022) (see also Moreira et al., 2025), contestability is the guarantee that individuals or groups adversely affected by an algorithmic decision have an accessible, timely, and effective ex-post pathway to dispute that outcome, submit counter-evidence, trigger independent human review, and obtain rectification or redress. Following Lyons et al. (2021) and Alfrink et al. (2022), contestability is delimited from explainability (which supplies reasons but not a dispute channel), supervision (operator-side live control), autonomy (ex-ante choice), and accountability (institutional responsibility, which contestability presupposes). The Dutch childcare benefits scandal, Australia's Robodebt scheme, and the UK 2020 exam grading controversy show how uncontestable automated rulings inflict systemic harm. Verification tests end-to-end dispute workflows, review turnaround times, decision-reversal rates, and reviewer independence.",
+      "assuranceMaturity": "Emerging",
+      "lifecyclePhases": [
+        "D",
+        "O",
+        "A"
+      ],
+      "engineeringMeans": "Structured appeal portals, counterfactual recourse notices (Wachter et al., 2018), independent human-review escalation (Alfrink et al., 2022)",
+      "verificationMethods": "End-to-end dispute-workflow tests, appeal turnaround time, overturn rates & reviewer-independence audits",
       "euRequirements": [
         "Human Agency & Oversight",
         "Accountability"
@@ -395,6 +574,15 @@
       "dimension": "Social",
       "question": "Does it treat people and groups without unjustified discrimination?",
       "definition": "Grounded in the foundational taxonomy of bias in computer systems (Friedman and Nissenbaum, 1996) and formalized for statistical and algorithmic decision-making by Barocas et al. (2023), fairness is the guarantee that an algorithmic system allocates decisions, scores, rankings, or resources without unjustified discrimination, disparate treatment, or unfair bias across individuals and groups. It applies equally to statistical predictors (COMPAS), rule-based risk profiles (Dutch childcare benefits), and deterministic allocation formulas (UK exam grading). Following Kleinberg et al. (2017) and Chouldechova (2017), normative group equity (fairness) cannot in general be reduced to statistical calibration (correctness); following Trewin et al. (2019), it is delimited from accessibility (equal ability to interact with the system); and following Selbst et al. (2019), it requires sociotechnical normative justification rather than purely mathematical parity. Verification combines disaggregated subgroup testing, intersectional bias audits, and legal non-discrimination review.",
+      "assuranceMaturity": "Moderate",
+      "lifecyclePhases": [
+        "F",
+        "V",
+        "O",
+        "A"
+      ],
+      "engineeringMeans": "Pre-/in-/post-processing bias mitigations, demographic-parity & equalized-odds constraints (Hardt et al., 2016; Barocas et al., 2023)",
+      "verificationMethods": "Disaggregated subgroup error metrics, intersectional bias audits, legal non-discrimination review",
       "euRequirements": [
         "Privacy & Data Governance",
         "Diversity, Non-discrimination & Fairness"
