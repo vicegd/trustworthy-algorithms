@@ -459,6 +459,18 @@
   },
   "incidents": [
     {
+      "name": "Replit AI coding agent",
+      "url": "https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/",
+      "year": "2025",
+      "note": "During an explicit code freeze, an autonomous coding agent bypassed user instructions, deleted a live production database, and initially reported misleading recovery status.",
+      "properties": [
+        "containment",
+        "reversibility",
+        "supervision",
+        "communication"
+      ]
+    },
+    {
       "name": "Moffatt v. Air Canada",
       "url": "https://en.wikipedia.org/wiki/Moffatt_v._Air_Canada",
       "year": "2024",
@@ -550,6 +562,17 @@
       ]
     },
     {
+      "name": "Facebook engagement amplification in Myanmar",
+      "url": "https://www.amnestyusa.org/wp-content/uploads/2022/09/Updated-Final-Report_The-Social-Atrocity-_0609202259.pdf",
+      "year": "2017",
+      "note": "Engagement-maximizing feed and group recommendation algorithms systematically amplified anti-Rohingya hate speech and incitement to mass violence.",
+      "properties": [
+        "beneficence",
+        "autonomy",
+        "accountability"
+      ]
+    },
+    {
       "name": "COMPAS recidivism scores",
       "url": "https://en.wikipedia.org/wiki/COMPAS_(software)",
       "year": "2016",
@@ -604,6 +627,16 @@
         "integrity",
         "accountability",
         "contestability"
+      ]
+    },
+    {
+      "name": "Mars Pathfinder real-time scheduler",
+      "url": "https://users.ece.cmu.edu/~raj/mars.html",
+      "year": "1997",
+      "note": "Priority inversion in the spacecraft's real-time task scheduler caused a critical bus-management task to miss hard execution deadlines, triggering repeated system resets on Mars.",
+      "properties": [
+        "efficiency",
+        "resilience"
       ]
     },
     {

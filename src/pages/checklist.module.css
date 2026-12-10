@@ -124,8 +124,105 @@
   color: var(--ifm-color-emphasis-700);
 }
 
+.archetypeBar {
+  margin: 0.5rem 0 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  background: var(--ta-soft);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+}
+
+.archetypeSelectWrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.archetypeSelect {
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 6px;
+  background: var(--ifm-background-color);
+  color: var(--ifm-font-color-base);
+}
+
+.tierPill {
+  display: inline-block;
+  margin-right: 0.45rem;
+  padding: 0.08rem 0.48rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.tierCritical {
+  background: color-mix(in srgb, #dc2626 14%, var(--ifm-background-surface-color));
+  color: #b91c1c;
+}
+
+.tierSupporting {
+  background: color-mix(in srgb, #2563eb 14%, var(--ifm-background-surface-color));
+  color: #1d4ed8;
+}
+
+.tierNA {
+  background: var(--ifm-color-emphasis-200);
+  color: var(--ifm-color-emphasis-700);
+}
+
+[data-theme='dark'] .tierCritical {
+  color: #fca5a5;
+}
+
+[data-theme='dark'] .tierSupporting {
+  color: #93c5fd;
+}
+
+.archetypeHint {
+  margin: 0 0 0.4rem;
+  font-size: 0.82rem;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.evidenceDetails {
+  margin: 0.25rem 0 0.55rem;
+  font-size: 0.84rem;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.evidenceDetails summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ifm-color-primary);
+}
+
+.evidenceBody {
+  margin-top: 0.4rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  background: var(--ifm-background-surface-color);
+  line-height: 1.45;
+}
+
+.evidenceBody p {
+  margin: 0.25rem 0;
+}
+
 @media print {
-  .actions {
+  .actions,
+  .archetypeBar,
+  .evidenceDetails {
     display: none;
   }
 

@@ -1,45 +1,45 @@
 ---
-title: "Open questions"
-description: "Open research questions on trustworthy algorithms, organized by the dimensions of the framework."
-unlisted: true
+title: "Open research questions"
+description: "Open research problems in trustworthy algorithms, organized by cross-cutting challenges and the three dimensions of the framework."
 hide_table_of_contents: false
 wrapperClassName: text-page
 ---
 
-{/*
-  DRAFT. This page is unlisted: it is built, but it is not in the menu, the sitemap
-  or search engines, and it is only reachable by its address. To publish it:
-  1. write the questions (replace every "To be written" line),
-  2. review the cross-cutting questions, taken from Section 9 of the framework article,
-  3. delete "unlisted: true" above and add a link to it (menu, /research or the article).
-*/}
+# Open research questions
 
-# Open questions
+The [framework](/framework) defines 23 mutually exclusive guarantees for deployed consequential algorithmic systems, yet our assurance-maturity synthesis ([Section 7.3](/framework#dynamics)) shows a sharp gap: while five technical properties enjoy high verification maturity, **zero** socio-technical or social properties have standardized, reproducible engineering benchmarks. This page expands the open research agenda in [Section 9.2](/framework#limitations) into concrete questions organized by cross-cutting challenges and the three dimensions of the taxonomy.
 
-The [framework](/framework) defines what a trustworthy algorithm should be, but many of its properties are still hard to measure, to verify or to balance against each other. This page lists the open questions I consider most relevant, organized by the dimensions of the framework. It is a living list: questions are added as new work appears and removed when they are answered.
-
-If you are working on any of them, I would be glad to [hear from you](/about#contact).
+If you are investigating any of these questions—or interested in collaborating on empirical validation—I would be glad to [hear from you](/about#contact).
 
 ## Cross-cutting questions
 
-- **From qualitative properties to metrics.** How can each of the 23 properties be turned into quantitative, verifiable metrics that can be evaluated while the system runs?
-- **Validation of the functional matrix.** Does the matrix hold in complex, resource-constrained environments, such as distributed IoT pipelines or large-scale digital twins, where efficiency, observability and safety pull against each other?
-- **Alignment with the AI Act.** How do these properties and their metrics map onto the harmonized standards being developed under the AI Act?
+- **Compositional assurance and Pareto trade-offs.** Most assurance tooling evaluates one property in isolation, yet deployed systems face tightly coupled conflicts ([Section 7.2](/framework#dynamics)): [privacy](/properties/privacy) vs. [fairness](/properties/fairness) and [observability](/properties/observability), [efficiency](/properties/efficiency) vs. [security](/properties/security), and [security](/properties/security) vs. [explainability](/properties/explainability). How can we formalize multi-objective assurance monitors that quantify Pareto frontiers at runtime and alert engineers when optimizing one guarantee silently degrades another?
+- **Bridging classical software-quality standards and AI/GPAI harmonization.** Our 23 × 8 coverage matrix ([Section 8.3](/framework#validation)) exposes a persistent divide between classical dependability/SQuaRE standards and AI governance frameworks. What shared, machine-readable assurance schema can unify deterministic, statistical, and generative components—linking runtime telemetry ([observability](/properties/observability)) and lineage ([provenance](/properties/provenance)) directly to external conformity audits ([accountability](/properties/accountability)) under harmonized EU AI Act standards?
+- **Inter-rater empirical validation of the taxonomy.** How consistently do independent software-engineering, HCI, and AI-governance practitioners classify real-world system specifications and failure post-mortems across the 23 properties using only [Section 3](/framework#dimensional-mapping) and [Appendix A](/framework#property-reference) (measured via Fleiss' κ and Krippendorff's α), and where do residual boundary ambiguities persist?
 
 ## Technical dimension
 
-Properties that can be verified on the system itself: [correctness](/properties/correctness), [robustness](/properties/robustness), [security](/properties/security), [observability](/properties/observability) and the rest of the [technical dimension](/framework#technical-dimension).
+Properties verifiable directly on the algorithmic artifact ([Section 4](/framework#technical-dimension)):
 
-- *To be written.*
+- **Runtime containment and reversibility for autonomous tool-using agents.** Both [containment](/properties/containment) and [reversibility](/properties/reversibility) appear as standalone characteristics in `0 / 8` external reference frameworks ([Section 8.3](/framework#validation)), yet autonomous agents routinely invoke non-idempotent external APIs. How can we combine capability-based execution sandboxes, formal action budgets, and compensating transaction/saga protocols so stochastic agent errors remain bounded and reliably undoable?
+- **Verifiable machine unlearning at scale.** For learned systems, [reversibility](/properties/reversibility) requires removing specific individuals' training influence without catastrophic retraining cost or hidden residual memorization. What lightweight audit protocols can certify approximate unlearning bounds under realistic [efficiency](/properties/efficiency) budgets?
+- **Adaptive security vs. out-of-distribution robustness.** Where is the practical boundary between certified defenses against adaptive adversaries ([security](/properties/security)) and calibrated abstention under natural distribution shift ([robustness](/properties/robustness)), especially in multimodal and retrieval-augmented pipelines where indirect prompt/data poisoning blurs the two?
+- **End-to-end cryptographic provenance for synthetic and composite pipelines.** How can [provenance](/properties/provenance) graphs (such as W3C PROV-DM) track dataset licensing, consent metadata, and retrieval citations across multi-stage fine-tuning and RAG workflows without creating unacceptable [efficiency](/properties/efficiency) or [privacy](/properties/privacy) overhead?
 
 ## Socio-technical dimension
 
-Properties that depend on the people who operate or interact with the system: [interpretability](/properties/interpretability), [explainability](/properties/explainability), [communication](/properties/communication), [reliance](/properties/reliance) and [supervision](/properties/supervision).
+Properties verified with the people who inspect, operate, or interact with the system ([Section 5](/framework#socio-technical-dimension)):
 
-- *To be written.*
+- **Reproducible benchmarks for appropriate reliance.** [Reliance](/properties/reliance) sits at *Emerging* assurance maturity despite being critical in clinical, judicial, aviation, and generative-assistant workflows. What standardized pre-deployment human-subject protocols reliably measure calibrated override accuracy and resistance to both automation bias and anthropomorphic over-trust?
+- **Operationalizing meaningful human supervision under time pressure.** Statutory mandates such as EU AI Act Art. 14 require effective human oversight, yet empirical studies show that routine oversight degrades into rubber-stamping. How can we quantify operator-in-the-loop intervention latency, cognitive load, and override recall for [supervision](/properties/supervision) before a system enters production?
+- **Faithful, non-manipulative explanations for opaque models.** When glass-box [interpretability](/properties/interpretability) is infeasible, how can we guarantee that post-hoc rationales and counterfactuals ([explainability](/properties/explainability)) remain faithful to the underlying computation rather than acting as persuasive post-hoc rationalizations that inflate unwarranted [reliance](/properties/reliance)?
+- **Calibrated system-level communication for general-purpose systems.** For open-ended generative models whose failure modes shift with every prompt domain, what forms of proactive [communication](/properties/communication) accurately calibrate user expectations without causing warning fatigue?
 
 ## Social dimension
 
-Properties whose standard comes from rights, legal norms and collective values: [fairness](/properties/fairness), [accountability](/properties/accountability), [contestability](/properties/contestability) and the rest of the [social dimension](/framework#social-dimension).
+Properties evaluated against rights, legal norms, and collective values ([Section 6](/framework#social-dimension)):
 
-- *To be written.*
+- **Operationalizing effective ex-post contestability.** [Contestability](/properties/contestability) remains *Emerging* in engineering practice and absent from most non-EU technical standards. What architectural patterns connect instance-level [explainability](/properties/explainability), counterfactual recourse, and independent human review queues so affected individuals can dispute decisions with realistic turnaround times and verifiable reversal rates?
+- **Detecting covert manipulation and protecting autonomy.** How can external auditors operationalize behavioral tests for [autonomy](/properties/autonomy)—distinguishing legitimate personalization from covert behavioral steering, dark patterns, or exploitative recommender optimization—and verify that non-algorithmic human alternatives remain genuinely accessible?
+- **Cross-cultural and disability-inclusive algorithmic fairness.** How should [accessibility](/properties/accessibility) and [fairness](/properties/fairness) evaluations co-evolve for assistive technologies, atypical speech/movement patterns, and intersectional demographic groups where standard statistical parity metrics break down due to small subgroup sizes?
+- **Lifecycle measurement of systemic beneficence.** Beyond per-inference [efficiency](/properties/efficiency), how can organizations and regulators rigorously attribute cumulative environmental footprints (energy, water, hardware lifecycles) and longitudinal socio-economic effects (such as workforce de-skilling or information-ecosystem polarization) under [beneficence](/properties/beneficence)?

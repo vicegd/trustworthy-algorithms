@@ -1,6 +1,7 @@
 import React, {useState} from 'react';
 import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
+import details from '@site/src/data/property-details.json';
 import {DIMENSIONS, propertiesOf} from '@site/src/components/siteData';
 import pages from '@site/src/components/Pages.module.css';
 import styles from './checklist.module.css';
@@ -8,16 +9,30 @@ import styles from './checklist.module.css';
 const ANSWERS = ['Yes', 'Partly', 'No', 'N/A'];
 const COLORS = {Technical: 'var(--ta-dim-technical)', 'Socio-technical': 'var(--ta-dim-socio)', Social: 'var(--ta-dim-social)'};
 
+const ARCHETYPES = [
+  {id: 'custom', label: 'Custom / All properties (no preset)'},
+  {id: 'cyberPhysical', label: 'Archetype 1 — Cyber-physical control & optimization'},
+  {id: 'predictiveMl', label: 'Archetype 2 — High-stakes predictive ML decision support'},
+  {id: 'generativeAgent', label: 'Archetype 3 — Autonomous tool-using generative agent'},
+];
+
+const TIER_CLASS = {
+  Critical: styles.tierCritical,
+  Supporting: styles.tierSupporting,
+  'N/A': styles.tierNA,
+};
+
 /**
  * Self-assessment checklist: the question of each property, generated from
- * src/data/properties.json. Answers and notes live only in the page (nothing is
- * stored or sent); the person prints the page, saves it as PDF, or downloads a
- * Markdown report to keep it.
+ * src/data/properties.json and enriched with Section 7.3 verification guidance
+ * and Section 8.5 archetype proportionality from src/data/property-details.json.
+ * Answers and notes live only in the page (nothing is stored or sent).
  */
 export default function Checklist() {
   const [system, setSystem] = useState('');
   const [assessor, setAssessor] = useState('');
   const [date, setDate] = useState('');
+  const [archetype, setArchetype] = useState('custom');
   const [answers, setAnswers] = useState({});
   const [notes, setNotes] = useState({});
 
@@ -25,10 +40,26 @@ export default function Checklist() {
   const counts = Object.fromEntries(ANSWERS.map((a) => [a, all.filter((p) => answers[p.slug] === a).length]));
   const answered = ANSWERS.reduce((n, a) => n + counts[a], 0);
 
+  const selectedArchetype = ARCHETYPES.find((a) => a.id === archetype);
+  const naSlugs =
+    archetype === 'custom'
+      ? []
+      : all.filter((p) => details[p.slug]?.archetypes?.[archetype]?.tier === 'N/A').map((p) => p.slug);
+
+  function applyArchetypeNA() {
+    if (!naSlugs.length) return;
+    const next = {...answers};
+    for (const slug of naSlugs) {
+      if (!next[slug]) next[slug] = 'N/A';
+    }
+    setAnswers(next);
+  }
+
   function clearAll() {
     setSystem('');
     setAssessor('');
     setDate('');
+    setArchetype('custom');
     setAnswers({});
     setNotes({});
   }
@@ -40,6 +71,7 @@ export default function Checklist() {
       `- **System assessed:** ${system || '—'}`,
       `- **Assessed by:** ${assessor || '—'}`,
       `- **Date:** ${date || new Date().toISOString().slice(0, 10)}`,
+      ...(archetype !== 'custom' ? [`- **Reference archetype:** ${selectedArchetype.label}`] : []),
       `- **Progress:** ${answered} of ${all.length} answered` +
         (answered > 0 ? ` (${ANSWERS.filter((a) => counts[a]).map((a) => `${a}: ${counts[a]}`).join(', ')})` : ''),
       '',
@@ -48,8 +80,10 @@ export default function Checklist() {
       lines.push(`## ${d.name} dimension`, '');
       for (const p of propertiesOf(d.name)) {
         const ans = answers[p.slug] || 'Unanswered';
+        const tier = archetype !== 'custom' ? details[p.slug]?.archetypes?.[archetype]?.tier : null;
+        const tierTag = tier ? ` · Priority: ${tier}` : '';
         const note = (notes[p.slug] || '').trim();
-        lines.push(`- **${p.name}** (${ans}): ${p.question}`);
+        lines.push(`- **${p.name}** (${ans}${tierTag}): ${p.question}`);
         if (note) lines.push(`  - *Evidence / notes:* ${note.replace(/\n+/g, ' ')}`);
       }
       lines.push('');
@@ -68,14 +102,15 @@ export default function Checklist() {
   return (
     <Layout
       title="Self-assessment checklist"
-      description="Assess an algorithmic system against the 23 properties of trustworthy algorithms, one question per property. Print it, save as PDF, or export Markdown.">
+      description="Assess an algorithmic system against the 23 properties of trustworthy algorithms, with archetype proportionality presets and verification evidence guidance.">
       <main className={pages.narrow}>
         <p className={pages.eyebrow}>The framework</p>
         <h1 className={pages.title}>Self-assessment checklist</h1>
         <p className={pages.lead}>
           One question for each of the 23 properties of <Link to="/framework">What makes algorithms trustworthy?</Link>{' '}
-          Answer them for a specific system, add notes with the evidence, and print the page, save it as PDF, or
-          download a Markdown summary. Your answers stay in this page: nothing is stored or sent.
+          Optionally pick a reference archetype from Section 8.5 to highlight binding priorities, inspect the suggested
+          verification methods from Section 7.3, add your evidence notes, and print, save as PDF, or export Markdown.
+          Your answers stay in this page: nothing is stored or sent.
         </p>
 
         <div className={styles.fields}>
@@ -91,6 +126,27 @@ export default function Checklist() {
             Date
             <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
           </label>
+        </div>
+
+        <div className={styles.archetypeBar}>
+          <label className={styles.archetypeSelectWrap}>
+            <span>System archetype preset:</span>
+            <select
+              className={styles.archetypeSelect}
+              value={archetype}
+              onChange={(e) => setArchetype(e.target.value)}>
+              {ARCHETYPES.map((a) => (
+                <option key={a.id} value={a.id}>
+                  {a.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          {naSlugs.length > 0 && (
+            <button type="button" className="button button--secondary button--sm" onClick={applyArchetypeNA}>
+              Pre-mark {naSlugs.length} N/A items
+            </button>
+          )}
         </div>
 
         <div className={styles.toolbar}>
@@ -116,48 +172,85 @@ export default function Checklist() {
             <h2 className={styles.dimTitle}>{d.name} dimension</h2>
             <p className={styles.dimText}>{d.text}</p>
             <ol className={styles.items}>
-              {propertiesOf(d.name).map((p) => (
-                <li key={p.slug} className={styles.item}>
-                  <fieldset className={styles.fieldset}>
-                    <legend className={styles.question}>
-                      <Link className={styles.prop} to={`/properties/${p.slug}`}>
-                        {p.name}
-                      </Link>
-                      {p.question}
-                    </legend>
-                    <div className={styles.options}>
-                      {ANSWERS.map((a) => (
-                        <label key={a} className={styles.option}>
-                          <input
-                            type="radio"
-                            name={p.slug}
-                            value={a}
-                            checked={answers[p.slug] === a}
-                            onChange={() => setAnswers({...answers, [p.slug]: a})}
-                          />
-                          {a}
-                        </label>
-                      ))}
-                    </div>
-                    <textarea
-                      className={styles.notes}
-                      rows={2}
-                      placeholder="Evidence and notes"
-                      aria-label={`Notes on ${p.name}`}
-                      value={notes[p.slug] || ''}
-                      onChange={(e) => setNotes({...notes, [p.slug]: e.target.value})}
-                    />
-                  </fieldset>
-                </li>
-              ))}
+              {propertiesOf(d.name).map((p) => {
+                const det = details[p.slug] || {};
+                const archInfo = archetype !== 'custom' ? det.archetypes?.[archetype] : null;
+                return (
+                  <li key={p.slug} className={styles.item}>
+                    <fieldset className={styles.fieldset}>
+                      <legend className={styles.question}>
+                        {archInfo && (
+                          <span className={`${styles.tierPill} ${TIER_CLASS[archInfo.tier] || ''}`}>
+                            {archInfo.tier}
+                          </span>
+                        )}
+                        <Link className={styles.prop} to={`/properties/${p.slug}`}>
+                          {p.name}
+                        </Link>
+                        {p.question}
+                      </legend>
+                      {archInfo?.note && (
+                        <p className={styles.archetypeHint}>
+                          <strong>Archetype focus:</strong> {archInfo.note}
+                        </p>
+                      )}
+                      <div className={styles.options}>
+                        {ANSWERS.map((a) => (
+                          <label key={a} className={styles.option}>
+                            <input
+                              type="radio"
+                              name={p.slug}
+                              value={a}
+                              checked={answers[p.slug] === a}
+                              onChange={() => setAnswers({...answers, [p.slug]: a})}
+                            />
+                            {a}
+                          </label>
+                        ))}
+                      </div>
+                      {(det.verificationMethods || det.engineeringMeans) && (
+                        <details className={styles.evidenceDetails}>
+                          <summary>
+                            Verification methods &amp; engineering means
+                            {det.assuranceMaturity ? ` (maturity: ${det.assuranceMaturity})` : ''}
+                          </summary>
+                          <div className={styles.evidenceBody}>
+                            {det.engineeringMeans && (
+                              <p>
+                                <strong>Engineering means:</strong>{' '}
+                                <span dangerouslySetInnerHTML={{__html: det.engineeringMeans}} />
+                              </p>
+                            )}
+                            {det.verificationMethods && (
+                              <p>
+                                <strong>Verification &amp; metrics:</strong>{' '}
+                                <span dangerouslySetInnerHTML={{__html: det.verificationMethods}} />
+                              </p>
+                            )}
+                          </div>
+                        </details>
+                      )}
+                      <textarea
+                        className={styles.notes}
+                        rows={2}
+                        placeholder="Evidence and notes"
+                        aria-label={`Notes on ${p.name}`}
+                        value={notes[p.slug] || ''}
+                        onChange={(e) => setNotes({...notes, [p.slug]: e.target.value})}
+                      />
+                    </fieldset>
+                  </li>
+                );
+              })}
             </ol>
           </section>
         ))}
 
         <p className={styles.footnote}>
-          The questions come from Appendix A of the framework article; open a property to read its full definition. The checklist
-          helps to structure a review, but it does not certify that a system is trustworthy. If you use it in your work, please{' '}
-          <Link to="/framework#how-to-cite">cite the article</Link>.
+          The questions come from Appendix A of the framework article, verification guidance from Section 7.3, and
+          archetype priorities from Section 8.5; open any property to read its full specification. The checklist helps
+          to structure a review, but it does not certify that a system is trustworthy. If you use it in your work,
+          please <Link to="/framework#how-to-cite">cite the article</Link>.
         </p>
       </main>
     </Layout>

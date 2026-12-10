@@ -1,139 +1,792 @@
 {
   "containment": {
-    "definition": "Formalized in software fault tolerance as error confinement (<a href=\"https://doi.org/10.1109/TSE.1975.6312842\" target=\"_blank\" rel=\"noopener noreferrer\">Randell, 1975</a>) and fault containment in dependable computing (<a href=\"https://doi.org/10.1109/TDSC.2004.2\" target=\"_blank\" rel=\"noopener noreferrer\">Avižienis et al., 2004</a>; <a href=\"https://doi.org/10.1007/978-3-540-69149-5_25\" target=\"_blank\" rel=\"noopener noreferrer\">Holzmann and Joshi, 2005</a>; <a href=\"https://doi.org/10.1002%2F9781119574910\" target=\"_blank\" rel=\"noopener noreferrer\">Weyns, 2020</a>), <em>containment</em> is the guarantee that an erroneous algorithmic output, internal fault, or compromise remains confined to a bounded blast radius rather than propagating into cascading failures. Following <a href=\"https://doi.org/10.1109/TDSC.2004.2\" target=\"_blank\" rel=\"noopener noreferrer\">Avižienis et al. (2004)</a>, it is delimited from <em>resilience</em> (which sustains essential service during component faults), <em>reversibility</em> (which unwinds already-committed effects), and <em>safety</em> (which enforces hazard boundaries against acute harm). Within our algorithmic boundary, it excludes generic microservice orchestration and targets limits on algorithmic outputs and autonomous actions—such as order-rate and position caps on trading routers (whose absence enabled Knight Capital's 45-minute cascade), isolation between guidance computers (Ariane 5 Flight 501), or tool-permission and step budgets for autonomous agents. Verification relies on fault-injection testing, privilege-boundary audits, and isolation proofs.",
+    "tradeoffs": [],
+    "definition": "Formalized in software fault tolerance as error confinement (<a href=\"https://doi.org/10.1109/TSE.1975.6312842\" target=\"_blank\" rel=\"noopener noreferrer\">Randell, 1975</a>) and fault containment in dependable computing (<a href=\"https://doi.org/10.1109/TDSC.2004.2\" target=\"_blank\" rel=\"noopener noreferrer\">Avižienis et al., 2004</a>; <a href=\"https://doi.org/10.1007/978-3-540-69149-5_25\" target=\"_blank\" rel=\"noopener noreferrer\">Holzmann and Joshi, 2005</a>; <a href=\"https://doi.org/10.1002/9781119574910\" target=\"_blank\" rel=\"noopener noreferrer\">Weyns, 2020</a>), <em>containment</em> is the guarantee that an erroneous algorithmic output, internal fault, or compromise remains confined to a bounded blast radius rather than propagating into cascading failures. Following <a href=\"https://doi.org/10.1109/TDSC.2004.2\" target=\"_blank\" rel=\"noopener noreferrer\">Avižienis et al. (2004)</a>, it is delimited from <em>resilience</em> (which sustains essential service during component faults), <em>reversibility</em> (which unwinds already-committed effects), and <em>safety</em> (which enforces hazard boundaries against acute harm). Within our algorithmic boundary, it excludes generic microservice orchestration and targets limits on algorithmic outputs and autonomous actions—such as order-rate and position caps on trading routers (whose absence enabled Knight Capital's 45-minute cascade), isolation between guidance computers (Ariane 5 Flight 501), or tool-permission and step budgets for autonomous agents. Verification relies on fault-injection testing, privilege-boundary audits, and isolation proofs.",
     "section": 4,
+    "engineeringMeans": "Sandboxes, capability/least-privilege boundaries, circuit breakers, rate/action quotas (<a href=\"https://doi.org/10.1007/978-3-540-69149-5_25\" target=\"_blank\" rel=\"noopener noreferrer\">Holzmann and Joshi, 2005</a>)",
+    "verificationMethods": "Fault-injection blast-radius tests, privilege-escalation audits, tool-call scope verification",
+    "assuranceMaturity": "Moderate",
+    "lifecyclePhases": [
+      "D",
+      "V",
+      "O"
+    ],
+    "archetypes": {
+      "cyberPhysical": {
+        "tier": "Critical",
+        "note": "physical interlocks & fault-isolation zones"
+      },
+      "predictiveMl": {
+        "tier": "Supporting",
+        "note": "batch/rate caps on automated routing"
+      },
+      "generativeAgent": {
+        "tier": "Critical",
+        "note": "least-privilege tool scopes, sandboxes & spend/action quotas"
+      }
+    },
     "frameworks": "AI Act Art. 9 (risk mitigation); not named as a separate characteristic in HLEG, NIST, or ISO/IEC 25010/25059",
     "distinctFrom": "Resilience (continuity of service), reversibility (undoing effects), safety (preventing direct harm)"
   },
   "correctness": {
+    "tradeoffs": [
+      {
+        "title": "Correctness (Calibration) vs. Group Fairness",
+        "nature": "Under unequal group base rates, statistical calibration (<em>correctness</em>) cannot generally coexist with equal false-positive and false-negative rates (<em>fairness</em>) (<a href=\"https://doi.org/10.4230/LIPIcs.ITCS.2017.43\" target=\"_blank\" rel=\"noopener noreferrer\">Kleinberg et al., 2017</a>; <a href=\"https://doi.org/10.1089/big.2016.0047\" target=\"_blank\" rel=\"noopener noreferrer\">Chouldechova, 2017</a>).",
+        "implications": "Requires making the normative choice explicit with stakeholders and documenting the accepted error-rate trade-off under <em>accountability</em>."
+      }
+    ],
     "definition": "Grounded in axiomatic specification conformance (<a href=\"https://doi.org/10.1145/363235.363259\" target=\"_blank\" rel=\"noopener noreferrer\">Hoare, 1969</a>), SQuaRE functional correctness (<a href=\"https://www.iso.org/standard/78176.html\" target=\"_blank\" rel=\"noopener noreferrer\">ISO/IEC, 2023a</a>), and probabilistic calibration for learned models (<a href=\"https://proceedings.mlr.press/v70/guo17a.html\" target=\"_blank\" rel=\"noopener noreferrer\">Guo et al., 2017</a>), <em>correctness</em> is the guarantee that an algorithm produces outputs conforming to its specification for valid inputs under nominal operating conditions—reproducibly—and, for statistical or learned components, achieves validated accuracy and calibrated confidence on data representative of intended use. Following <a href=\"https://doi.org/10.1016/j.infsof.2012.06.002\" target=\"_blank\" rel=\"noopener noreferrer\">Shahrokni and Feldt (2013)</a>, it is strictly delimited from <em>robustness</em> (which governs off-nominal, noisy, or shifted inputs), and following <a href=\"https://doi.org/10.4230/LIPIcs.ITCS.2017.43\" target=\"_blank\" rel=\"noopener noreferrer\">Kleinberg et al. (2017)</a> and <a href=\"https://doi.org/10.1089/big.2016.0047\" target=\"_blank\" rel=\"noopener noreferrer\">Chouldechova (2017)</a>, statistical calibration under <em>correctness</em> is distinct from normative group parity under <em>fairness</em>. Nominal defects—from deterministic accounting bugs (British Post Office Horizon) to factual hallucinations on ordinary queries (<em>Moffatt v. Air Canada</em>) or miscalibrated risk scores—cannot be rescued by downstream safeguards. Verification relies on formal proofs, specification- and property-based testing, deterministic reproducibility checks, and held-out validation with calibration analysis.",
     "section": 4,
+    "engineeringMeans": "Formal invariants, deterministic builds, post-hoc calibration (<a href=\"https://doi.org/10.1145/363235.363259\" target=\"_blank\" rel=\"noopener noreferrer\">Hoare, 1969</a>; <a href=\"https://proceedings.mlr.press/v70/guo17a.html\" target=\"_blank\" rel=\"noopener noreferrer\">Guo et al., 2017</a>)",
+    "verificationMethods": "Formal proofs, property-based testing, task error &amp; expected calibration error (ECE), seed reproducibility",
+    "assuranceMaturity": "High",
+    "lifecyclePhases": [
+      "D",
+      "V",
+      "O"
+    ],
+    "archetypes": {
+      "cyberPhysical": {
+        "tier": "Critical",
+        "note": "formal control-law & numeric verification"
+      },
+      "predictiveMl": {
+        "tier": "Critical",
+        "note": "nominal accuracy, calibration (ECE) & reproducibility"
+      },
+      "generativeAgent": {
+        "tier": "Critical",
+        "note": "groundedness, tool-call validity & task fidelity"
+      }
+    },
     "frameworks": "HLEG (accuracy, reproducibility); AI Act Art. 15 (accuracy); NIST (valid and reliable); ISO/IEC 25010 &amp; 25059 (functional correctness); ISO/IEC TR 24028 (accuracy, reliability)",
     "distinctFrom": "Robustness (imperfect or shifted inputs), integrity (uncorrupted stored/transmitted state)"
   },
   "efficiency": {
+    "tradeoffs": [
+      {
+        "title": "Efficiency vs. Robustness, Security, Privacy, and Observability",
+        "nature": "Adversarial training, formal verification, differential-privacy noise, cryptographic attestations, and high-cardinality telemetry all increase latency, memory, and energy overhead (<em>efficiency</em>).",
+        "implications": "Requires explicit resource budgets so that production load does not silently force teams to disable safety, security, or monitoring safeguards."
+      },
+      {
+        "title": "Safety and Efficiency vs. Supervision and Contestability",
+        "nature": "High-frequency control loops and safety-critical actuation cannot wait for human confirmation (<em>supervision</em>) or appeal (<em>contestability</em>) without violating real-time hazard deadlines (<em>safety</em>, <em>efficiency</em>).",
+        "implications": "Requires separating real-time automated safety envelopes (<em>safety</em>, <em>containment</em>) from supervisory policy control (<em>supervision</em>) and ex-post review (<em>contestability</em>, <em>reversibility</em>)."
+      }
+    ],
     "definition": "Grounded in algorithmic complexity (<a href=\"https://www.informit.com/promotions/art-of-computer-programming-books-and-ebooks-140521\" target=\"_blank\" rel=\"noopener noreferrer\">Knuth, 1997</a>), SQuaRE performance efficiency (<a href=\"https://www.iso.org/standard/78176.html\" target=\"_blank\" rel=\"noopener noreferrer\">ISO/IEC, 2023a</a>), and computational <em>Green AI</em> (<a href=\"https://doi.org/10.1145/3381831\" target=\"_blank\" rel=\"noopener noreferrer\">Schwartz et al., 2020</a>), <em>efficiency</em> is the guarantee that an algorithm completes its decision, inference, and verification tasks within bounded execution time, latency, memory, bandwidth, and per-run energy. Unlike excluded developer-facing qualities (maintainability, portability), <em>efficiency</em> directly governs runtime trustworthiness: missing real-time deadlines invalidates control or detection outputs, and excessive inference or verification overhead causes teams to disable safety monitors, telemetry, or explanations under load. Following <a href=\"https://doi.org/10.1038/s41558-022-01377-7\" target=\"_blank\" rel=\"noopener noreferrer\">Kaack et al. (2022)</a>, <em>efficiency</em> measures per-execution operational resource bounds on the artifact itself, strictly delimited from the aggregate lifecycle climate and societal consequences evaluated under <em>beneficence</em>. Verification uses worst-case execution time (WCET) analysis, asymptotic and empirical profiling, load benchmarking, and per-inference energy metering.",
     "section": 4,
+    "engineeringMeans": "Pruning, quantization, algorithmic complexity bounds, carbon-aware scheduling (<a href=\"https://doi.org/10.1145/3381831\" target=\"_blank\" rel=\"noopener noreferrer\">Schwartz et al., 2020</a>)",
+    "verificationMethods": "WCET / tail-latency (p99) bounds, peak memory, FLOPs, per-inference joules &amp; throughput under load",
+    "assuranceMaturity": "High",
+    "lifecyclePhases": [
+      "D",
+      "V",
+      "O"
+    ],
+    "archetypes": {
+      "cyberPhysical": {
+        "tier": "Critical",
+        "note": "hard real-time WCET deadlines"
+      },
+      "predictiveMl": {
+        "tier": "Supporting",
+        "note": "predictable inference latency & compute cost"
+      },
+      "generativeAgent": {
+        "tier": "Critical",
+        "note": "bounded latency, context/token budgets & energy overhead"
+      }
+    },
     "frameworks": "ISO/IEC 25010 (performance efficiency); AI Act Art. 53 &amp; Annex XI (GPAI compute/energy); HLEG &amp; OECD (environmental sustainability, indirectly)",
     "distinctFrom": "Beneficence (cumulative ecological and societal consequences)"
   },
   "integrity": {
+    "tradeoffs": [],
     "definition": "Defined in dependable computing as the absence of improper system alterations (<a href=\"https://doi.org/10.1109/TDSC.2004.2\" target=\"_blank\" rel=\"noopener noreferrer\">Avižienis et al., 2004</a>) and in data-quality and ML-systems engineering as end-to-end structural and schema fidelity across storage, pipelines, and serving (<a href=\"https://doi.org/10.1080/07421222.1996.11518099\" target=\"_blank\" rel=\"noopener noreferrer\">Wang and Strong, 1996</a>; <a href=\"https://proceedings.mlsys.org/paper_files/paper/2019/hash/928f1160e52192e3e0017fb63ab65391-Abstract.html\" target=\"_blank\" rel=\"noopener noreferrer\">Breck et al., 2019</a>), <em>integrity</em> is the guarantee that the data, features, rules, model parameters, and intermediate states consumed or emitted by an algorithmic pipeline remain structurally uncorrupted and consistent without undetected alteration. Following <a href=\"https://doi.org/10.1109/TDSC.2004.2\" target=\"_blank\" rel=\"noopener noreferrer\">Avižienis et al. (2004)</a> and <a href=\"https://www.w3.org/TR/prov-dm/\" target=\"_blank\" rel=\"noopener noreferrer\">Moreau and Missier (2013)</a>, it is delimited from three neighbours: <em>security</em> verifies resistance against a deliberate adversary (whereas <em>integrity</em> is verified without an adversarial threat model), <em>provenance</em> records artifact origin and declared usage metadata, and <em>robustness</em> addresses naturally noisy or shifted real-world inputs. Scoped to the algorithmic pipeline rather than generic IT backups, <em>integrity</em> catches silent field truncation, serialization mismatches, corrupted model weights, or training–serving skew—verified through cryptographic hashes, digital signatures, schema invariants, and training–serving parity checks.",
     "section": 4,
+    "engineeringMeans": "Cryptographic checksums, schema validation, artifact signing, immutable feature stores (<a href=\"https://proceedings.mlsys.org/paper_files/paper/2019/hash/928f1160e52192e3e0017fb63ab65391-Abstract.html\" target=\"_blank\" rel=\"noopener noreferrer\">Breck et al., 2019</a>)",
+    "verificationMethods": "Hash/signature verification, continuous schema &amp; distribution-integrity checks, supply-chain attestations",
+    "assuranceMaturity": "High",
+    "lifecyclePhases": [
+      "F",
+      "D",
+      "O"
+    ],
+    "archetypes": {
+      "cyberPhysical": {
+        "tier": "Critical",
+        "note": "sensor bus & firmware checksums"
+      },
+      "predictiveMl": {
+        "tier": "Critical",
+        "note": "feature-pipeline schema & dataset integrity"
+      },
+      "generativeAgent": {
+        "tier": "Critical",
+        "note": "prompt/context, retrieval index & memory integrity"
+      }
+    },
     "frameworks": "HLEG (quality and integrity of data); AI Act Art. 10; ISO/IEC 25010 &amp; Avižienis et al. (integrity); ISO/IEC TR 24028 (data quality/integrity)",
     "distinctFrom": "Security (deliberate adversary), provenance (origin and declared metadata), robustness (noisy inputs)"
   },
   "observability": {
+    "tradeoffs": [
+      {
+        "title": "Privacy vs. Accountability, Observability, and Provenance",
+        "nature": "Limiting what can be learned about individuals (<em>privacy</em>) conflicts with retaining granular execution traces and detailed data lineage for monitoring and external audits.",
+        "implications": "Requires privacy-preserving telemetry, tiered access controls, pseudonymized audit trails, and strict retention bounds."
+      },
+      {
+        "title": "Efficiency vs. Robustness, Security, Privacy, and Observability",
+        "nature": "Adversarial training, formal verification, differential-privacy noise, cryptographic attestations, and high-cardinality telemetry all increase latency, memory, and energy overhead (<em>efficiency</em>).",
+        "implications": "Requires explicit resource budgets so that production load does not silently force teams to disable safety, security, or monitoring safeguards."
+      }
+    ],
     "definition": "Originating in control theory as the ability to reconstruct a system's internal state from its external outputs (<a href=\"https://doi.org/10.1016/S1474-6670(17\" target=\"_blank\" rel=\"noopener noreferrer\">Kalman, 1960</a>70094-8)) and operationalized in modern software engineering (<a href=\"https://www.oreilly.com/library/view/observability-engineering-2nd/9781098179915/\" target=\"_blank\" rel=\"noopener noreferrer\">Majors et al., 2026</a>), <em>observability</em> is the guarantee that the internal runtime states and execution paths of an algorithmic pipeline can be inferred externally while it operates, without modifying the system to investigate novel anomalies. Following <a href=\"https://doi.org/10.1016/S1474-6670(17\" target=\"_blank\" rel=\"noopener noreferrer\">Kalman (1960)</a>70094-8), <a href=\"https://doi.org/10.1145/3236386.3241340\" target=\"_blank\" rel=\"noopener noreferrer\">Lipton (2018)</a>, and <a href=\"https://pennlawreview.com/2017/02/23/accountable-algorithms/\" target=\"_blank\" rel=\"noopener noreferrer\">Kroll et al. (2017)</a>, it is cleanly delimited from <em>interpretability</em> (static human legibility of algorithmic logic), <em>explainability</em> (justifying a single output to a recipient), and <em>accountability</em> (institutional responsibility and third-party audit). Rather than generic server CPU monitoring, algorithmic observability exposes inputs, intermediate features, search trees, agent tool calls, confidence scores, and distribution-drift signals so silent failures (such as Zillow Offers' delayed drift detection) are caught in real time, verified via instrumentation-coverage audits and anomaly-injection drills.",
     "section": 4,
+    "engineeringMeans": "Structured telemetry, distributed tracing, drift &amp; confidence monitors (<a href=\"https://www.oreilly.com/library/view/observability-engineering-2nd/9781098179915/\" target=\"_blank\" rel=\"noopener noreferrer\">Majors et al., 2026</a>)",
+    "verificationMethods": "State-reconstruction coverage audits, trace completeness, mean time to detect (MTTD) injected anomalies",
+    "assuranceMaturity": "High",
+    "lifecyclePhases": [
+      "D",
+      "V",
+      "O"
+    ],
+    "archetypes": {
+      "cyberPhysical": {
+        "tier": "Critical",
+        "note": "high-rate flight/controller telemetry"
+      },
+      "predictiveMl": {
+        "tier": "Critical",
+        "note": "drift, calibration & slice-error monitoring"
+      },
+      "generativeAgent": {
+        "tier": "Critical",
+        "note": "full trace of reasoning steps, prompts & external tool calls"
+      }
+    },
     "frameworks": "HLEG (traceability); AI Act Arts. 12 and 72; ISO/IEC TR 24028 (monitoring/traceability)",
     "distinctFrom": "Interpretability (static logic), explainability (single output), accountability (who answers)"
   },
   "privacy": {
+    "tradeoffs": [
+      {
+        "title": "Privacy vs. Accountability, Observability, and Provenance",
+        "nature": "Limiting what can be learned about individuals (<em>privacy</em>) conflicts with retaining granular execution traces and detailed data lineage for monitoring and external audits.",
+        "implications": "Requires privacy-preserving telemetry, tiered access controls, pseudonymized audit trails, and strict retention bounds."
+      },
+      {
+        "title": "Privacy vs. Fairness",
+        "nature": "Detecting and mitigating disparate impact across protected groups (<em>fairness</em>) often requires collecting or inferring sensitive demographic attributes that data minimization (<em>privacy</em>) seeks to exclude.",
+        "implications": "Requires secure multi-party or segregated demographic auditing datasets, or proxy-audit protocols governed by clear legal authorization (<em>provenance</em>)."
+      },
+      {
+        "title": "Efficiency vs. Robustness, Security, Privacy, and Observability",
+        "nature": "Adversarial training, formal verification, differential-privacy noise, cryptographic attestations, and high-cardinality telemetry all increase latency, memory, and energy overhead (<em>efficiency</em>).",
+        "implications": "Requires explicit resource budgets so that production load does not silently force teams to disable safety, security, or monitoring safeguards."
+      }
+    ],
     "definition": "Formalized mathematically through differential privacy (<a href=\"https://doi.org/10.1007/11787006_1\" target=\"_blank\" rel=\"noopener noreferrer\">Dwork, 2006</a>; <a href=\"https://doi.org/10.1561/0400000042\" target=\"_blank\" rel=\"noopener noreferrer\">Dwork and Roth, 2014</a>) and empirically tested via membership-inference and gradient-leakage analysis (<a href=\"https://doi.org/10.1109/SP.2017.41\" target=\"_blank\" rel=\"noopener noreferrer\">Shokri et al., 2017</a>; <a href=\"https://arxiv.org/abs/1906.08935\" target=\"_blank\" rel=\"noopener noreferrer\">Zhu et al., 2019</a>), <em>privacy</em> is the guarantee of informational privacy—bounding what can be learned or inferred about any individual from an algorithmic system's collected inputs, internal parameters, gradients, or outputs even under authorized use. Scoping <em>privacy</em> strictly to inference-leakage resistance eliminates overlap with three neighbours: defending against unauthorized adversarial access is <em>security</em> (<a href=\"https://doi.org/10.1109/TDSC.2004.2\" target=\"_blank\" rel=\"noopener noreferrer\">Avižienis et al., 2004</a>), recording origin and declared consent metadata is <em>provenance</em> (<a href=\"https://doi.org/10.1038/s42256-024-00878-8\" target=\"_blank\" rel=\"noopener noreferrer\">Longpre et al., 2024</a>), and protecting an individual's right to refuse automated processing is <em>autonomy</em> (<a href=\"https://doi.org/10.14763/2019.2.1410\" target=\"_blank\" rel=\"noopener noreferrer\">Susser et al., 2019</a>; <a href=\"https://doi.org/10.1038/s42256-022-00449-9\" target=\"_blank\" rel=\"noopener noreferrer\">Prunkl, 2022</a>). Verification uses formal privacy-budget proofs, feature-minimization audits, and empirical membership-inference, attribute-inference, and reconstruction attacks.",
     "section": 4,
+    "engineeringMeans": "Differential privacy (DP-SGD), data minimization, federated or encrypted computation (<a href=\"https://doi.org/10.1561/0400000042\" target=\"_blank\" rel=\"noopener noreferrer\">Dwork and Roth, 2014</a>)",
+    "verificationMethods": "Formal (ε, δ)-privacy budgets, membership-inference (<a href=\"https://doi.org/10.1109/SP.2017.41\" target=\"_blank\" rel=\"noopener noreferrer\">Shokri et al., 2017</a>) &amp; gradient-leakage attacks (<a href=\"https://arxiv.org/abs/1906.08935\" target=\"_blank\" rel=\"noopener noreferrer\">Zhu et al., 2019</a>)",
+    "assuranceMaturity": "Moderate",
+    "lifecyclePhases": [
+      "F",
+      "D",
+      "V",
+      "O"
+    ],
+    "archetypes": {
+      "cyberPhysical": {
+        "tier": "N/A",
+        "note": "non-personal physical telemetry"
+      },
+      "predictiveMl": {
+        "tier": "Critical",
+        "note": "sensitive clinical/financial data minimization & DP"
+      },
+      "generativeAgent": {
+        "tier": "Critical",
+        "note": "preventing cross-user context leakage & memorization"
+      }
+    },
     "frameworks": "HLEG (privacy and data governance); AI Act Art. 10; NIST (privacy-enhanced); OECD (privacy); ISO/IEC TR 24028 (privacy)",
     "distinctFrom": "Security (unauthorized access), provenance (lineage and consent metadata), autonomy (right to refuse)"
   },
   "provenance": {
+    "tradeoffs": [
+      {
+        "title": "Privacy vs. Accountability, Observability, and Provenance",
+        "nature": "Limiting what can be learned about individuals (<em>privacy</em>) conflicts with retaining granular execution traces and detailed data lineage for monitoring and external audits.",
+        "implications": "Requires privacy-preserving telemetry, tiered access controls, pseudonymized audit trails, and strict retention bounds."
+      }
+    ],
     "definition": "Characterized formally in data-management theory (<a href=\"https://doi.org/10.1007/3-540-44503-X_20\" target=\"_blank\" rel=\"noopener noreferrer\">Buneman et al., 2001</a>), standardized by W3C PROV-DM (<a href=\"https://www.w3.org/TR/prov-dm/\" target=\"_blank\" rel=\"noopener noreferrer\">Moreau and Missier, 2013</a>), and operationalized for machine learning datasets and licensing audits (<a href=\"https://doi.org/10.1145/3458723\" target=\"_blank\" rel=\"noopener noreferrer\">Gebru et al., 2021</a>; <a href=\"https://doi.org/10.1038/s42256-024-00878-8\" target=\"_blank\" rel=\"noopener noreferrer\">Longpre et al., 2024</a>), <em>provenance</em> is the guarantee that every data item, model, rule set, or software dependency used by an algorithmic system carries verifiable, tamper-evident records of its origin, transformation lineage, and declared licensing or consent metadata. Following <a href=\"https://www.w3.org/TR/prov-dm/\" target=\"_blank\" rel=\"noopener noreferrer\">Moreau and Missier (2013)</a>, <em>provenance</em> is strictly delimited from <em>integrity</em> (which verifies that artifact contents have not been corrupted) and from substantive legal adjudication (which remains an external benchmark evaluated under <em>accountability</em> and <em>autonomy</em>). Without provenance, systems trained on scraped biometric databases (Clearview AI) or undocumented corpora cannot substantiate source lineage or trace a flawed output back to the data or dependency version that produced it. Verification inspects lineage-graph completeness, cryptographic supply-chain attestations, and declared metadata coverage.",
     "section": 4,
+    "engineeringMeans": "Lineage graphs (W3C PROV-DM), datasheets, dataset/model registries (<a href=\"https://www.w3.org/TR/prov-dm/\" target=\"_blank\" rel=\"noopener noreferrer\">Moreau and Missier, 2013</a>; <a href=\"https://doi.org/10.1145/3458723\" target=\"_blank\" rel=\"noopener noreferrer\">Gebru et al., 2021</a>)",
+    "verificationMethods": "End-to-end lineage completeness, cryptographic origin proofs, automated license &amp; consent-metadata audits (<a href=\"https://doi.org/10.1038/s42256-024-00878-8\" target=\"_blank\" rel=\"noopener noreferrer\">Longpre et al., 2024</a>)",
+    "assuranceMaturity": "Moderate",
+    "lifecyclePhases": [
+      "F",
+      "D",
+      "A"
+    ],
+    "archetypes": {
+      "cyberPhysical": {
+        "tier": "Critical",
+        "note": "certified sensor/code configuration baseline"
+      },
+      "predictiveMl": {
+        "tier": "Critical",
+        "note": "training-cohort lineage, consent & licensing metadata"
+      },
+      "generativeAgent": {
+        "tier": "Critical",
+        "note": "base-model, RAG corpus & retrieved-source attribution"
+      }
+    },
     "frameworks": "HLEG (traceability, access to data); AI Act Arts. 10, 11, and 53; ISO/IEC 25010 (authenticity, non-repudiation); ISO/IEC 25059 (transparency)",
     "distinctFrom": "Integrity (uncorrupted content), privacy (information leakage under authorized use)"
   },
   "resilience": {
+    "tradeoffs": [],
     "definition": "Introduced in resilience engineering (<a href=\"https://doi.org/10.1201/9781315605685\" target=\"_blank\" rel=\"noopener noreferrer\">Hollnagel et al., 2006</a>) and formalized for computing systems as the persistence of dependable service when facing faults and changes (<a href=\"https://2008.dsn.org/fastabs/dsn08fastabs_laprie.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">Laprie, 2008</a>; <a href=\"https://doi.org/10.1109/TDSC.2004.2\" target=\"_blank\" rel=\"noopener noreferrer\">Avižienis et al., 2004</a>), <em>resilience</em> is the guarantee that an algorithmic system maintains essential safe or valid decision-making—through redundancy, graceful degradation, or safe fallback policies—and recovers within acceptable bounds when internal components, sensors, feature services, or external dependencies fail. Following <a href=\"https://doi.org/10.1016/j.ress.2015.03.018\" target=\"_blank\" rel=\"noopener noreferrer\">Woods (2015)</a> and <a href=\"https://2008.dsn.org/fastabs/dsn08fastabs_laprie.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">Laprie (2008)</a>, <em>resilience</em> is cleanly delimited from <em>robustness</em> (which addresses noisy or shifted <em>inputs</em> within expected architecture, rather than failed <em>components</em> or exhausted assumptions), <em>containment</em> (bounding failure spread), and <em>reversibility</em> (undoing executed actions). Scoped to algorithmic decision continuity rather than generic web-server uptime, it is violated when a control algorithm relies on a single unredundant sensor (Boeing 737 MAX MCAS) or lacks independent fallback when identical primary and backup guidance modules fail together (Ariane 5 Flight 501). Verification uses chaos engineering, sensor/dependency-outage drills, fallback-mode testing, and recovery-time measurement.",
     "section": 4,
+    "engineeringMeans": "Redundant pipelines, rule-based fallbacks, graceful degradation, self-adaptation (<a href=\"https://doi.org/10.1002/9781119574910\" target=\"_blank\" rel=\"noopener noreferrer\">Weyns, 2020</a>)",
+    "verificationMethods": "Chaos engineering experiments (<a href=\"https://doi.org/10.1109/MS.2016.60\" target=\"_blank\" rel=\"noopener noreferrer\">Basiri et al., 2016</a>), dependency-failure drills, MTTR &amp; degraded-mode SLOs",
+    "assuranceMaturity": "High",
+    "lifecyclePhases": [
+      "D",
+      "V",
+      "O"
+    ],
+    "archetypes": {
+      "cyberPhysical": {
+        "tier": "Critical",
+        "note": "sensor redundancy & degraded safe-mode control"
+      },
+      "predictiveMl": {
+        "tier": "Supporting",
+        "note": "graceful fallback to manual/rule-based triage"
+      },
+      "generativeAgent": {
+        "tier": "Supporting",
+        "note": "retry/fallback handling for upstream API outages"
+      }
+    },
     "frameworks": "HLEG (resilience, fallback plan); AI Act Arts. 9 and 15; NIST (secure and resilient); OECD (robustness); ISO/IEC 25010 (availability, fault tolerance, recoverability); Avižienis et al. (availability); TR 24028",
     "distinctFrom": "Robustness (bad or shifted inputs), containment (blast radius), reversibility (undoing actions)"
   },
   "reversibility": {
+    "tradeoffs": [],
     "definition": "Grounded in compensating transactions for long-lived computations (<a href=\"https://doi.org/10.1145/38713.38742\" target=\"_blank\" rel=\"noopener noreferrer\">Garcia-Molina and Salem, 1987</a>), checkpoint rollback recovery (<a href=\"https://doi.org/10.1007/978-3-031-52183-6_6\" target=\"_blank\" rel=\"noopener noreferrer\">Vidal, 2023</a>), and <em>machine unlearning</em> for removing training-data influence from learned parameters (<a href=\"https://doi.org/10.1109/SP40001.2021.00019\" target=\"_blank\" rel=\"noopener noreferrer\">Bourtoule et al., 2021</a>), <em>reversibility</em> is the guarantee that the effects of previously executed algorithmic actions, automated decisions, state updates, or model-training steps can be undone or compensated to restore a prior valid state without inconsistent dependencies or unacceptable loss. It is delimited from <em>supervision</em> (human authority to trigger intervention; <a href=\"https://doi.org/10.1016/0005-1098(83\" target=\"_blank\" rel=\"noopener noreferrer\">Bainbridge, 1983</a>90046-8)), <em>containment</em> (limiting spread before commitment; <a href=\"https://doi.org/10.1109/TSE.1975.6312842\" target=\"_blank\" rel=\"noopener noreferrer\">Randell, 1975</a>), and <em>safety</em> (preventing acute harm beforehand; <a href=\"https://doi.org/10.7551/mitpress/8179.001.0001\" target=\"_blank\" rel=\"noopener noreferrer\">Leveson, 2011</a>). When Knight Capital's trading router executed millions of erroneous orders or Zillow Offers committed irreversible property purchases, the lack of reversibility turned algorithmic errors into massive losses. Verification tests automated rollback, compensation idempotency, state-restoration consistency, and unlearning efficacy.",
     "section": 4,
+    "engineeringMeans": "Transactional sagas, state snapshots, versioned rollbacks, sharded machine unlearning (<a href=\"https://doi.org/10.1145/38713.38742\" target=\"_blank\" rel=\"noopener noreferrer\">Garcia-Molina and Salem, 1987</a>; <a href=\"https://doi.org/10.1109/SP40001.2021.00019\" target=\"_blank\" rel=\"noopener noreferrer\">Bourtoule et al., 2021</a>)",
+    "verificationMethods": "Automated rollback &amp; compensation drills, state-equivalence checks, unlearning removal-verification audits",
+    "assuranceMaturity": "Emerging",
+    "lifecyclePhases": [
+      "D",
+      "V",
+      "O",
+      "A"
+    ],
+    "archetypes": {
+      "cyberPhysical": {
+        "tier": "Supporting",
+        "note": "bounded state recovery where physics allows"
+      },
+      "predictiveMl": {
+        "tier": "Critical",
+        "note": "decision rollback & data-removal/unlearning capability"
+      },
+      "generativeAgent": {
+        "tier": "Critical",
+        "note": "transactional sagas & compensating actions for API side effects"
+      }
+    },
     "frameworks": "HLEG (fallback plan); AI Act Arts. 14 and 15 (fail-safe plans); ISO/IEC 25059 (intervenability, partially)",
     "distinctFrom": "Supervision (human decision to intervene), safety (halting before harm), containment (limiting spread)"
   },
   "robustness": {
+    "tradeoffs": [
+      {
+        "title": "Efficiency vs. Robustness, Security, Privacy, and Observability",
+        "nature": "Adversarial training, formal verification, differential-privacy noise, cryptographic attestations, and high-cardinality telemetry all increase latency, memory, and energy overhead (<em>efficiency</em>).",
+        "implications": "Requires explicit resource budgets so that production load does not silently force teams to disable safety, security, or monitoring safeguards."
+      }
+    ],
     "definition": "Synthesized in software engineering as correct functioning under invalid inputs or stressful environmental conditions (<a href=\"https://doi.org/10.1016/j.infsof.2012.06.002\" target=\"_blank\" rel=\"noopener noreferrer\">Shahrokni and Feldt, 2013</a>), standardized for AI in ISO/IEC 25059:2023 (<a href=\"https://www.iso.org/standard/80655.html\" target=\"_blank\" rel=\"noopener noreferrer\">ISO/IEC, 2023b</a>), and benchmarked against natural corruptions and distribution shift (<a href=\"https://openreview.net/forum?id=HJz6tiCqYm\" target=\"_blank\" rel=\"noopener noreferrer\">Hendrycks and Dietterich, 2019</a>), <em>robustness</em> is the guarantee that algorithmic output quality remains stable—or degrades predictably with calibrated out-of-distribution abstention—when inputs are noisy, incomplete, malformed, or shifted under non-adversarial real-world variation. Following <a href=\"https://doi.org/10.1016/j.infsof.2012.06.002\" target=\"_blank\" rel=\"noopener noreferrer\">Shahrokni and Feldt (2013)</a>, <a href=\"https://openreview.net/forum?id=HJz6tiCqYm\" target=\"_blank\" rel=\"noopener noreferrer\">Hendrycks and Dietterich (2019)</a>, and <a href=\"https://doi.org/10.1016/j.ress.2015.03.018\" target=\"_blank\" rel=\"noopener noreferrer\">Woods (2015)</a>, <em>robustness</em> is delimited from <em>correctness</em> (nominal valid inputs), <em>security</em> (deliberate worst-case adversarial attack), <em>integrity</em> (corrupted stored/pipeline artifacts), and <em>resilience</em> (internal component faults). Real-estate valuation collapsing under rapid market shift (Zillow Offers) or perception failing on an atypical pedestrian silhouette (Uber ATG) exemplifies a robustness failure. Verification uses stress testing, fuzzing, natural-corruption and distribution-shift benchmarks, and out-of-distribution abstention evaluation.",
     "section": 4,
+    "engineeringMeans": "Data augmentation, invariant risk minimization, OOD detectors, selective abstention",
+    "verificationMethods": "Corruption &amp; shift benchmarks (ImageNet-C, WILDS; <a href=\"https://openreview.net/forum?id=HJz6tiCqYm\" target=\"_blank\" rel=\"noopener noreferrer\">Hendrycks and Dietterich, 2019</a>; <a href=\"https://proceedings.mlr.press/v139/koh21a.html\" target=\"_blank\" rel=\"noopener noreferrer\">Koh et al., 2021</a>), worst-group accuracy, OOD AUROC",
+    "assuranceMaturity": "Moderate",
+    "lifecyclePhases": [
+      "V",
+      "O"
+    ],
+    "archetypes": {
+      "cyberPhysical": {
+        "tier": "Critical",
+        "note": "noise, sensor drift & environmental perturbations"
+      },
+      "predictiveMl": {
+        "tier": "Critical",
+        "note": "cohort/temporal distribution shift & OOD abstention"
+      },
+      "generativeAgent": {
+        "tier": "Critical",
+        "note": "noisy, ambiguous & long-tail user prompts"
+      }
+    },
     "frameworks": "HLEG (technical robustness); AI Act Art. 15; NIST (valid and reliable); OECD (robustness); ISO/IEC 25059 (robustness); ISO/IEC TR 24028 (robustness)",
     "distinctFrom": "Correctness (nominal inputs), resilience (component faults), security (deliberate adversarial attack)"
   },
   "safety": {
+    "tradeoffs": [
+      {
+        "title": "Safety and Efficiency vs. Supervision and Contestability",
+        "nature": "High-frequency control loops and safety-critical actuation cannot wait for human confirmation (<em>supervision</em>) or appeal (<em>contestability</em>) without violating real-time hazard deadlines (<em>safety</em>, <em>efficiency</em>).",
+        "implications": "Requires separating real-time automated safety envelopes (<em>safety</em>, <em>containment</em>) from supervisory policy control (<em>supervision</em>) and ex-post review (<em>contestability</em>, <em>reversibility</em>)."
+      }
+    ],
     "definition": "Grounded in dependable computing as the absence of catastrophic consequences on users and the environment (<a href=\"https://doi.org/10.1109/TDSC.2004.2\" target=\"_blank\" rel=\"noopener noreferrer\">Avižienis et al., 2004</a>) and formalized in systems-theoretic safety engineering through control constraints and hazard envelopes (<a href=\"https://doi.org/10.7551/mitpress/8179.001.0001\" target=\"_blank\" rel=\"noopener noreferrer\">Leveson, 2011</a>), <em>safety</em> is the guarantee that an algorithmic system operates within specified hazard boundaries so that its outputs and actions do not cause unacceptable direct harm under expected or unforeseen non-adversarial conditions. Following the canonical demarcation of <a href=\"https://doi.org/10.1016/j.ijcip.2010.06.003\" target=\"_blank\" rel=\"noopener noreferrer\">Piètre-Cambacédès and Chaudet (2010)</a> and <a href=\"https://doi.org/10.1145/2556938\" target=\"_blank\" rel=\"noopener noreferrer\">Young and Leveson (2014)</a>, <em>safety</em> guards against <em>unintentional</em> operational hazards whereas <em>security</em> guards against <em>deliberate adversarial</em> threats; and following <a href=\"https://doi.org/10.1162/99608f92.8cd550d1\" target=\"_blank\" rel=\"noopener noreferrer\">Floridi and Cowls (2019)</a>, preventing acute direct harm (<em>non-maleficence</em> / <em>safety</em>) is strictly separated from cumulative long-term societal well-being (<em>beneficence</em>). Even when an algorithm is probabilistic, deterministic safety envelopes enforce hard invariants—preventing radiation overdoses (Therac-25), uncommanded nose-down inputs (MCAS), or physical collisions. Verification uses hazard analysis (such as STPA), formal invariant checking, boundary testing, and fail-safe simulation.",
     "section": 4,
+    "engineeringMeans": "Control-barrier functions, runtime safety shields, fail-safe interlocks, reward-hacking mitigations (<a href=\"https://arxiv.org/abs/1606.06565\" target=\"_blank\" rel=\"noopener noreferrer\">Amodei et al., 2016</a>)",
+    "verificationMethods": "Hazard analysis (STPA; <a href=\"https://doi.org/10.7551/mitpress/8179.001.0001\" target=\"_blank\" rel=\"noopener noreferrer\">Leveson, 2011</a>), formal invariant checking, worst-case simulation &amp; safety-case review",
+    "assuranceMaturity": "Moderate",
+    "lifecyclePhases": [
+      "F",
+      "D",
+      "V",
+      "O"
+    ],
+    "archetypes": {
+      "cyberPhysical": {
+        "tier": "Critical",
+        "note": "acute physical-hazard envelopes & shields"
+      },
+      "predictiveMl": {
+        "tier": "Supporting",
+        "note": "clinical/financial harm thresholds"
+      },
+      "generativeAgent": {
+        "tier": "Critical",
+        "note": "blocking harmful physical, financial, or cyber-physical actions"
+      }
+    },
     "frameworks": "HLEG (general safety); AI Act Art. 9; NIST (safe); OECD (safety); ISO/IEC 25010 &amp; Avižienis et al. (safety); ISO/IEC 25059 &amp; TR 24028 (safety); Floridi and Cowls (non-maleficence)",
     "distinctFrom": "Security (intentional adversarial harm), beneficence (cumulative long-term societal/ecological effect)"
   },
   "security": {
+    "tradeoffs": [
+      {
+        "title": "Efficiency vs. Robustness, Security, Privacy, and Observability",
+        "nature": "Adversarial training, formal verification, differential-privacy noise, cryptographic attestations, and high-cardinality telemetry all increase latency, memory, and energy overhead (<em>efficiency</em>).",
+        "implications": "Requires explicit resource budgets so that production load does not silently force teams to disable safety, security, or monitoring safeguards."
+      },
+      {
+        "title": "Security vs. Explainability, Interpretability, and Communication",
+        "nature": "Exposing detailed model logic (<em>interpretability</em>), rich per-decision rationales (<em>explainability</em>), or operational details (<em>communication</em>) can assist adversaries in model extraction, evasion, or gaming (<em>security</em>).",
+        "implications": "Requires audience-tiered disclosure: full structural access for vetted auditors under confidentiality, and bounded, actionable explanations for external users."
+      }
+    ],
     "definition": "Grounded in dependable computing as protection against deliberate unauthorized actions (<a href=\"https://doi.org/10.1109/TDSC.2004.2\" target=\"_blank\" rel=\"noopener noreferrer\">Avižienis et al., 2004</a>) and formalized specifically for algorithmic and learned systems in adversarial machine learning (<a href=\"https://doi.org/10.1016/j.patcog.2018.07.023\" target=\"_blank\" rel=\"noopener noreferrer\">Biggio and Roli, 2018</a>; <a href=\"https://www.nist.gov/publications/adversarial-machine-learning-taxonomy-and-terminology-attacks-and-mitigations-0\" target=\"_blank\" rel=\"noopener noreferrer\">Vassilev et al., 2025</a>), <em>security</em> is the guarantee that an algorithmic system prevents, detects, and withstands deliberate adversarial attempts to manipulate its inputs, training or retrieval data, parameters, outputs, or decision interface, or to extract proprietary logic. Following <a href=\"https://doi.org/10.1016/j.ijcip.2010.06.003\" target=\"_blank\" rel=\"noopener noreferrer\">Piètre-Cambacédès and Chaudet (2010)</a>, <a href=\"https://openreview.net/forum?id=HJz6tiCqYm\" target=\"_blank\" rel=\"noopener noreferrer\">Hendrycks and Dietterich (2019)</a>, and <a href=\"https://doi.org/10.1109/TDSC.2004.2\" target=\"_blank\" rel=\"noopener noreferrer\">Avižienis et al. (2004)</a>, it is delimited from <em>safety</em> (non-adversarial harm), <em>robustness</em> (non-adversarial noise/shift), <em>integrity</em> (non-adversarial pipeline/artifact corruption), and <em>privacy</em> (information leakage under authorized use). Under our algorithmic boundary (Section 1.1), <em>security</em> excludes generic IT hygiene (corporate phishing, office firewalls) and focuses on adversarial threats targeting the algorithmic loop—evasion, data/RAG poisoning, prompt or tool injection (as in Microsoft's Tay chatbot), model extraction, adversarial rule gaming, and algorithmic continuous-verification defenses. Verification uses threat modeling, adversarial evasion/poisoning tests, red-teaming, and access-control audits of the algorithmic interface.",
     "section": 4,
+    "engineeringMeans": "Adversarial training (<a href=\"https://openreview.net/forum?id=rJzIBfZAb\" target=\"_blank\" rel=\"noopener noreferrer\">Madry et al., 2018</a>), certified defenses, prompt/input sanitization, rate-limited APIs",
+    "verificationMethods": "Adaptive adversarial evasion/poisoning evaluations (<a href=\"https://doi.org/10.1016/j.patcog.2018.07.023\" target=\"_blank\" rel=\"noopener noreferrer\">Biggio and Roli, 2018</a>; <a href=\"https://www.nist.gov/publications/adversarial-machine-learning-taxonomy-and-terminology-attacks-and-mitigations-0\" target=\"_blank\" rel=\"noopener noreferrer\">Vassilev et al., 2025</a>), red-teaming",
+    "assuranceMaturity": "Moderate",
+    "lifecyclePhases": [
+      "D",
+      "V",
+      "O"
+    ],
+    "archetypes": {
+      "cyberPhysical": {
+        "tier": "Critical",
+        "note": "spoofing & control-loop tampering defense"
+      },
+      "predictiveMl": {
+        "tier": "Supporting",
+        "note": "evasion & training-data poisoning defense"
+      },
+      "generativeAgent": {
+        "tier": "Critical",
+        "note": "prompt injection, indirect RAG poisoning & tool hijacking"
+      }
+    },
     "frameworks": "HLEG (resilience to attack and security); AI Act Art. 15 (cybersecurity); NIST AI RMF &amp; AI 100-2 (adversarial ML); OECD (security); ISO/IEC 25010 &amp; Avižienis et al. (security); TR 24028 (security)",
     "distinctFrom": "Safety (accidental harm), integrity (non-adversarial corruption), robustness (non-adversarial noise), privacy (leakage under lawful use)"
   },
   "communication": {
+    "tradeoffs": [
+      {
+        "title": "Security vs. Explainability, Interpretability, and Communication",
+        "nature": "Exposing detailed model logic (<em>interpretability</em>), rich per-decision rationales (<em>explainability</em>), or operational details (<em>communication</em>) can assist adversaries in model extraction, evasion, or gaming (<em>security</em>).",
+        "implications": "Requires audience-tiered disclosure: full structural access for vetted auditors under confidentiality, and bounded, actionable explanations for external users."
+      }
+    ],
     "definition": "Established as a core pillar of transparency in trustworthy-AI governance (<a href=\"https://doi.org/10.2759/002360\" target=\"_blank\" rel=\"noopener noreferrer\">European Commission, 2019</a>), human–AI interaction guidelines (<a href=\"https://doi.org/10.1145/3290605.3300233\" target=\"_blank\" rel=\"noopener noreferrer\">Amershi et al., 2019</a>), and structured model reporting (<a href=\"https://doi.org/10.1145/3287560.3287596\" target=\"_blank\" rel=\"noopener noreferrer\">Mitchell et al., 2019</a>; <a href=\"https://doi.org/10.1007/s11948-020-00276-4\" target=\"_blank\" rel=\"noopener noreferrer\">Felzmann et al., 2020</a>), <em>communication</em> is the guarantee that users and operators are proactively and truthfully informed at the <em>system level</em> about an algorithm's automated identity, intended scope, capabilities, known limitations, validated error rates, and operational status. Following <a href=\"https://doi.org/10.1145/3313831.3376590\" target=\"_blank\" rel=\"noopener noreferrer\">Liao et al. (2020)</a>, global capability and limitation disclosure (<em>communication</em>) is strictly delimited from local, per-output justification (<em>explainability</em>), and following <a href=\"https://doi.org/10.14763/2019.2.1410\" target=\"_blank\" rel=\"noopener noreferrer\">Susser et al. (2019)</a>, truthful disclosure is distinct from freedom from covert behavioral steering (<em>autonomy</em>). Omitting MCAS from flight manuals or presenting a generative chatbot's fabricated refund rule as authoritative policy (<em>Moffatt v. Air Canada</em>) violates communication. Verification combines disclosure completeness audits with empirical user-comprehension studies.",
     "section": 5,
+    "engineeringMeans": "System &amp; model cards (<a href=\"https://doi.org/10.1145/3287560.3287596\" target=\"_blank\" rel=\"noopener noreferrer\">Mitchell et al., 2019</a>), AI-interaction notices, calibrated uncertainty badges (<a href=\"https://doi.org/10.1145/3290605.3300233\" target=\"_blank\" rel=\"noopener noreferrer\">Amershi et al., 2019</a>)",
+    "verificationMethods": "Disclosure-completeness checklists, controlled user-comprehension &amp; expectation-calibration studies",
+    "assuranceMaturity": "Moderate",
+    "lifecyclePhases": [
+      "D",
+      "V",
+      "O"
+    ],
+    "archetypes": {
+      "cyberPhysical": {
+        "tier": "Critical",
+        "note": "explicit operating envelopes in crew manuals"
+      },
+      "predictiveMl": {
+        "tier": "Critical",
+        "note": "model cards, uncertainty & intended-use limits"
+      },
+      "generativeAgent": {
+        "tier": "Critical",
+        "note": "AI-identity disclosure & capability/authority boundaries"
+      }
+    },
     "frameworks": "HLEG (communication, under transparency); AI Act Arts. 13 and 50; OECD (transparency); ISO/IEC 25059 &amp; TR 24028 (transparency)",
     "distinctFrom": "Explainability (reasons for a single decision), autonomy (freedom from manipulative steering)"
   },
   "explainability": {
+    "tradeoffs": [
+      {
+        "title": "Security vs. Explainability, Interpretability, and Communication",
+        "nature": "Exposing detailed model logic (<em>interpretability</em>), rich per-decision rationales (<em>explainability</em>), or operational details (<em>communication</em>) can assist adversaries in model extraction, evasion, or gaming (<em>security</em>).",
+        "implications": "Requires audience-tiered disclosure: full structural access for vetted auditors under confidentiality, and bounded, actionable explanations for external users."
+      }
+    ],
     "definition": "Grounded in the social-science foundations of explanation in AI (<a href=\"https://doi.org/10.1016/j.artint.2018.07.007\" target=\"_blank\" rel=\"noopener noreferrer\">Miller, 2019</a>) and recipient-centered XAI taxonomies (<a href=\"https://doi.org/10.1016/j.inffus.2019.12.012\" target=\"_blank\" rel=\"noopener noreferrer\">Barredo Arrieta et al., 2020</a>; <a href=\"https://doi.org/10.48550/arXiv.2506.01662\" target=\"_blank\" rel=\"noopener noreferrer\">Moreira et al., 2025</a>), <em>explainability</em> is the guarantee that an algorithmic system supplies faithful, human-understandable reasons describing the factors or logic behind a <em>specific</em> output, recommendation, or decision for the audience that needs them. Following <a href=\"https://doi.org/10.1145/3236386.3241340\" target=\"_blank\" rel=\"noopener noreferrer\">Lipton (2018)</a>, <a href=\"https://doi.org/10.1038/s42256-019-0048-x\" target=\"_blank\" rel=\"noopener noreferrer\">Rudin (2019)</a>, and <a href=\"https://doi.org/10.1016/j.inffus.2019.12.012\" target=\"_blank\" rel=\"noopener noreferrer\">Barredo Arrieta et al. (2020)</a>, <em>explainability</em> (instance-specific rationale) is delimited from <em>interpretability</em> (direct global legibility of internal model structure), and following <a href=\"https://doi.org/10.1145/3313831.3376590\" target=\"_blank\" rel=\"noopener noreferrer\">Liao et al. (2020)</a>, from <em>communication</em> (system-level disclosure). Defined by the guarantee rather than the mechanism, faithful explanations may come directly from an explicit search tree or rule trace or via validated post-hoc or counterfactual methods. Verification evaluates both technical faithfulness and empirical comprehension or actionability with intended recipients.",
     "section": 5,
+    "engineeringMeans": "Post-hoc local attributions (LIME, SHAP; <a href=\"https://doi.org/10.1145/2939672.2939778\" target=\"_blank\" rel=\"noopener noreferrer\">Ribeiro et al., 2016</a>; <a href=\"https://proceedings.neurips.cc/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html\" target=\"_blank\" rel=\"noopener noreferrer\">Lundberg and Lee, 2017</a>), counterfactual recourse (<a href=\"https://jolt.law.harvard.edu/assets/articlePDFs/v31/Counterfactual-Explanations-without-Opening-the-Black-Box-Sandra-Wachter-et-al.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">Wachter et al., 2018</a>)",
+    "verificationMethods": "Faithfulness &amp; stability metrics, counterfactual validity/actionability, human-grounded decision-task evaluations (<a href=\"https://doi.org/10.1145/3313831.3376590\" target=\"_blank\" rel=\"noopener noreferrer\">Liao et al., 2020</a>)",
+    "assuranceMaturity": "Moderate",
+    "lifecyclePhases": [
+      "D",
+      "V",
+      "O",
+      "A"
+    ],
+    "archetypes": {
+      "cyberPhysical": {
+        "tier": "Supporting",
+        "note": "post-incident diagnostic state replay"
+      },
+      "predictiveMl": {
+        "tier": "Critical",
+        "note": "instance-level clinical/recourse rationales"
+      },
+      "generativeAgent": {
+        "tier": "Critical",
+        "note": "traceable justification of agent plans & tool invocations"
+      }
+    },
     "frameworks": "HLEG (explainability); AI Act Arts. 13 and 86; NIST (explainable and interpretable); OECD (explainability); ISO/IEC 25059 (transparency); ISO/IEC TR 24028 (explainability); Floridi and Cowls (explicability)",
     "distinctFrom": "Interpretability (global structural logic), communication (system-level disclosure)"
   },
   "interpretability": {
+    "tradeoffs": [
+      {
+        "title": "Security vs. Explainability, Interpretability, and Communication",
+        "nature": "Exposing detailed model logic (<em>interpretability</em>), rich per-decision rationales (<em>explainability</em>), or operational details (<em>communication</em>) can assist adversaries in model extraction, evasion, or gaming (<em>security</em>).",
+        "implications": "Requires audience-tiered disclosure: full structural access for vetted auditors under confidentiality, and bounded, actionable explanations for external users."
+      }
+    ],
     "definition": "Formalized through simulatability, decomposability, and algorithmic transparency (<a href=\"https://doi.org/10.1145/3236386.3241340\" target=\"_blank\" rel=\"noopener noreferrer\">Lipton, 2018</a>) and contrasted sharply with post-hoc black-box explanation by <a href=\"https://doi.org/10.1038/s42256-019-0048-x\" target=\"_blank\" rel=\"noopener noreferrer\">Rudin (2019)</a>, <em>interpretability</em> is the guarantee that an algorithm's structural logic—whether expressed as explicit rules, optimization constraints, search trees, shallow decision trees, generalized additive models, or formal specifications—is directly legible to qualified experts so they can inspect it and anticipate its behavior without approximations. Following <a href=\"https://doi.org/10.1038/s42256-019-0048-x\" target=\"_blank\" rel=\"noopener noreferrer\">Rudin (2019)</a> and <a href=\"https://doi.org/10.1016/j.inffus.2019.12.012\" target=\"_blank\" rel=\"noopener noreferrer\">Barredo Arrieta et al. (2020)</a>, <em>interpretability</em> is delimited from <em>explainability</em> (reasons for a single decision) and from <em>observability</em> (runtime telemetry of internal state; <a href=\"https://doi.org/10.1016/S1474-6670(17\" target=\"_blank\" rel=\"noopener noreferrer\">Kalman, 1960</a>70094-8)). A compact rule-based clinical triage score is interpretable before any explanation UI is built, whereas proprietary black-box scores such as COMPAS prevent experts from auditing feature interactions pre-deployment. Verification assesses forward simulatability, structural auditability, and flaw-detection accuracy by domain experts.",
     "section": 5,
+    "engineeringMeans": "Glass-box architectures (sparse linear/rule lists, generalized additive models, decision trees; <a href=\"https://doi.org/10.1038/s42256-019-0048-x\" target=\"_blank\" rel=\"noopener noreferrer\">Rudin, 2019</a>)",
+    "verificationMethods": "Application- and human-grounded simulatability &amp; flaw-detection tests (<a href=\"https://arxiv.org/abs/1702.08608\" target=\"_blank\" rel=\"noopener noreferrer\">Doshi-Velez and Kim, 2017</a>; <a href=\"https://doi.org/10.1145/3236386.3241340\" target=\"_blank\" rel=\"noopener noreferrer\">Lipton, 2018</a>)",
+    "assuranceMaturity": "Moderate",
+    "lifecyclePhases": [
+      "D",
+      "V"
+    ],
+    "archetypes": {
+      "cyberPhysical": {
+        "tier": "Critical",
+        "note": "formally inspectable control laws"
+      },
+      "predictiveMl": {
+        "tier": "Critical",
+        "note": "glass-box preference for high-stakes scoring"
+      },
+      "generativeAgent": {
+        "tier": "Supporting",
+        "note": "inspectable policy guardrails around opaque foundation models"
+      }
+    },
     "frameworks": "NIST (explainable and interpretable); AI Act Arts. 13 and 14 (interpreting outputs); ISO/IEC TR 24028 (explainability/transparency)",
     "distinctFrom": "Explainability (single decision), observability (runtime execution state)"
   },
   "reliance": {
+    "tradeoffs": [],
     "definition": "Introduced in human–automation research through the taxonomy of automation use, misuse, and disuse (<a href=\"https://doi.org/10.1518/001872097778543886\" target=\"_blank\" rel=\"noopener noreferrer\">Parasuraman and Riley, 1997</a>) and formalized as <em>appropriate reliance</em> calibrated to actual system capability (<a href=\"https://doi.org/10.1518/hfes.46.1.50_30392\" target=\"_blank\" rel=\"noopener noreferrer\">Lee and See, 2004</a>; <a href=\"https://doi.org/10.1177/0018720814547570\" target=\"_blank\" rel=\"noopener noreferrer\">Hoff and Bashir, 2015</a>; <a href=\"https://doi.org/10.48550/arXiv.2604.23896\" target=\"_blank\" rel=\"noopener noreferrer\">Raees and Papangelis, 2026</a>), <em>reliance</em> is the guarantee that the human–algorithm workflow fosters calibrated behavioral dependence—enabling users and operators to accept correct outputs and reject erroneous ones, avoiding both <em>automation bias</em> (over-reliance) and <em>algorithm aversion</em> (under-reliance). Following <a href=\"https://doi.org/10.1518/001872097778543886\" target=\"_blank\" rel=\"noopener noreferrer\">Parasuraman and Riley (1997)</a> and <a href=\"https://doi.org/10.1518/hfes.46.1.50_30392\" target=\"_blank\" rel=\"noopener noreferrer\">Lee and See (2004)</a>, <em>reliance</em> is delimited from <em>supervision</em> (having physical or interface override controls) and <em>communication</em> (disclosing system error rates): in the 2018 Uber ATG crash, manual override controls existed (<em>supervision</em>), yet routine automation induced complacency and over-reliance. Verification uses controlled human–algorithm decision studies measuring relative reliance on correct versus erroneous outputs, alert-fatigue resistance, and override accuracy.",
     "section": 5,
+    "engineeringMeans": "Cognitive forcing functions, calibrated confidence displays, selective abstention &amp; friction prompts",
+    "verificationMethods": "Empirical human–AI studies measuring Appropriate Reliance / Relative AI Reliance (RAIR) &amp; over-/under-reliance rates (<a href=\"https://doi.org/10.1145/3581641.3584066\" target=\"_blank\" rel=\"noopener noreferrer\">Schemmer et al., 2023</a>; <a href=\"https://doi.org/10.48550/arXiv.2604.23896\" target=\"_blank\" rel=\"noopener noreferrer\">Raees and Papangelis, 2026</a>)",
+    "assuranceMaturity": "Emerging",
+    "lifecyclePhases": [
+      "V",
+      "O"
+    ],
+    "archetypes": {
+      "cyberPhysical": {
+        "tier": "Critical",
+        "note": "preventing pilot/operator mode confusion"
+      },
+      "predictiveMl": {
+        "tier": "Critical",
+        "note": "countering automation bias & algorithm aversion"
+      },
+      "generativeAgent": {
+        "tier": "Critical",
+        "note": "countering anthropomorphic over-trust in fluent outputs"
+      }
+    },
     "frameworks": "HLEG and ALTAI (over-reliance); AI Act Art. 14(4)(b) (automation bias)",
     "distinctFrom": "Supervision (capability to intervene), communication (disclosing limits), autonomy (affected persons)"
   },
   "supervision": {
+    "tradeoffs": [
+      {
+        "title": "Safety and Efficiency vs. Supervision and Contestability",
+        "nature": "High-frequency control loops and safety-critical actuation cannot wait for human confirmation (<em>supervision</em>) or appeal (<em>contestability</em>) without violating real-time hazard deadlines (<em>safety</em>, <em>efficiency</em>).",
+        "implications": "Requires separating real-time automated safety envelopes (<em>safety</em>, <em>containment</em>) from supervisory policy control (<em>supervision</em>) and ex-post review (<em>contestability</em>, <em>reversibility</em>)."
+      }
+    ],
     "definition": "Grounded in human supervisory control (<a href=\"https://archive.org/details/teleroboticsauto0000sher\" target=\"_blank\" rel=\"noopener noreferrer\">Sheridan, 1992</a>), the <em>ironies of automation</em> (<a href=\"https://doi.org/10.1016/0005-1098(83\" target=\"_blank\" rel=\"noopener noreferrer\">Bainbridge, 1983</a>90046-8)), human–AI interaction controls (<a href=\"https://doi.org/10.1145/3290605.3300233\" target=\"_blank\" rel=\"noopener noreferrer\">Amershi et al., 2019</a>), and empirical critiques of rubber-stamp oversight (<a href=\"https://doi.org/10.1016/j.clsr.2022.105681\" target=\"_blank\" rel=\"noopener noreferrer\">Green, 2022</a>), <em>supervision</em> is the guarantee that qualified human operators can effectively monitor algorithmic execution, intervene, override decisions, or halt the system within the time window required to prevent harm. Following <a href=\"https://doi.org/10.1016/j.clsr.2022.105681\" target=\"_blank\" rel=\"noopener noreferrer\">Green (2022)</a> and <a href=\"https://doi.org/10.1007/s11023-022-09611-z\" target=\"_blank\" rel=\"noopener noreferrer\">Alfrink et al. (2022)</a>, <em>supervision</em> (live operational control by designated overseers) is delimited from <em>reversibility</em> (technical undoing of committed effects), <em>reliance</em> (calibrated cognitive dependence), <em>autonomy</em> (self-determination of affected people), and <em>contestability</em> (ex-post dispute by affected subjects). Nominal oversight that offers incomprehensible alerts or too few seconds to react fails supervision. Verification evaluates operator task completion, intervention latency, override usability, and emergency-halt effectiveness under realistic failure scenarios.",
     "section": 5,
+    "engineeringMeans": "Human-in-/on-the-loop review queues, dead-man switches, pause/kill controls, escalation workflows",
+    "verificationMethods": "Operator-in-the-loop drills, intervention latency, error-detection recall &amp; override effectiveness under load (<a href=\"https://doi.org/10.1016/j.clsr.2022.105681\" target=\"_blank\" rel=\"noopener noreferrer\">Green, 2022</a>)",
+    "assuranceMaturity": "Emerging",
+    "lifecyclePhases": [
+      "D",
+      "V",
+      "O"
+    ],
+    "archetypes": {
+      "cyberPhysical": {
+        "tier": "Critical",
+        "note": "timely crew takeover & override switches"
+      },
+      "predictiveMl": {
+        "tier": "Critical",
+        "note": "human-in-the-loop review before binding decisions"
+      },
+      "generativeAgent": {
+        "tier": "Critical",
+        "note": "approval gates for high-impact or irreversible tool calls"
+      }
+    },
     "frameworks": "HLEG (human oversight); AI Act Art. 14; ISO/IEC 25059 (user controllability, intervenability); ISO/IEC TR 24028 (controllability)",
     "distinctFrom": "Reversibility (technical undoing), reliance (calibrated dependence), autonomy (affected persons)"
   },
   "accessibility": {
+    "tradeoffs": [],
     "definition": "Grounded in universal design and assistive-technology conformance (<a href=\"https://www.w3.org/TR/WCAG22/\" target=\"_blank\" rel=\"noopener noreferrer\">W3C, 2023</a>; <a href=\"https://doi.org/10.2759/002360\" target=\"_blank\" rel=\"noopener noreferrer\">European Commission, 2019</a>; <a href=\"https://www.iso.org/standard/78176.html\" target=\"_blank\" rel=\"noopener noreferrer\">ISO/IEC, 2023a</a>) and specifically formulated for algorithmic and AI systems affecting people with disabilities by <a href=\"https://doi.org/10.1145/3362077.3362086\" target=\"_blank\" rel=\"noopener noreferrer\">Trewin et al. (2019)</a> and <a href=\"https://doi.org/10.1145/3386296.3386298\" target=\"_blank\" rel=\"noopener noreferrer\">Guo et al. (2020)</a>, <em>accessibility</em> is the guarantee that people with diverse sensory, cognitive, motor, or linguistic abilities can perceive, interact with, understand disclosures and explanations of, and contest consequential algorithmic systems on equal terms. Following <a href=\"https://doi.org/10.1145/3362077.3362086\" target=\"_blank\" rel=\"noopener noreferrer\">Trewin et al. (2019)</a> and <a href=\"https://doi.org/10.1145/3386296.3386298\" target=\"_blank\" rel=\"noopener noreferrer\">Guo et al. (2020)</a>, it is delimited from <em>fairness</em> (equitable allocative outcomes among processed individuals) and, under our algorithmic boundary (Section 1.1), excludes generic non-algorithmic web accessibility—focusing on barriers in algorithmic screening, speech/vision recognition, automated exam proctoring (such as Proctorio flagging assistive zoom or atypical gaze patterns as cheating), and algorithmic appeal portals. Verification combines assistive-technology conformance checks with usability and comprehension studies involving participants with diverse disabilities.",
     "section": 6,
+    "engineeringMeans": "Inclusive UI &amp; screen-reader semantics, multimodal disclosures, assistive-technology tolerance (<a href=\"https://www.w3.org/TR/WCAG22/\" target=\"_blank\" rel=\"noopener noreferrer\">W3C, 2023</a>)",
+    "verificationMethods": "Automated &amp; manual WCAG conformance paired with participatory testing across disabled user groups (<a href=\"https://doi.org/10.1145/3362077.3362086\" target=\"_blank\" rel=\"noopener noreferrer\">Trewin et al., 2019</a>)",
+    "assuranceMaturity": "Moderate",
+    "lifecyclePhases": [
+      "D",
+      "V",
+      "O"
+    ],
+    "archetypes": {
+      "cyberPhysical": {
+        "tier": "Supporting",
+        "note": "certified ergonomic crew interfaces"
+      },
+      "predictiveMl": {
+        "tier": "Critical",
+        "note": "accessible patient/applicant notices & appeal UI"
+      },
+      "generativeAgent": {
+        "tier": "Critical",
+        "note": "multimodal, assistive-tech-compatible conversational UI"
+      }
+    },
     "frameworks": "HLEG (accessibility and universal design); AI Act Art. 16(l); ISO/IEC 25010 (inclusivity)",
     "distinctFrom": "Fairness (equity of outcomes among users)"
   },
   "accountability": {
+    "tradeoffs": [
+      {
+        "title": "Privacy vs. Accountability, Observability, and Provenance",
+        "nature": "Limiting what can be learned about individuals (<em>privacy</em>) conflicts with retaining granular execution traces and detailed data lineage for monitoring and external audits.",
+        "implications": "Requires privacy-preserving telemetry, tiered access controls, pseudonymized audit trails, and strict retention bounds."
+      }
+    ],
     "definition": "Grounded in public-governance theory as an institutional actor–forum relationship obligating an identifiable party to explain, justify, and face consequences (<a href=\"https://doi.org/10.1111/j.1468-0386.2007.00378.x\" target=\"_blank\" rel=\"noopener noreferrer\">Bovens, 2007</a>) and adapted to algorithmic systems through algorithmic accountability and end-to-end auditing (<a href=\"https://dx.doi.org/10.1145/2844110\" target=\"_blank\" rel=\"noopener noreferrer\">Diakopoulos, 2016</a>; <a href=\"https://pennlawreview.com/2017/02/23/accountable-algorithms/\" target=\"_blank\" rel=\"noopener noreferrer\">Kroll et al., 2017</a>; <a href=\"https://doi.org/10.1145/3351095.3372873\" target=\"_blank\" rel=\"noopener noreferrer\">Raji et al., 2020</a>), <em>accountability</em> is the guarantee that identifiable individuals or organizations bear formal responsibility for an algorithmic system's design, deployment, and impacts, backed by verifiable evidence enabling independent third-party audit and assignment of liability. Following <a href=\"https://doi.org/10.1111/j.1468-0386.2007.00378.x\" target=\"_blank\" rel=\"noopener noreferrer\">Bovens (2007)</a> and <a href=\"https://doi.org/10.1145/3351095.3372833\" target=\"_blank\" rel=\"noopener noreferrer\">Wieringa (2020)</a>, <em>accountability</em> is strictly delimited from technical telemetry (<em>observability</em>), artifact lineage (<em>provenance</em>), and individual ex-post appeal (<em>contestability</em>): logs and lineage records are evidence, whereas accountability ensures an identifiable party answers for what they show and cannot deflect liability onto \"the algorithm\" (<em>Moffatt v. Air Canada</em>; Post Office Horizon). Verification inspects governance ownership, independent third-party auditability, impact-assessment records, and traceability of documented design trade-offs.",
     "section": 6,
+    "engineeringMeans": "End-to-end internal audit frameworks (SMACTR; <a href=\"https://doi.org/10.1145/3351095.3372873\" target=\"_blank\" rel=\"noopener noreferrer\">Raji et al., 2020</a>), role-responsibility matrices, immutable audit trails",
+    "verificationMethods": "Independent third-party conformity &amp; algorithmic audits, evidence-chain traceability, liability-assignment verification (<a href=\"https://doi.org/10.1145/3351095.3372833\" target=\"_blank\" rel=\"noopener noreferrer\">Wieringa, 2020</a>)",
+    "assuranceMaturity": "Moderate",
+    "lifecyclePhases": [
+      "F",
+      "V",
+      "O",
+      "A"
+    ],
+    "archetypes": {
+      "cyberPhysical": {
+        "tier": "Critical",
+        "note": "airworthiness certification & black-box liability"
+      },
+      "predictiveMl": {
+        "tier": "Critical",
+        "note": "institutional audit trails & deployer responsibility"
+      },
+      "generativeAgent": {
+        "tier": "Critical",
+        "note": "clear liability across model provider, integrator & deployer"
+      }
+    },
     "frameworks": "HLEG (accountability, auditability); AI Act Arts. 11, 12, 72, and 85; NIST (accountable and transparent); OECD (accountability); ISO/IEC 25010 (accountability); ISO/IEC TR 24028 (accountability)",
     "distinctFrom": "Observability and provenance (the underlying evidence), contestability (affected-person dispute)"
   },
   "autonomy": {
+    "tradeoffs": [],
     "definition": "Formulated in AI ethics as the power to decide whether and when to delegate decisions to machines (<a href=\"https://doi.org/10.1162/99608f92.8cd550d1\" target=\"_blank\" rel=\"noopener noreferrer\">Floridi and Cowls, 2019</a>) and sharpened conceptually through analyses of hidden technological manipulation (<a href=\"https://doi.org/10.14763/2019.2.1410\" target=\"_blank\" rel=\"noopener noreferrer\">Susser et al., 2019</a>) and human autonomy in the age of AI (<a href=\"https://doi.org/10.1038/s42256-022-00449-9\" target=\"_blank\" rel=\"noopener noreferrer\">Prunkl, 2022</a>), <em>autonomy</em> is the guarantee that people affected by an algorithmic system can make informed decisions free from covert manipulation, deception, or coercive behavioral steering, including meaningful options to refuse automated processing or request a human alternative where consequential rights are at stake. Following <a href=\"https://doi.org/10.14763/2019.2.1410\" target=\"_blank\" rel=\"noopener noreferrer\">Susser et al. (2019)</a> and <a href=\"https://doi.org/10.1038/s42256-022-00449-9\" target=\"_blank\" rel=\"noopener noreferrer\">Prunkl (2022)</a>, <em>autonomy</em> is delimited from <em>supervision</em> (operators' control), <em>reliance</em> (users' calibrated dependence), <em>communication</em> (truthful system disclosure), and <em>contestability</em> (ex-post appeal; <a href=\"https://doi.org/10.1007/s11023-022-09611-z\" target=\"_blank\" rel=\"noopener noreferrer\">Alfrink et al., 2022</a>). Verification combines behavioral audits for dark patterns or manipulative recommender optimization, assessment of meaningful opt-out and human-alternative paths, and checks against manipulative practices.",
     "section": 6,
+    "engineeringMeans": "Non-coercive choice architectures, frictionless opt-out, non-algorithmic human alternatives",
+    "verificationMethods": "Dark-pattern &amp; manipulation audits (<a href=\"https://doi.org/10.14763/2019.2.1410\" target=\"_blank\" rel=\"noopener noreferrer\">Susser et al., 2019</a>), opt-out usability &amp; parity checks",
+    "assuranceMaturity": "Emerging",
+    "lifecyclePhases": [
+      "F",
+      "D",
+      "V",
+      "O"
+    ],
+    "archetypes": {
+      "cyberPhysical": {
+        "tier": "N/A",
+        "note": "crew-operated physical machinery"
+      },
+      "predictiveMl": {
+        "tier": "Critical",
+        "note": "freedom from coercive nudging & right to human path"
+      },
+      "generativeAgent": {
+        "tier": "Critical",
+        "note": "preventing persuasive manipulation & unauthorized delegation"
+      }
+    },
     "frameworks": "HLEG (human agency); AI Act Art. 5; OECD (human-centred values); ISO/IEC 25059 (user controllability, partially); Floridi and Cowls (autonomy)",
     "distinctFrom": "Supervision (operators), reliance (users' calibrated dependence), communication (disclosure)"
   },
   "beneficence": {
+    "tradeoffs": [],
     "definition": "Formulated in the unified AI ethics framework of <a href=\"https://doi.org/10.1162/99608f92.8cd550d1\" target=\"_blank\" rel=\"noopener noreferrer\">Floridi and Cowls (2019)</a> and reflected in societal and environmental well-being principles (<a href=\"https://doi.org/10.2759/002360\" target=\"_blank\" rel=\"noopener noreferrer\">European Commission, 2019</a>; <a href=\"https://oecd.ai/en/ai-principles\" target=\"_blank\" rel=\"noopener noreferrer\">OECD, 2024</a>), <em>beneficence</em> is the guarantee that an algorithmic system's cumulative, long-term effects on society, democratic institutions, human capabilities, and the environment are net positive rather than generating unmitigated systemic externalities. Following <a href=\"https://doi.org/10.1162/99608f92.8cd550d1\" target=\"_blank\" rel=\"noopener noreferrer\">Floridi and Cowls (2019)</a>, <em>beneficence</em> (promoting net positive societal well-being) is strictly delimited from <em>safety</em> (<em>non-maleficence</em>, preventing acute direct operational hazards); and following <a href=\"https://doi.org/10.1038/s41558-022-01377-7\" target=\"_blank\" rel=\"noopener noreferrer\">Kaack et al. (2022)</a>, macro-level lifecycle climate and systemic externalities (<em>beneficence</em>) are cleanly separated from per-run operational resource consumption (<em>efficiency</em>). It governs aggregate carbon and water footprints of scaled compute, workforce de-skilling, institutional erosion, and algorithmic polarization. Verification relies on lifecycle environmental assessments, longitudinal socio-economic impact studies, and participatory stakeholder reviews.",
     "section": 6,
+    "engineeringMeans": "Lifecycle carbon accounting, sustainable model-sizing policies, participatory impact design",
+    "verificationMethods": "Lifecycle environmental assessments (<a href=\"https://doi.org/10.1038/s41558-022-01377-7\" target=\"_blank\" rel=\"noopener noreferrer\">Kaack et al., 2022</a>), longitudinal socio-economic &amp; workforce-impact studies",
+    "assuranceMaturity": "Emerging",
+    "lifecyclePhases": [
+      "F",
+      "O",
+      "A"
+    ],
+    "archetypes": {
+      "cyberPhysical": {
+        "tier": "Supporting",
+        "note": "lifecycle emissions & macro safety impact"
+      },
+      "predictiveMl": {
+        "tier": "Supporting",
+        "note": "systemic health/economic equity impact"
+      },
+      "generativeAgent": {
+        "tier": "Critical",
+        "note": "aggregate compute footprint & labor/information-ecosystem effects"
+      }
+    },
     "frameworks": "HLEG (societal and environmental well-being); OECD (inclusive growth, sustainable development); ISO/IEC 25059 (societal and ethical risk mitigation); Floridi and Cowls (beneficence)",
     "distinctFrom": "Safety (acute operational hazards), efficiency (per-run resource consumption)"
   },
   "contestability": {
+    "tradeoffs": [
+      {
+        "title": "Safety and Efficiency vs. Supervision and Contestability",
+        "nature": "High-frequency control loops and safety-critical actuation cannot wait for human confirmation (<em>supervision</em>) or appeal (<em>contestability</em>) without violating real-time hazard deadlines (<em>safety</em>, <em>efficiency</em>).",
+        "implications": "Requires separating real-time automated safety envelopes (<em>safety</em>, <em>containment</em>) from supervisory policy control (<em>supervision</em>) and ex-post review (<em>contestability</em>, <em>reversibility</em>)."
+      }
+    ],
     "definition": "Introduced as a design principle for machine learning systems by <a href=\"https://doi.org/10.1145/3064663.3064703\" target=\"_blank\" rel=\"noopener noreferrer\">Hirsch et al. (2017)</a> and formalized conceptually and procedurally by <a href=\"https://doi.org/10.1145/3449180\" target=\"_blank\" rel=\"noopener noreferrer\">Lyons et al. (2021)</a> and <a href=\"https://doi.org/10.1007/s11023-022-09611-z\" target=\"_blank\" rel=\"noopener noreferrer\">Alfrink et al. (2022)</a> (see also <a href=\"https://doi.org/10.48550/arXiv.2506.01662\" target=\"_blank\" rel=\"noopener noreferrer\">Moreira et al., 2025</a>), <em>contestability</em> is the guarantee that individuals or groups adversely affected by an algorithmic decision have an accessible, timely, and effective <em>ex-post</em> pathway to dispute that outcome, submit counter-evidence, trigger independent human review, and obtain rectification or redress. Following <a href=\"https://doi.org/10.1145/3449180\" target=\"_blank\" rel=\"noopener noreferrer\">Lyons et al. (2021)</a> and <a href=\"https://doi.org/10.1007/s11023-022-09611-z\" target=\"_blank\" rel=\"noopener noreferrer\">Alfrink et al. (2022)</a>, <em>contestability</em> is delimited from <em>explainability</em> (which supplies reasons but not a dispute channel), <em>supervision</em> (operator-side live control), <em>autonomy</em> (ex-ante choice), and <em>accountability</em> (institutional responsibility, which contestability presupposes). The Dutch childcare benefits scandal, Australia's Robodebt scheme, and the UK 2020 exam grading controversy show how uncontestable automated rulings inflict systemic harm. Verification tests end-to-end dispute workflows, review turnaround times, decision-reversal rates, and reviewer independence.",
     "section": 6,
+    "engineeringMeans": "Structured appeal portals, counterfactual recourse notices (<a href=\"https://jolt.law.harvard.edu/assets/articlePDFs/v31/Counterfactual-Explanations-without-Opening-the-Black-Box-Sandra-Wachter-et-al.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">Wachter et al., 2018</a>), independent human-review escalation (<a href=\"https://doi.org/10.1007/s11023-022-09611-z\" target=\"_blank\" rel=\"noopener noreferrer\">Alfrink et al., 2022</a>)",
+    "verificationMethods": "End-to-end dispute-workflow tests, appeal turnaround time, overturn rates &amp; reviewer-independence audits",
+    "assuranceMaturity": "Emerging",
+    "lifecyclePhases": [
+      "D",
+      "O",
+      "A"
+    ],
+    "archetypes": {
+      "cyberPhysical": {
+        "tier": "N/A",
+        "note": "governed via safety investigation rather than citizen appeal"
+      },
+      "predictiveMl": {
+        "tier": "Critical",
+        "note": "timely human review & recourse for adverse decisions"
+      },
+      "generativeAgent": {
+        "tier": "Critical",
+        "note": "dispute & remediation channels for erroneous agent commitments"
+      }
+    },
     "frameworks": "HLEG (redress); AI Act Arts. 85 and 86",
     "distinctFrom": "Accountability (institutional audit and liability), supervision (live operator control)"
   },
   "fairness": {
+    "tradeoffs": [
+      {
+        "title": "Privacy vs. Fairness",
+        "nature": "Detecting and mitigating disparate impact across protected groups (<em>fairness</em>) often requires collecting or inferring sensitive demographic attributes that data minimization (<em>privacy</em>) seeks to exclude.",
+        "implications": "Requires secure multi-party or segregated demographic auditing datasets, or proxy-audit protocols governed by clear legal authorization (<em>provenance</em>)."
+      },
+      {
+        "title": "Correctness (Calibration) vs. Group Fairness",
+        "nature": "Under unequal group base rates, statistical calibration (<em>correctness</em>) cannot generally coexist with equal false-positive and false-negative rates (<em>fairness</em>) (<a href=\"https://doi.org/10.4230/LIPIcs.ITCS.2017.43\" target=\"_blank\" rel=\"noopener noreferrer\">Kleinberg et al., 2017</a>; <a href=\"https://doi.org/10.1089/big.2016.0047\" target=\"_blank\" rel=\"noopener noreferrer\">Chouldechova, 2017</a>).",
+        "implications": "Requires making the normative choice explicit with stakeholders and documenting the accepted error-rate trade-off under <em>accountability</em>."
+      }
+    ],
     "definition": "Grounded in the foundational taxonomy of bias in computer systems (<a href=\"https://doi.org/10.1145/230538.230561\" target=\"_blank\" rel=\"noopener noreferrer\">Friedman and Nissenbaum, 1996</a>) and formalized for statistical and algorithmic decision-making by <a href=\"https://fairmlbook.org/\" target=\"_blank\" rel=\"noopener noreferrer\">Barocas et al. (2023)</a>, <em>fairness</em> is the guarantee that an algorithmic system allocates decisions, scores, rankings, or resources without unjustified discrimination, disparate treatment, or unfair bias across individuals and groups. It applies equally to statistical predictors (COMPAS), rule-based risk profiles (Dutch childcare benefits), and deterministic allocation formulas (UK exam grading). Following <a href=\"https://doi.org/10.4230/LIPIcs.ITCS.2017.43\" target=\"_blank\" rel=\"noopener noreferrer\">Kleinberg et al. (2017)</a> and <a href=\"https://doi.org/10.1089/big.2016.0047\" target=\"_blank\" rel=\"noopener noreferrer\">Chouldechova (2017)</a>, normative group equity (<em>fairness</em>) cannot in general be reduced to statistical calibration (<em>correctness</em>); following <a href=\"https://doi.org/10.1145/3362077.3362086\" target=\"_blank\" rel=\"noopener noreferrer\">Trewin et al. (2019)</a>, it is delimited from <em>accessibility</em> (equal ability to interact with the system); and following <a href=\"https://doi.org/10.1145/3287560.3287598\" target=\"_blank\" rel=\"noopener noreferrer\">Selbst et al. (2019)</a>, it requires sociotechnical normative justification rather than purely mathematical parity. Verification combines disaggregated subgroup testing, intersectional bias audits, and legal non-discrimination review.",
     "section": 6,
+    "engineeringMeans": "Pre-/in-/post-processing bias mitigations, demographic-parity &amp; equalized-odds constraints (<a href=\"https://arxiv.org/abs/1610.02413\" target=\"_blank\" rel=\"noopener noreferrer\">Hardt et al., 2016</a>; <a href=\"https://fairmlbook.org/\" target=\"_blank\" rel=\"noopener noreferrer\">Barocas et al., 2023</a>)",
+    "verificationMethods": "Disaggregated subgroup error metrics, intersectional bias audits, legal non-discrimination review",
+    "assuranceMaturity": "Moderate",
+    "lifecyclePhases": [
+      "F",
+      "V",
+      "O",
+      "A"
+    ],
+    "archetypes": {
+      "cyberPhysical": {
+        "tier": "N/A",
+        "note": "no demographic allocation loop"
+      },
+      "predictiveMl": {
+        "tier": "Critical",
+        "note": "subgroup error parity & non-discrimination audits"
+      },
+      "generativeAgent": {
+        "tier": "Supporting",
+        "note": "preventing biased refusal, tone, or service allocation"
+      }
+    },
     "frameworks": "HLEG (diversity, non-discrimination and fairness); AI Act Art. 10(2)(f); NIST (fair, with harmful bias managed); OECD (fairness); ISO/IEC TR 24028 (bias/fairness); Floridi and Cowls (justice)",
     "distinctFrom": "Accessibility (equal ability to use), beneficence (macro societal externalities)"
   }

@@ -9,7 +9,33 @@ import readings from '@site/src/data/readings.json';
 import {DIMENSIONS, properties, postsWith} from './siteData';
 import styles from './Pages.module.css';
 
-/** Page of one property: its dimension, the question it answers and the articles about it. */
+const PHASE_LABELS = {
+  F: 'Formulation & data',
+  D: 'Design & implementation',
+  V: 'Pre-deployment verification',
+  O: 'Operation & monitoring',
+  A: 'Ex-post audit & redress',
+};
+
+const MATURITY_CLASS = {
+  High: styles.maturityHigh,
+  Moderate: styles.maturityModerate,
+  Emerging: styles.maturityEmerging,
+};
+
+const TIER_CLASS = {
+  Critical: styles.tierCritical,
+  Supporting: styles.tierSupporting,
+  'N/A': styles.tierNA,
+};
+
+const ARCHETYPE_META = [
+  {key: 'cyberPhysical', label: 'Cyber-physical control'},
+  {key: 'predictiveMl', label: 'Predictive ML decision support'},
+  {key: 'generativeAgent', label: 'Autonomous generative agent'},
+];
+
+/** Page of one property: definition, operationalization, trade-offs, archetypes, articles, incidents and resources. */
 export default function PropertyPage({slug}) {
   const p = properties[slug];
   const dimension = DIMENSIONS.find((d) => d.name === p.dimension);
@@ -29,6 +55,29 @@ export default function PropertyPage({slug}) {
         </p>
         <h1 className={styles.title}>{p.name}</h1>
         {p.question && <p className={styles.question}>{p.question}</p>}
+
+        {(d.assuranceMaturity || d.lifecyclePhases?.length > 0) && (
+          <div className={styles.metaBar}>
+            {d.assuranceMaturity && (
+              <span
+                className={`${styles.maturityBadge} ${MATURITY_CLASS[d.assuranceMaturity] || ''}`}
+                title="Verification and tooling maturity across deployed systems (Section 7.3)">
+                Assurance maturity: {d.assuranceMaturity}
+              </span>
+            )}
+            {d.lifecyclePhases?.length > 0 && (
+              <span className={styles.phaseGroup}>
+                <span>Lifecycle:</span>
+                {d.lifecyclePhases.map((ph) => (
+                  <span key={ph} className={styles.phaseChip} title={PHASE_LABELS[ph] || ph}>
+                    {ph}
+                  </span>
+                ))}
+              </span>
+            )}
+          </div>
+        )}
+
         {d.definition && (
           <>
             <h2 className={styles.h2}>Definition</h2>
@@ -39,6 +88,27 @@ export default function PropertyPage({slug}) {
             </p>
           </>
         )}
+
+        {(d.engineeringMeans || d.verificationMethods) && (
+          <>
+            <h2 className={styles.h2}>Engineering &amp; verification</h2>
+            <dl className={styles.facts}>
+              {d.engineeringMeans && (
+                <div>
+                  <dt>Representative engineering means</dt>
+                  <dd dangerouslySetInnerHTML={{__html: d.engineeringMeans}} />
+                </div>
+              )}
+              {d.verificationMethods && (
+                <div>
+                  <dt>Primary verification methods &amp; metrics</dt>
+                  <dd dangerouslySetInnerHTML={{__html: d.verificationMethods}} />
+                </div>
+              )}
+            </dl>
+          </>
+        )}
+
         {(d.frameworks || d.distinctFrom) && (
           <dl className={styles.facts}>
             {d.frameworks && (
@@ -55,6 +125,54 @@ export default function PropertyPage({slug}) {
             )}
           </dl>
         )}
+
+        {d.archetypes && (
+          <>
+            <h2 className={styles.h2}>Proportionality across system archetypes</h2>
+            <p className={styles.source}>
+              Indicative assurance priority across the three contrasting paradigms in{' '}
+              <Link to="/framework#validation">Section 8.5</Link>.
+            </p>
+            <div className={styles.archetypeGrid}>
+              {ARCHETYPE_META.map(({key, label}) => {
+                const info = d.archetypes[key];
+                if (!info) return null;
+                return (
+                  <div key={key} className={styles.archetypeCard}>
+                    <div className={styles.archetypeHead}>
+                      <span className={styles.archetypeName}>{label}</span>
+                      <span className={`${styles.tierBadge} ${TIER_CLASS[info.tier] || ''}`}>{info.tier}</span>
+                    </div>
+                    {info.note && <p className={styles.archetypeNote}>{info.note}</p>}
+                  </div>
+                );
+              })}
+            </div>
+          </>
+        )}
+
+        {d.tradeoffs?.length > 0 && (
+          <>
+            <h2 className={styles.h2}>Structural trade-offs</h2>
+            <p className={styles.source}>
+              Recurring engineering tensions involving {p.name.toLowerCase()} (
+              <Link to="/framework#dynamics">Section 7.2</Link>).
+            </p>
+            <ul className={styles.tradeoffList}>
+              {d.tradeoffs.map((t) => (
+                <li key={t.title} className={styles.tradeoffItem}>
+                  <div className={styles.tradeoffTitle}>{t.title}</div>
+                  <p dangerouslySetInnerHTML={{__html: t.nature}} />
+                  <p>
+                    <strong>Engineering implications:</strong>{' '}
+                    <span dangerouslySetInnerHTML={{__html: t.implications}} />
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+
         {entries.length > 0 && (
           <>
             <h2 className={styles.h2}>{entries.length === 1 ? '1 article' : `${entries.length} articles`}</h2>

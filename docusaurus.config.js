@@ -61,6 +61,7 @@ const config = {
             items: [
               {to: '/framework', label: 'The framework article'},
               {to: '/checklist', label: 'Self-assessment checklist'},
+              {to: '/open-questions', label: 'Open research questions'},
               {to: '/framework-data', label: 'Framework as data (JSON / CSV)'},
             ],
           },

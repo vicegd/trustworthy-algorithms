@@ -1,0 +1,347 @@
+/* Shared figure framing — matches academic survey style in light & dark mode */
+.figure {
+  margin: 2rem 0;
+  padding: 1.25rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 12px;
+  background: var(--ifm-background-surface-color);
+}
+
+.caption {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--ifm-color-emphasis-200);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.caption strong {
+  color: var(--ifm-font-color-base);
+}
+
+/* ── Figure 1: Layered Architecture & Algorithmic Delegation Boundary ── */
+.outerZone {
+  border: 2px dashed var(--ifm-color-emphasis-400);
+  border-radius: 10px;
+  padding: 0.9rem 1rem 1rem;
+  background: color-mix(in srgb, var(--ifm-color-emphasis-200) 25%, transparent);
+}
+
+.zoneHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.35rem 1rem;
+  margin-bottom: 0.6rem;
+}
+
+.zoneTitle {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.zoneSub {
+  font-size: 0.8rem;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.outsideList {
+  font-size: 0.8rem;
+  color: var(--ifm-color-emphasis-700);
+  margin: 0 0 0.85rem;
+}
+
+.layer {
+  border: 2px solid var(--dim-color);
+  border-radius: 10px;
+  padding: 0.85rem 0.95rem 0.95rem;
+  background: color-mix(in srgb, var(--dim-color) 6%, var(--ifm-background-surface-color));
+}
+
+.layer + .layer,
+.layerInner {
+  margin-top: 0.8rem;
+}
+
+.layerLabel {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  margin-bottom: 0.55rem;
+}
+
+.layerName {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--dim-color);
+}
+
+.layerCriterion {
+  font-size: 0.79rem;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--ifm-font-color-base);
+  background: var(--ifm-background-surface-color);
+  border: 1px solid color-mix(in srgb, var(--dim-color) 55%, var(--ifm-color-emphasis-300));
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.chip:hover {
+  text-decoration: none;
+  color: var(--dim-color);
+  border-color: var(--dim-color);
+  transform: translateY(-1px);
+}
+
+.chipPrecond {
+  background: color-mix(in srgb, var(--dim-color) 14%, var(--ifm-background-surface-color));
+  border-width: 1.5px;
+  border-color: var(--dim-color);
+}
+
+.loopBox {
+  margin-top: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  background: var(--ifm-background-surface-color);
+  border: 1px solid color-mix(in srgb, var(--ta-dim-technical) 45%, var(--ifm-color-emphasis-300));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+}
+
+.loopNode {
+  padding: 0.28rem 0.65rem;
+  border-radius: 6px;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--ta-dim-technical) 12%, transparent);
+  color: var(--ifm-font-color-base);
+}
+
+.loopArrow {
+  color: var(--ta-dim-technical);
+  font-weight: 700;
+}
+
+.precondLegend {
+  margin-top: 0.65rem;
+  font-size: 0.78rem;
+  color: var(--ifm-color-emphasis-700);
+}
+
+/* ── Figure 2: Diagnostic Disambiguation Decision Trees ── */
+.treeGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 0.9rem;
+}
+
+.treeCard {
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 10px;
+  padding: 0.9rem;
+  background: color-mix(in srgb, var(--ifm-color-emphasis-100) 40%, var(--ifm-background-surface-color));
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.treeRoot {
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.45rem 0.65rem;
+  border-radius: 8px;
+  background: var(--ta-soft);
+  border-left: 3px solid var(--ifm-color-primary);
+  color: var(--ifm-font-color-base);
+}
+
+.branchList {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 0.55rem;
+  border-left: 2px solid var(--ifm-color-emphasis-300);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.branchItem {
+  position: relative;
+  padding-left: 0.75rem;
+  font-size: 0.81rem;
+  line-height: 1.4;
+}
+
+.branchItem::before {
+  content: '';
+  position: absolute;
+  left: -0.55rem;
+  top: 0.65rem;
+  width: 0.95rem;
+  height: 2px;
+  background: var(--ifm-color-emphasis-300);
+}
+
+.branchCond {
+  display: block;
+  color: var(--ifm-color-emphasis-700);
+  margin-bottom: 0.2rem;
+}
+
+.branchLeaf {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 0.14rem 0.55rem;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--dim-color);
+  border: 1px solid color-mix(in srgb, var(--dim-color) 50%, transparent);
+  background: color-mix(in srgb, var(--dim-color) 10%, var(--ifm-background-surface-color));
+}
+
+.branchLeaf:hover {
+  text-decoration: none;
+  border-color: var(--dim-color);
+}
+
+/* ── Figure 3: Directed System Dynamics & Trade-Off Graph ── */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.filterGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.filterBtn {
+  border: 1px solid var(--ifm-color-emphasis-300);
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-font-color-base);
+  border-radius: 999px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filterBtnActive {
+  background: var(--ifm-color-primary);
+  border-color: var(--ifm-color-primary);
+  color: #ffffff;
+}
+
+.legendRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  font-size: 0.8rem;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.svgWrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.graphSvg {
+  width: 100%;
+  min-width: 640px;
+  height: auto;
+  display: block;
+}
+
+.colHeader {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.nodeRect {
+  fill: var(--ifm-background-surface-color);
+  stroke-width: 1.8;
+  rx: 8;
+  ry: 8;
+}
+
+.nodeText {
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--ifm-font-color-base);
+}
+
+.nodeLink:hover .nodeRect {
+  stroke-width: 2.6;
+}
+
+.edgeEnable {
+  fill: none;
+  stroke: #0d9488;
+  stroke-width: 2;
+  opacity: 0.88;
+}
+
+.edgeTradeoff {
+  fill: none;
+  stroke: #dc2626;
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+  opacity: 0.88;
+}
+
+[data-theme='dark'] .edgeEnable {
+  stroke: #2dd4bf;
+}
+
+[data-theme='dark'] .edgeTradeoff {
+  stroke: #f87171;
+}
+
+@media print {
+  .controls {
+    display: none;
+  }
+}
