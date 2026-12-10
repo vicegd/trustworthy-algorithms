@@ -6,7 +6,7 @@
   <link href="https://trustworthy-algorithms.com/"/>
   <link rel="self" href="https://trustworthy-algorithms.com/atom.xml"/>
   <updated>2026-12-05T12:00:00Z</updated>
-  <author><name>Vicente García Díaz</name><uri>https://www.vicentegarciadiaz.com</uri></author>
+  <author><name>Vicente García-Díaz</name><uri>https://www.vicentegarciadiaz.com</uri></author>
   <entry>
     <id>https://trustworthy-algorithms.com/research/learning-from-the-machine</id>
     <title>Learning from the machine: why AI recommendations demand explanations people can learn from</title>
@@ -89,31 +89,13 @@
     <summary>JGraphs is an open-source Java toolset that makes algorithms based on Monte Carlo Tree Search easier to build, inspect step by step, and reproduce.</summary>
   </entry>
   <entry>
-    <id>https://trustworthy-algorithms.com/framework#version-3.0</id>
-    <title>What makes algorithms trustworthy? Version 3.0</title>
+    <id>https://trustworthy-algorithms.com/framework#version-2.0</id>
+    <title>What makes algorithms trustworthy? Version 2.0</title>
     <link href="https://trustworthy-algorithms.com/framework#version-history"/>
     <published>2026-12-01T12:00:00Z</published>
     <updated>2026-12-01T12:00:00Z</updated>
     <category term="Framework"/>
-    <summary>Added autonomy as a social property (23 properties in total) and Article 5 of the AI Act to the correspondence table; redefined accountability around the assignment of responsibility; placed calibration under correctness, availability under resilience, and environmental impact under beneficence; justified the placement of interpretability and accessibility by how they are assessed; added an explicit list of terms that are not properties and a scope statement; added boundary statements to the definitions and a property reference table (Appendix A).</summary>
-  </entry>
-  <entry>
-    <id>https://trustworthy-algorithms.com/framework#version-1.0.1</id>
-    <title>What makes algorithms trustworthy? Version 1.0.1</title>
-    <link href="https://trustworthy-algorithms.com/framework#version-history"/>
-    <published>2026-11-01T12:00:00Z</published>
-    <updated>2026-11-01T12:00:00Z</updated>
-    <category term="Framework"/>
-    <summary>Editorial corrections. Governance moved to the technical column of the matrix (consistent with Section 4); communication added to the Transparency requirement; references corrected and completed.</summary>
-  </entry>
-  <entry>
-    <id>https://trustworthy-algorithms.com/framework#version-2.0</id>
-    <title>What makes algorithms trustworthy? Version 2.0</title>
-    <link href="https://trustworthy-algorithms.com/framework#version-history"/>
-    <published>2026-11-01T12:00:00Z</published>
-    <updated>2026-11-01T12:00:00Z</updated>
-    <category term="Framework"/>
-    <summary>Structural revision. Added correctness as a technical property (22 properties in total); replaced governance with provenance; moved observability to the technical dimension; introduced an explicit allocation criterion for the three dimensions; revised the functional matrix; refined the definitions of robustness, privacy, fairness, containment, accountability, and contestability; added related frameworks and the EU AI Act (Sections 2.1, 2.2 and 7.3); condensed Section 3 and reduced repetition.</summary>
+    <summary>Consolidated peer-reviewable revision. Reframed the framework as a jurisdiction-neutral, paradigm-agnostic taxonomy for deployed consequential algorithmic systems grounded in three disciplinary traditions (dependable systems engineering, human–automation interaction, and algorithmic governance), with explicit scope exclusions, proportionality, research questions, and a systematic taxonomy-construction method (Nickerson et al., 2013; Usman et al., 2017). Expanded and finalized the 23 mutually exclusive properties (correctness and autonomy added, governance replaced by provenance, observability placed in the technical dimension); eliminated overlaps across integrity, privacy, security, robustness, resilience, reversibility, safety, beneficence, explainability, interpretability, communication, and autonomy; introduced a verifiability-based allocation criterion, borderline-case rationale, and rapid disambiguation guide; added cross-property trade-offs, lifecycle operationalization, full alignment with EU HLEG, the EU AI Act, NIST AI RMF, OECD, and ISO/IEC 25010/25059, a 15-incident retrospective validation, limitations and threats to validity, and a harmonized property reference table (Appendix A).</summary>
   </entry>
   <entry>
     <id>https://trustworthy-algorithms.com/framework#version-1.0</id>
@@ -122,6 +104,6 @@
     <published>2026-07-01T12:00:00Z</published>
     <updated>2026-07-01T12:00:00Z</updated>
     <category term="Framework"/>
-    <summary>Initial publication. Establishes the core 3-dimensional mapping and the 21 operational properties for trustworthy algorithms.</summary>
+    <summary>Initial Zenodo publication. Established the three-dimensional mapping (technical, socio-technical, social) and an initial set of 21 operational properties anchored to the EU Ethics Guidelines for Trustworthy AI.</summary>
   </entry>
 </feed>
