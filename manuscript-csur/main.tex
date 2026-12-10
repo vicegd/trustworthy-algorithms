@@ -1,0 +1,823 @@
+% ============================================================================
+% ACM Computing Surveys (CSUR) Manuscript Template
+% Title: What makes algorithms trustworthy?
+% Author: Vicente García-Díaz (University of Oviedo)
+%
+% Compilation (Overleaf or local TeX Live with acmart):
+%   - Camera-ready / screen preprint mode (active):
+%       \documentclass[acmsmall,screen,nonacm]{acmart}
+%   - Peer-review submission mode (ACM Manuscript Central):
+%       \documentclass[acmsmall,manuscript,review]{acmart}
+% ============================================================================
+\documentclass[acmsmall,screen,nonacm]{acmart}
+
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit}
+
+% Vector coverage symbols (pdflatex-safe, grayscale-readable)
+\newcommand{\fullcirc}{\tikz[baseline=-0.6ex]\draw[fill=black!85,draw=black!85] (0,0) circle (0.62ex);}
+\newcommand{\halfcirc}{\tikz[baseline=-0.6ex]{\draw[draw=black!85] (0,0) circle (0.62ex);\fill[black!85] (0,0.62ex) arc (90:270:0.62ex) -- cycle;}}
+\newcommand{\emptycirc}{\tikz[baseline=-0.6ex]\draw[draw=black!70] (0,0) circle (0.62ex);}
+
+% Allow slightly looser line breaking in narrow table columns
+\emergencystretch=1.5em
+
+\begin{document}
+
+\title{What Makes Algorithms Trustworthy? A Paradigm-Agnostic Taxonomy of 23 Operationalizable Properties}
+
+\author{Vicente Garc{\'i}a-D{\'i}az}
+\orcid{0000-0003-2037-8548}
+\email{garciavicente@uniovi.es}
+\affiliation{%
+  \institution{University of Oviedo}
+  \city{Oviedo}
+  \country{Spain}
+}
+
+\renewcommand{\shortauthors}{Garc{\'i}a-D{\'i}az}
+
+\begin{abstract}
+Deployed algorithmic systems---ranging from deterministic control, accounting, and allocation software to statistical models, machine learning pipelines, and autonomous agents---increasingly exercise delegated authority over consequential decisions and physical or digital environments. Justifying reliance on such systems requires guarantees that extend well beyond accuracy on benchmark datasets. Existing trustworthy-AI guidelines and quality standards either express high-level normative aspirations that are difficult to engineer, bundle distinct engineering concerns under compound labels, or restrict their scope to machine learning and specific jurisdictions.
+
+This paper presents a paradigm-agnostic, jurisdiction-neutral taxonomic framework of 23 mutually exclusive, operationalizable properties that characterize trustworthy algorithmic systems. Synthesized iteratively from dependable systems engineering, human--automation interaction, and algorithmic governance, the taxonomy assigns each property to exactly one of three dimensions according to an explicit verifiability criterion: the \textit{technical dimension} (properties verifiable on the system artifact itself), the \textit{socio-technical dimension} (properties assessed through the understanding, reliance, and control of people who operate or interact with the system), and the \textit{social dimension} (properties judged against rights, legal norms, and collective values with respect to affected individuals, groups, and society).
+
+Three structural claims organize the framework. First, \textit{correctness}, \textit{efficiency}, and \textit{observability} act as operational preconditions without which higher-level guarantees fail in production. Second, every property is defined strictly by the guarantee it provides rather than by the mechanisms that implement it, establishing crisp boundaries between commonly conflated neighbours such as \textit{integrity}, \textit{security}, and \textit{robustness}; \textit{privacy}, \textit{provenance}, and \textit{autonomy}; \textit{interpretability} and \textit{explainability}; and \textit{observability} and \textit{accountability}. Third, trustworthiness involves not only enabling dependencies across dimensions but also structural trade-offs---such as privacy against fairness and auditability, or efficiency against adversarial and cryptographic defences---that must be managed explicitly. We synthesize engineering means, verification metrics, and assurance maturity across all 23 properties, quantify bidirectional coverage against eight external reference frameworks (seven normative instruments---EU HLEG/ALTAI, the EU AI Act, NIST AI RMF, the OECD AI Principles, ISO/IEC 25010, ISO/IEC 25059, and ISO/IEC TR 24028---plus the dependability taxonomy of Avi{\v{z}}ienis et al.), validate complete 23/23 coverage and discriminative power retrospectively against 18 documented real-world algorithmic failures spanning classical software, machine learning, and autonomous agents, and illustrate prospective application across three contrasting algorithmic paradigms.
+\end{abstract}
+
+\begin{CCSXML}
+<ccs2012>
+ <concept>
+  <concept_id>10011007.10011074.10011099</concept_id>
+  <concept_desc>Software and its engineering~Software verification and validation</concept_desc>
+  <concept_significance>500</concept_significance>
+ </concept>
+ <concept>
+  <concept_id>10010147.10010178</concept_id>
+  <concept_desc>Computing methodologies~Artificial intelligence</concept_desc>
+  <concept_significance>500</concept_significance>
+ </concept>
+ <concept>
+  <concept_id>10003120.10003121</concept_id>
+  <concept_desc>Human-centered computing~Human computer interaction (HCI)</concept_desc>
+  <concept_significance>300</concept_significance>
+ </concept>
+ <concept>
+  <concept_id>10003456.10003462</concept_id>
+  <concept_desc>Social and professional topics~Computing / technology policy</concept_desc>
+  <concept_significance>300</concept_significance>
+ </concept>
+</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Software and its engineering~Software verification and validation}
+\ccsdesc[500]{Computing methodologies~Artificial intelligence}
+\ccsdesc[300]{Human-centered computing~Human computer interaction (HCI)}
+\ccsdesc[300]{Social and professional topics~Computing / technology policy}
+
+\keywords{Trustworthy algorithms, trustworthy AI, software quality taxonomy, dependable systems, human--automation interaction, algorithmic governance, EU AI Act, ISO/IEC 25059}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Algorithmic systems no longer live only inside textbook exercises or isolated back-office utilities. They allocate credit and public benefits, triage medical care, rank information, route financial orders, control aircraft and industrial machinery, and execute multi-step actions through software tools. In all these settings, individuals, organizations, and regulators delegate judgment or action to automated computation whose internal execution they cannot verify on every run. The central question is therefore not merely whether an algorithm performs well on a laboratory benchmark, but whether the deployed system deserves the trust placed in it when errors, opacity, or misuse carry serious human, organizational, or environmental costs \citep{spiegelhalter2020should,grimmelikhuijsen2023explaining}.
+
+Over the past decade, policy bodies, standards committees, and academic communities have responded by proposing principles and frameworks for \textit{trustworthy AI} \citep{jobin2019global,li2023trustworthy}. While these efforts have created broad normative consensus around high-level values such as transparency, fairness, safety, and accountability, three persistent gaps hinder engineering and auditing practice:
+
+\begin{enumerate}
+  \item \textbf{Over-specialization to machine learning.} High-impact algorithmic failures do not require neural networks. Deterministic accounting software (the British Post Office Horizon scandal), rule-based debt formulas (Australia's Robodebt), real-time scheduling and flight-control logic (Mars Pathfinder; Ariane 5 Flight 501; Boeing 737 MAX MCAS), and trading routers (Knight Capital) have caused severe harm for reasons that overlap directly with failures in machine learning and generative AI. A framework tied exclusively to statistical models misses a large share of consequential algorithms.
+  \item \textbf{Compound and overlapping categories.} Policy and risk frameworks routinely bundle distinct engineering guarantees under broad umbrellas---such as \textit{transparency}, \textit{accountable and transparent}, or \textit{secure and resilient}---leaving engineers and auditors uncertain about what must be verified, by whom, and with what evidence.
+  \item \textbf{Omission of production engineering preconditions.} Ethical guidelines rarely elevate operational engineering properties---such as \textit{correctness}, bounded computational \textit{efficiency}, fault \textit{containment}, state \textit{reversibility}, and runtime \textit{observability}---to first-class trustworthiness requirements, even though higher-level social and oversight guarantees collapse in production without them.
+\end{enumerate}
+
+\subsection{Scope, algorithmic boundary, and proportionality}\label{sec:scope}
+
+A general framework for trustworthy algorithms must avoid two opposite errors: being so narrow that it applies only to machine learning, or so broad that it absorbs all of software engineering, enterprise cybersecurity, and organizational management. We therefore define the scope through an explicit unit of analysis, a formal boundary criterion, and explicit exclusions.
+
+\textbf{Unit of analysis.} The framework applies to \textit{deployed consequential algorithmic systems}: computational systems---whether deterministic, rule-based, optimization- or matching-based, cyber-physical, statistical, machine-learned, generative, or agentic---to which judgment, inference, allocation, generation, or automated control is delegated with meaningful consequences for people, organizations, or physical or digital environments.
+
+\textbf{Algorithmic delegation boundary.} A threat, failure mode, or quality requirement falls inside this framework \textit{if and only if} it directly governs or protects the \textbf{algorithmic decision, inference, optimization, ranking, generation, or control loop}---including the data pipelines, models or rule sets, runtime monitors, and human or institutional interfaces directly coupled to that loop. Surrounding general-purpose IT infrastructure (such as operating-system patching, office network firewalls, or static web hosting) is treated as an external operational prerequisite rather than an object of algorithmic trustworthiness, except where a security or monitoring component is itself an algorithmic decision or continuous-verification system.
+
+\begin{table}[tb]
+\centering
+\caption{Algorithmic delegation boundary separating in-scope trustworthiness guarantees from excluded general-purpose IT and software-engineering concerns.}
+\label{tab:scope}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}@{}}
+\toprule
+\textbf{Domain} & \textbf{Inside scope (algorithmic trustworthiness)} & \textbf{Outside scope (generic IT / software engineering)} \\
+\midrule
+\textbf{Cybersecurity} & Adversarial evasion, data or retrieval poisoning, prompt/tool injection, model extraction, adversarial gaming of scoring rules, or algorithmic intrusion-detection and continuous-verification engines & Corporate phishing training, generic OS or network firewall hardening, password hygiene, SQL injection in non-algorithmic CRUD forms \\
+\textbf{Reliability \& SRE} & Graceful fallback policies when a sensor, feature pipeline, or model dependency fails (\textit{resilience}); bounding the blast radius of bad algorithmic outputs or agent tool calls (\textit{containment}) & Generic web-server uptime, static content delivery, or routine container orchestration unrelated to decision continuity \\
+\textbf{Accessibility \& UX} & Ensuring people with diverse abilities can interact with, understand disclosures/explanations of, and contest consequential algorithmic systems (\textit{accessibility}) & General visual branding or ADA compliance of non-algorithmic informational or retail websites \\
+\textbf{Software quality} & Runtime resource bounds that constrain real-time decision deadlines, safeguard survivability under load, and per-run energy (\textit{efficiency}) & Developer-oriented evolution attributes---maintainability, modularity, portability, compatibility, and reusability \citep{isoiec2023aiso}---unless their absence directly breaches a listed guarantee \\
+\textbf{Governance \& law} & Verifiable artifact lineage and declared usage metadata (\textit{provenance}), institutional auditability (\textit{accountability}), and appeal workflows (\textit{contestability}) & General corporate management, business viability, organizational processes (risk committees, ISO/IEC 42001 workflows), and implementation mechanisms (logs, unit tests, dashboards), which are \textit{means} rather than properties \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Proportionality.} Not every property carries equal weight for every system. A flight-control loop demands stringent \textit{safety}, \textit{containment}, \textit{resilience}, and \textit{supervision}, whereas \textit{fairness} across protected demographic groups may not arise; conversely, a public-benefits scoring system requires rigorous \textit{fairness}, \textit{explainability}, \textit{contestability}, and \textit{privacy}, even if physical \textit{safety} is marginal. The taxonomy provides a complete checklist of potential algorithmic failure modes; risk analysis determines which properties are binding and at what assurance level for a given deployment.
+
+\subsection{Research questions and contributions}\label{sec:rq}
+
+This work addresses three research questions:
+
+\begin{itemize}
+  \item \textbf{RQ1:} Which set of mutually exclusive, operationalizable properties characterizes the trustworthiness of deployed consequential algorithmic systems across technical, interactional, and societal concerns?
+  \item \textbf{RQ2:} What explicit, reproducible criterion assigns each property to a single dimension without ambiguity?
+  \item \textbf{RQ3:} How do these properties interact through enabling dependencies and trade-offs, and how completely do they align with major international standards, regulations, and documented real-world algorithmic failures?
+\end{itemize}
+
+Accordingly, the paper makes four contributions: (1) a paradigm-agnostic, jurisdiction-neutral taxonomy of 23 non-overlapping properties positioned against eight landmark surveys and standards (Section~\ref{sec:foundations}) and constructed via explicit, expert-driven source-selection criteria and a four-pass iterative method with an explicit verifiability allocation criterion (Sections 3--6, Figure~\ref{fig:architecture}); (2) literature-grounded orthogonal partitions, diagnostic decision trees (Figure~\ref{fig:disambiguation}), and a rapid disambiguation guide anchored to canonical proposers and peer-reviewed delimitation studies (Sections 3.4 and 4--6); (3) a synthesis of cross-dimensional enabling pathways, structural trade-offs (Figure~\ref{fig:dynamics}), engineering means, verification metrics, and assurance maturity across the system lifecycle (Section~\ref{sec:dynamics}); and (4) a quantitative 23 $\times$ 8 external framework coverage analysis alongside EU HLEG and EU AI Act mappings, a retrospective validation over 18 documented real-world incidents achieving 23/23 property coverage, and a prospective application across three contrasting system archetypes (Section~\ref{sec:validation}). Section~\ref{sec:limitations} examines threats to validity and formulates an open research agenda, and Appendix~\ref{app:reference} consolidates all 23 properties into a single reference table.
+
+\section{Conceptual foundations and related frameworks}\label{sec:foundations}
+
+Human--automation research draws a fundamental distinction between \textit{trust} and \textit{trustworthiness}. Empirical studies show that people frequently exhibit \textit{algorithm aversion}---abandoning accurate algorithms disproportionately after witnessing minor errors \citep{dietvorst2015algorithm}---while in other contexts they succumb to \textit{automation bias}, over-relying on outputs because mathematical presentation projects unwarranted objectivity \citep{hoff2015trust}. Following \citet{lee2004trust}, \textit{trust} is a psychological attitude held by a human actor under uncertainty, whereas \textit{trustworthiness} is an objective, inspectable attribute of the system and its operating envelope that determines whether reliance is justified.
+
+We therefore adopt the following operational definition: \textbf{trustworthy algorithms} are deployed algorithmic systems whose technical architecture, human--system interaction, and institutional governance justify calibrated reliance because they provide verifiable guarantees across technical, socio-technical, and social properties.
+
+\subsection{Three disciplinary traditions and related frameworks}\label{sec:traditions}
+
+Rather than deriving its structure from a single policy document, this taxonomy synthesizes concepts from three distinct research and standardization traditions:
+
+\begin{itemize}
+  \item \textbf{Dependable systems and software quality engineering.} The dependability taxonomy of \citet{avizienis2004basic} formalizes availability, reliability, safety, integrity, confidentiality, and maintainability in the presence of faults. Systems-theoretic safety engineering \citep{leveson2011engineering} and resilience engineering \citep{hollnagel2006resilience} treat accidents as control and adaptation failures across complex systems rather than isolated component bugs. In standardization, ISO/IEC 25010:2023 \citep{isoiec2023aiso} defines the SQuaRE product quality model---explicitly adding \textit{safety} and \textit{inclusivity} alongside functional suitability, performance efficiency, reliability, and security---while ISO/IEC 25059:2023 \citep{isoiec2023biso} extends SQuaRE to AI systems with sub-characteristics including \textit{robustness}, \textit{transparency}, \textit{user controllability}, \textit{intervenability}, \textit{functional adaptability}, and \textit{societal and ethical risk mitigation}. Complementing product quality, ISO/IEC TR 24028:2020 \citep{isoiec2020iso} surveys threats to AI trustworthiness, ISO/IEC 42001:2023 \citep{isoiec2023ciso} specifies organizational AI management systems, and W3C PROV-DM \citep{moreau2013prov} standardizes data and artifact lineage.
+  \item \textbf{Human--automation interaction and HCI.} Work on human oversight and human--AI interaction highlights the \textit{ironies of automation}---where removing routine human tasks degrades operators' situational awareness and ability to intervene in emergencies \citep{bainbridge1983ironies}---and demonstrates that calibrated reliance requires explicit interaction design \citep{lee2004trust,amershi2019guidelines}. Research on interpretability \citep{lipton2018mythos,rudin2019stop} and explanation \citep{miller2019explanation} further separates structural model legibility from contextual, audience-dependent explanations.
+  \item \textbf{Algorithmic governance, ethics, and digital rights.} Global ethical and policy syntheses---including the five principles of \citet{floridi2019unified}, the convergence mapping of \citet{jobin2019global}, the intergovernmental OECD AI Principles \citep{oecd2024recommendation}, the EU High-Level Expert Group (HLEG) Ethics Guidelines and ALTAI assessment list \citep{euhleg2019ethics,euhleg2020assessment}, and the NIST AI Risk Management Framework \citep{nist2023artificial}---converge on human agency, safety, privacy, transparency, fairness, accountability, and societal well-being. Surveys by \citet{thiebes2021trustworthy}, \citet{kaur2022trustworthy}, and \citet{li2023trustworthy} review technical mitigations across these principles, while Regulation (EU) 2024/1689---the EU AI Act \citep{euaiact2024regulation}---codifies several of them into binding legal obligations alongside data-protection and platform laws such as the GDPR and the Digital Services Act.
+\end{itemize}
+
+\subsection{Positioning and comparative gaps addressed by this framework}\label{sec:positioning}
+
+Compared with existing surveys, standards, and policy frameworks, the present taxonomy makes four structural choices:
+
+\begin{enumerate}
+  \item \textbf{Jurisdiction- and paradigm-neutral foundation.} Rather than taking a single regional policy list as axiomatic, it builds from first principles across the three traditions above, then validates alignment with EU HLEG, the EU AI Act, NIST AI RMF, OECD, and ISO/IEC 25010/25059 as external benchmarks (Section~\ref{sec:validation}).
+  \item \textbf{Decomposition of compound umbrellas into non-overlapping guarantees.} Composite labels are split until each property answers exactly one distinct question: \textit{transparency} decomposes into \textit{provenance}, \textit{observability}, \textit{interpretability}, \textit{explainability}, and \textit{communication}; \textit{secure and resilient} decomposes into \textit{security}, \textit{resilience}, and \textit{containment}; \textit{data quality} decomposes into \textit{provenance}, \textit{integrity}, \textit{privacy}, and \textit{fairness}; and \textit{human agency} separates operator \textit{supervision} and \textit{reliance} from affected persons' \textit{autonomy} and \textit{contestability}.
+  \item \textbf{Explicit verifiability-based dimensional placement.} Every property is assigned to a single dimension by a reproducible rule specifying \textit{what evidence is needed to verify it} (Section~\ref{sec:dimensions}), preventing the \textit{sociotechnical traps} identified by \citet{selbst2019fairness}.
+  \item \textbf{Elevation of production preconditions.} Engineering properties frequently omitted or treated tangentially in AI ethics guidelines---notably \textit{correctness}, \textit{efficiency}, \textit{containment}, \textit{reversibility}, and \textit{observability}---are treated as first-class properties because other guarantees depend on them once a system enters production.
+\end{enumerate}
+
+The table below positions this framework against the closest landmark taxonomies, international standards, and \textit{ACM Computing Surveys}-scale syntheses (\fullcirc{} explicitly addressed, \halfcirc{} partial or bundled inside compound labels, \emptycirc{} absent). This \textit{positioning set} differs deliberately from the \textit{coverage set} used in Section~\ref{sec:coverage}: positioning compares structural design choices, so it includes other taxonomies and surveys (Floridi and Cowls, Kaur et al., Li et al.); coverage compares property vocabularies, so it uses instruments that define named characteristics (adding the EU AI Act, the OECD AI Principles, and ISO/IEC TR 24028). Avi{\v{z}}ienis et al., EU HLEG/ALTAI, ISO/IEC 25010, ISO/IEC 25059, and NIST AI RMF belong to both sets.
+
+\begin{table}[tb]
+\centering
+\caption{Comparative positioning against landmark surveys, taxonomies, and international standards (\fullcirc\ explicitly addressed; \halfcirc\ partial or bundled inside compound umbrellas; \emptycirc\ absent).}
+\label{tab:positioning}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}cccccc@{}}
+\toprule
+\textbf{Framework / Survey} & \textbf{Paradigm scope} & \textbf{Jurisd.-neutral} & \textbf{Alg. vs. IT} & \textbf{Alloc. rule} & \textbf{Non-overlap} & \textbf{Precond.} & \textbf{Trade-offs \& valid.} \\
+\midrule
+\citet{avizienis2004basic} & Classical dependable computing & \fullcirc{} & \halfcirc{} & \halfcirc{} & \halfcirc{} & \fullcirc{} & \emptycirc{} \\
+\citet{floridi2019unified} & AI ethics (high-level) & \fullcirc{} & \emptycirc{} & \emptycirc{} & \emptycirc{} & \emptycirc{} & \emptycirc{} \\
+\citet{euhleg2019ethics} & AI systems (EU policy) & \emptycirc{} & \emptycirc{} & \emptycirc{} & \halfcirc{} & \emptycirc{} & \halfcirc{} \\
+\citet{isoiec2023aiso} & General software products & \fullcirc{} & \emptycirc{} & \halfcirc{} & \halfcirc{} & \fullcirc{} & \emptycirc{} \\
+\citet{isoiec2023biso} & AI software products & \fullcirc{} & \halfcirc{} & \halfcirc{} & \halfcirc{} & \halfcirc{} & \emptycirc{} \\
+\citet{nist2023artificial} & AI risk management & \halfcirc{} & \emptycirc{} & \emptycirc{} & \halfcirc{} & \emptycirc{} & \halfcirc{} \\
+\citet{kaur2022trustworthy} & ML / Trustworthy AI survey & \fullcirc{} & \emptycirc{} & \emptycirc{} & \halfcirc{} & \emptycirc{} & \halfcirc{} \\
+\citet{li2023trustworthy} & ML / Trustworthy AI survey & \fullcirc{} & \emptycirc{} & \emptycirc{} & \halfcirc{} & \emptycirc{} & \halfcirc{} \\
+\textbf{This framework (v2.0)} & \textbf{All consequential algorithmic systems} & \textbf{\fullcirc{}} & \textbf{\fullcirc{}} & \textbf{\fullcirc{}} & \textbf{\fullcirc{}} & \textbf{\fullcirc{}} & \textbf{\halfcirc{}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All ratings, including those for this framework, are the author's assessment against the column criteria. The last column is rated partial for this framework because its incident coding has not yet been replicated by independent raters (Section~\ref{sec:threats}).
+
+\section{Taxonomy design methodology and dimensional architecture}\label{sec:methodology}
+
+\subsection{Taxonomy construction procedure}\label{sec:procedure}
+
+To avoid ad-hoc classification, the taxonomy was constructed following the iterative taxonomy development method of \citet{nickerson2013method} as adapted for software engineering by \citet{usman2017taxonomies}.
+
+\begin{itemize}
+  \item \textbf{Meta-characteristic:} \textit{A verifiable guarantee that justifies stakeholder reliance on a deployed consequential algorithmic system.} Every candidate dimension and property must be a logical specialization of this meta-characteristic.
+  \item \textbf{Literature selection:} Candidate properties, canonical definitions, and delimitation boundaries were gathered through an expert-driven, multi-disciplinary review spanning three source strata: \textit{(1) normative and engineering reference baselines}---selected for global adoption, cross-paradigm scope, or statutory binding force (the eight coverage baselines of Section~\ref{sec:coverage}: EU HLEG/ALTAI, EU AI Act, NIST AI RMF, OECD AI Principles, ISO/IEC 25010:2023, ISO/IEC 25059:2023, ISO/IEC TR 24028:2020, and \cite{avizienis2004basic}; NIST AI 100-2 \citep{vassilev2025adversarial} is used only as a delimitation source for \textit{security}); \textit{(2) canonical originators and delimitation studies}, selected by expert judgement as the work that first proposed or formalized each candidate property and the peer-reviewed studies that draw its boundary with neighbouring concepts (1960--2026); and \textit{(3) public post-mortem, tribunal, and regulatory investigation corpora} for the 18 retrospective incidents in Section~\ref{sec:incidents}. Inclusion required that a source either (a) propose a foundational definition of a candidate property, (b) establish a formal or empirical boundary between neighbouring concepts, or (c) specify concrete verification metrics or documented failure modes. Opinion pieces, redundant derivative surveys, and vendor whitepapers lacking peer review or normative authority were excluded, yielding 97 scholarly and normative references supplemented by 18 primary incident sources in Section~\ref{sec:incidents} (115 references total). The selection is purposive rather than systematic: it aims to identify, for each property, its canonical proposer and the studies that delimit it, not to enumerate all work on the topic, so no screening counts are reported. Sections 4--6 and Appendix~\ref{app:reference} make the resulting evidence base inspectable property by property, and Section~\ref{sec:threats} discusses the corresponding threat to validity.
+  \item \textbf{Iterative hybrid development:} Construction alternated between \textit{conceptual-to-empirical} passes (synthesizing candidate attributes from the three literature traditions and reference standards listed in Section~\ref{sec:traditions}) and \textit{empirical-to-conceptual} passes (testing candidate definitions against documented real-world algorithmic failures in Section~\ref{sec:incidents} to detect blind spots or ambiguities).
+  \item \textbf{Orthogonality, decomposition, and sub-facet rules:} Two candidate properties are kept separate if and only if they differ in at least one of three respects: \textit{(a) what they protect or guarantee}, \textit{(b) the operating conditions or threat model under which they apply}, or \textit{(c) the stakeholder group and standard by which they are evaluated}. Candidates that refer to processes, artifacts, or implementation mechanisms are excluded under Section~\ref{sec:exclusions}. Where a single guarantee naturally spans multiple paradigm-specific sub-facets that share the same verification boundary and threat model---such as \textit{correctness} (nominal specification conformance, reproducibility, and probabilistic calibration), \textit{resilience} (fault tolerance, graceful degradation, and recovery), or \textit{reversibility} (transactional compensation/rollback and machine unlearning)---they are documented explicitly as sub-facets within that property rather than proliferating redundant top-level labels. Crucially, \textbf{mutual exclusivity applies to guarantees and verification criteria, not to multi-factor incidents}: no two properties specify the same guarantee or verification test, even though a single real-world failure may simultaneously breach several properties. Wherever two neighbouring properties are commonly conflated in the literature, the boundary between them is anchored to peer-reviewed delimitation studies (Sections 3.4 and 4--6).
+  \item \textbf{Ending conditions:} Iteration terminated when both objective ending conditions (no properties were added, split, merged, or reallocated during the final pass across the external reference frameworks and the 18-incident validation corpus) and subjective ending conditions (\cite{nickerson2013method}: conciseness, mutual exclusivity, comprehensiveness, extendibility, and explanatory power) were met. The resulting taxonomy comprises 23 properties across 3 dimensions.
+\end{itemize}
+
+To make the construction procedure auditable, the table below summarizes the four development iterations and the structural revisions performed in each pass:
+
+\begin{table}[tb]
+\centering
+\caption{Auditable four-pass taxonomy construction log following Nickerson et al.~\cite{nickerson2013method} and Usman et al.~\cite{usman2017taxonomies}.}
+\label{tab:passes}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.39\textwidth}>{\raggedright\arraybackslash}p{0.09\textwidth}@{}}
+\toprule
+\textbf{Pass} & \textbf{Mode} & \textbf{Inputs examined} & \textbf{Key structural revisions} & \textbf{Property count} \\
+\midrule
+\textbf{Pass 1} & Conceptual $\rightarrow$ Empirical & EU HLEG/ALTAI, Floridi \& Cowls (2019), Avi{\v{z}}ienis et al. (2004), Leveson (2011), HCI oversight literature & Established three dimensions (Technical, Socio-technical, Social) and initial operational properties; excluded organizational processes and developer maintainability & 21 \\
+\textbf{Pass 2} & Conceptual $\rightarrow$ Empirical & ISO/IEC 25010:2023, ISO/IEC 25059:2023, NIST AI RMF, OECD, EU AI Act; delimitation literature & Added \textit{correctness} (separating nominal baseline from \textit{robustness}) and \textit{autonomy} (separating affected-person self-determination from operator \textit{supervision}); replaced process-like \textit{governance} with verifiable \textit{provenance}; moved \textit{observability} from Socio-technical to Technical via formal verifiability rule & 23 \\
+\textbf{Pass 3} & Empirical $\rightarrow$ Conceptual & Retrospective coding of 18 classical, real-time, cyber-physical, ML, generative, and agentic incidents + algorithmic scope audit & Hardened algorithmic delegation boundary (Section~\ref{sec:scope}) excluding generic IT/web UX; resolved overlaps across \textit{integrity}/\textit{security}/\textit{robustness}, \textit{privacy}/\textit{provenance}/\textit{autonomy}, \textit{interpretability}/\textit{explainability}/\textit{communication}, and \textit{safety}/\textit{beneficence}; achieved 23/23 empirical incident coverage & 23 \\
+\textbf{Pass 4} & Conceptual \& Empirical verification & Full bidirectional check against 8 external frameworks (Section~\ref{sec:coverage}) and 3 prospective archetypes (Section~\ref{sec:archetypes}) & Zero additions, splits, merges, or reallocations; all objective and subjective ending conditions satisfied & 23 (final) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Three dimensions, actor roles, and allocation criterion}\label{sec:dimensions}
+
+Evaluating algorithmic trustworthiness through purely mathematical metrics risks what \citet{selbst2019fairness} term \textit{abstraction traps}---ignoring how human workflows and social institutions reshape system behavior. The taxonomy therefore organizes its 23 properties into three layers corresponding to three distinct evaluation contexts and actor roles (Figure~\ref{fig:architecture}):
+
+\begin{itemize}
+  \item \textbf{Technical dimension (12 properties):} Guarantees about the algorithmic artifact itself (code, models, rules, data pipelines, and runtime monitors), evaluated independently of specific human users or social norms.
+  \item \textbf{Socio-technical dimension (5 properties):} Guarantees about the human--system interface and workflow, evaluated with respect to the specific people who \textit{operate, inspect, or directly interact with} the system (engineers, domain experts, operators, and end-users).
+  \item \textbf{Social dimension (6 properties):} Guarantees about the system's alignment with rights, legal norms, and collective values, evaluated with respect to \textit{affected individuals, demographic groups, external auditors, and society at large}.
+\end{itemize}
+
+\begin{figure}[tb]
+\centering
+\resizebox{\textwidth}{!}{\input{figures/fig1_architecture}}
+\caption{Layered architecture of the 23-property taxonomy and the \textit{algorithmic delegation boundary} (Sections~\ref{sec:scope} and~\ref{sec:dimensions}). Each property is assigned to exactly one layer according to the evidence required to verify it, cleanly separating the governed algorithmic delegation loop from general-purpose IT infrastructure and organizational processes.}
+\label{fig:architecture}
+\end{figure}
+
+\textbf{Allocation criterion.} Each property is assigned to exactly one dimension according to \textit{what is required to verify it}:
+
+\begin{enumerate}
+  \item A property is \textbf{technical} if it can be verified on the system artifact itself---through formal specification, testing, mathematical bounds, telemetry coverage, or fault injection---without involving human subjects or normative value judgments in the verification procedure.
+  \item A property is \textbf{socio-technical} if it can only be assessed by involving the people who inspect, operate, or interact with the system, because the guarantee depends on human comprehension, cognitive calibration, or timely control.
+  \item A property is \textbf{social} if its standard of evaluation derives from rights, legal norms, or collective values, so that it must be assessed with respect to affected individuals, groups, or society rather than operational task performance alone.
+\end{enumerate}
+
+\textbf{Tie-breaking rule and borderline cases.} Five properties sit near dimensional boundaries and warrant explicit justification so that the allocation rule remains reproducible:
+
+\begin{itemize}
+  \item **\textit{Privacy} (Technical).*\textit{ In legal discourse, privacy encompasses broad fundamental rights such as informed consent and the right to object. Within this taxonomy, those rights are cleanly separated: verifiable origin and declared consent/licensing metadata belong to }provenance\textit{, and the right to refuse automated processing belongs to }autonomy\textit{ \citep{susser2019technology,prunkl2022human}. }Privacy\textit{ itself is scoped strictly to the technical guarantee of }informational privacy\textit{---bounding what can be learned or inferred about an individual from the system's inputs, parameters, gradients, or outputs even under authorized use \citep{dwork2006differential,dwork2014algorithmic}. Because ($\varepsilon$, $\delta$)-differential privacy bounds and membership-inference resistance are verified directly on the artifact, }privacy* sits in the technical dimension.
+  \item **\textit{Provenance} (Technical).*\textit{ Evaluating whether a dataset's collection complied with statutory law is a legal determination; however, verifying that every data item, model, and rule carries a complete, tamper-evident lineage record binding it to its origin, transformation history, and }declared\textit{ licensing or consent metadata \citep{buneman2001why,moreau2013prov,longpre2024large} is performed directly on the technical artifacts, placing }provenance* in the technical dimension while substantive legal compliance remains external.
+  \item **\textit{Safety} (Technical).*\textit{ Deciding what level of risk society considers "acceptable" is normative, yet verifying that an algorithmic system stays within }specified hazard boundaries and safety invariants\textit{ (such as stopping distances, dosage caps, or control-barrier constraints) is performed directly on the system through hazard analysis, formal verification, and simulation \citep{leveson2011engineering}. }Safety\textit{ is therefore placed in the technical dimension, distinct from the cumulative societal evaluation of }beneficence* \citep{floridi2019unified}.
+  \item **\textit{Observability} (Technical) vs. \textit{Interpretability} (Socio-technical).*\textit{ Both properties serve engineers and auditors, yet they are verified differently. }Observability\textit{---grounded in control theory \citep{kalman1960general}---asks whether external runtime signals suffice to reconstruct internal system state; its instrumentation coverage can be verified directly on the running artifact. }Interpretability\textit{ asks whether a qualified human can read the algorithm's structural logic and anticipate its behavior without post-hoc approximations \citep{lipton2018mythos,rudin2019stop}; because human cognitive legibility cannot be reduced to parameter count alone, verifying }interpretability* requires human experts, placing it in the socio-technical dimension.
+  \item **\textit{Accessibility} (Social) vs. \textit{Fairness} (Social).*\textit{ Technical conformance checks (such as WCAG markup rules) and user testing with assistive technologies are }means\textit{ used to build }accessibility\textit{, just as group-parity metrics are }means\textit{ used to evaluate }fairness\textit{. Both belong to the social dimension because no purely technical metric defines their normative standard: }accessibility\textit{ is governed by the right of equal participation across human diversity \citep{trewin2019considerations,guo2020fairness}, and }fairness* requires normative choices among mathematically incompatible equity criteria \citep{kleinberg2017inherent,chouldechova2017fair}.
+\end{itemize}
+
+\subsection{What is not a property}\label{sec:exclusions}
+
+To keep the taxonomy concise and non-overlapping, five categories of terms common in related literature are excluded as standalone properties:
+
+\begin{itemize}
+  \item \textbf{Composite umbrellas:} \textit{Transparency} (decomposed into \textit{provenance}, \textit{observability}, \textit{interpretability}, \textit{explainability}, and \textit{communication}), \textit{reliability} (decomposed into nominal \textit{correctness} and fault-tolerant \textit{resilience}), and \textit{data quality} (decomposed into \textit{provenance}, \textit{integrity}, \textit{privacy}, and \textit{fairness}).
+  \item \textbf{Normative meta-standards:} \textit{Lawfulness} and \textit{regulatory compliance} are external legal benchmarks against which properties---especially in the social dimension---are judged, not design properties of an algorithm.
+  \item \textbf{Organizational processes:} Risk management, internal auditing, impact assessment, technical documentation, and stakeholder participation are governance processes that establish or verify multiple properties across the lifecycle.
+  \item \textbf{Implementation mechanisms and artifacts:} Logs, dashboards, unit tests, sandboxes, checksums, differential-privacy noise, SHAP attributions, and stop buttons are technical or interface \textit{means}. A property is defined strictly by the \textbf{guarantee} it provides, never by the mechanism used to achieve it.
+  \item \textbf{General software engineering qualities:} Maintainability, portability, compatibility, and flexibility (Section~\ref{sec:scope}).
+\end{itemize}
+
+\subsection{Literature-grounded partitions and rapid disambiguation guide}\label{sec:partitions}
+
+Rather than asserting non-overlap informally, the framework structures the most commonly conflated clusters into three explicit, literature-grounded orthogonal partitions (visualized as diagnostic decision trees in Figure~\ref{fig:disambiguation}):
+
+\begin{enumerate}
+  \item \textbf{Failure-source partition (why an algorithmic output fails):} nominal specification or calibration error on valid inputs $\rightarrow$ \textit{correctness} \citep{hoare1969axiomatic,guo2017calibration}; non-adversarial noise, edge cases, or distribution shift $\rightarrow$ \textit{robustness} \citep{shahrokni2013systematic,hendrycks2019benchmarking}; structural artifact or pipeline corruption without an adversary $\rightarrow$ \textit{integrity} \citep{avizienis2004basic,breck2019data}; internal component, sensor, or dependency failure $\rightarrow$ \textit{resilience} \citep{laprie2008dependability,woods2015four}; deliberate adversarial attack targeting the algorithmic loop $\rightarrow$ \textit{security} \citep{biggio2018wild,vassilev2025adversarial}.
+  \item \textbf{Operational harm-management partition (how failures are controlled across time and space):} preventing acute direct harm across hazard envelopes $\rightarrow$ \textit{safety} (\cite{leveson2011engineering}; separated from intentional harm in \textit{security} by \cite{pietrecambacedes2010sema} and \cite{young2014integrated}); bounding the spatial or permission blast radius while a fault occurs $\rightarrow$ \textit{containment} \citep{randell1975system,avizienis2004basic}; sustaining essential decision continuity and recovering $\rightarrow$ \textit{resilience} \citep{hollnagel2006resilience}; and unwinding already-committed actions or training effects $\rightarrow$ \textit{reversibility} \citep{garciamolina1987sagas,bourtoule2021machine}.
+  \item \textbf{Visibility and transparency partition (who needs to see what):} static origin and declared usage-condition lineage $\rightarrow$ \textit{provenance} \citep{buneman2001why,moreau2013prov}; external runtime state inference $\rightarrow$ \textit{observability} \citep{kalman1960general}; direct global legibility of logic for experts $\rightarrow$ \textit{interpretability} \citep{lipton2018mythos,rudin2019stop}; instance-specific recipient rationale $\rightarrow$ \textit{explainability} (\cite{miller2019explanation}; delimited from \textit{interpretability} by \cite{barredoarrieta2020explainable}); system-level capability and limitation disclosure $\rightarrow$ \textit{communication} (\cite{amershi2019guidelines}; delimited from \textit{explainability} by \cite{liao2020questioning}); and institutional actor--forum responsibility $\rightarrow$ \textit{accountability} \citep{bovens2007analysing,wieringa2020what}.
+\end{enumerate}
+
+\begin{figure}[tb]
+\centering
+\resizebox{\textwidth}{!}{\input{figures/fig2_disambiguation}}
+\caption{Diagnostic decision trees for the three literature-grounded orthogonal partitions (Section~\ref{sec:partitions}). Each branch isolates a single governing guarantee---preventing conflation across failure sources, harm-control timescales, and visibility scopes.}
+\label{fig:disambiguation}
+\end{figure}
+
+The rapid disambiguation table below maps every diagnostic failure question directly to the single governing property across all 23 properties:
+
+{
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.55\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}@{}}
+\caption{Rapid diagnostic disambiguation guide mapping failure and governance questions directly to the single governing property across all 23 properties.}\label{tab:disambiguation} \\
+\toprule
+\textbf{If the failure or question concerns...} & \textbf{Distinguishing criterion} & \textbf{Property} \\
+\midrule
+\endfirsthead
+\multicolumn{3}{l}{\textit{Table~\ref{tab:disambiguation} (continued)}} \\
+\toprule
+\textbf{If the failure or question concerns...} & \textbf{Distinguishing criterion} & \textbf{Property} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{\textit{Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+\textbf{An output is wrong} & Wrong on valid nominal input, unreproducible, or miscalibrated & \textit{Correctness} \\
+ & Degrades sharply under noisy, edge-case, or shifted input & \textit{Robustness} \\
+ & Caused by corrupted, truncated, or desynchronized pipeline/artifact state & \textit{Integrity} \\
+ & Caused by a deliberate adversary manipulating or exploiting the algorithm & \textit{Security} \\
+\textbf{Something breaks in operation} & How far can a faulty output, compromise, or agent action spread? & \textit{Containment} \\
+ & Does the algorithm sustain essential decision continuity and recover? & \textit{Resilience} \\
+ & Can committed algorithmic actions, updates, or training data be undone? & \textit{Reversibility} \\
+ & Does execution stay inside hazard boundaries preventing acute direct harm? & \textit{Safety} \\
+\textbf{Data, understanding, and visibility} & What can be learned or inferred about an individual even under authorized use? & \textit{Privacy} \\
+ & Where did data, models, or rules originate and under what declared terms? & \textit{Provenance} \\
+ & Can internal algorithmic runtime state be inferred externally while running? & \textit{Observability} \\
+ & Can an expert read the algorithm's structural logic directly without approximations? & \textit{Interpretability} \\
+ & Can the system give faithful, understandable reasons for one specific output? & \textit{Explainability} \\
+ & Do users know what the system does, its limits, and that it is automated? & \textit{Communication} \\
+ & Who is institutionally answerable and can third parties independently verify it? & \textit{Accountability} \\
+\textbf{Human control and rights} & Can operators monitor, intervene, override, or halt execution in time? & \textit{Supervision} \\
+ & Do users/operators depend on outputs proportionately (no over-/under-reliance)? & \textit{Reliance} \\
+ & Are affected people free from manipulation and able to choose or opt out? & \textit{Autonomy} \\
+ & Can an affected person dispute a finalized decision and obtain human review? & \textit{Contestability} \\
+\textbf{Access, equity, and scale} & Can people with diverse abilities interact with, understand, and contest it? & \textit{Accessibility} \\
+ & Does it treat individuals and groups without unjustified discrimination? & \textit{Fairness} \\
+ & Does it meet operational time, memory, safeguard-overhead, and per-run energy bounds? & \textit{Efficiency} \\
+ & Is its cumulative long-term effect on society and the environment positive? & \textit{Beneficence} \\
+\end{longtable}
+}
+
+\section{The technical dimension}\label{sec:technical}
+
+The technical dimension comprises 12 properties verifiable on the algorithmic artifact itself through formal analysis, testing, measurement, fault injection, or instrumentation coverage, without involving human subjects in the evaluation.
+
+\begin{itemize}
+  \item \textbf{Containment:} Formalized in software fault tolerance as error confinement \citep{randell1975system} and fault containment in dependable computing \citep{avizienis2004basic,holzmann2005reliable,weyns2020introduction}, \textit{containment} is the guarantee that an erroneous algorithmic output, internal fault, or compromise remains confined to a bounded blast radius rather than propagating into cascading failures. Following \citet{avizienis2004basic}, it is delimited from \textit{resilience} (which sustains essential service during component faults), \textit{reversibility} (which unwinds already-committed effects), and \textit{safety} (which enforces hazard boundaries against acute harm). Within our algorithmic boundary, it excludes generic microservice orchestration and targets limits on algorithmic outputs and autonomous actions---such as order-rate and position caps on trading routers (whose absence enabled Knight Capital's 45-minute cascade), isolation between guidance computers (Ariane 5 Flight 501), or tool-permission and step budgets for autonomous agents. Verification relies on fault-injection testing, privilege-boundary audits, and isolation proofs.
+  \item \textbf{Correctness:} Grounded in axiomatic specification conformance \citep{hoare1969axiomatic}, SQuaRE functional correctness \citep{isoiec2023aiso}, and probabilistic calibration for learned models \citep{guo2017calibration}, \textit{correctness} is the guarantee that an algorithm produces outputs conforming to its specification for valid inputs under nominal operating conditions---reproducibly---and, for statistical or learned components, achieves validated accuracy and calibrated confidence on data representative of intended use. Following \citet{shahrokni2013systematic}, it is strictly delimited from \textit{robustness} (which governs off-nominal, noisy, or shifted inputs), and following \citet{kleinberg2017inherent} and \citet{chouldechova2017fair}, statistical calibration under \textit{correctness} is distinct from normative group parity under \textit{fairness}. Nominal defects---from deterministic accounting bugs (British Post Office Horizon) to factual hallucinations on ordinary queries (\textit{Moffatt v. Air Canada}) or miscalibrated risk scores---cannot be rescued by downstream safeguards. Verification relies on formal proofs, specification- and property-based testing, deterministic reproducibility checks, and held-out validation with calibration analysis.
+  \item \textbf{Efficiency:} Grounded in algorithmic complexity \citep{knuth1997art}, SQuaRE performance efficiency \citep{isoiec2023aiso}, and computational \textit{Green AI} \citep{schwartz2020green}, \textit{efficiency} is the guarantee that an algorithm completes its decision, inference, and verification tasks within bounded execution time, latency, memory, bandwidth, and per-run energy. Unlike excluded developer-facing qualities (maintainability, portability), \textit{efficiency} directly governs runtime trustworthiness: missing real-time deadlines invalidates control or detection outputs, and excessive inference or verification overhead causes teams to disable safety monitors, telemetry, or explanations under load. Following \citet{kaack2022aligning}, \textit{efficiency} measures per-execution operational resource bounds on the artifact itself, strictly delimited from the aggregate lifecycle climate and societal consequences evaluated under \textit{beneficence}. Verification uses worst-case execution time (WCET) analysis, asymptotic and empirical profiling, load benchmarking, and per-inference energy metering.
+  \item \textbf{Integrity:} Defined in dependable computing as the absence of improper system alterations \citep{avizienis2004basic} and in data-quality and ML-systems engineering as end-to-end structural and schema fidelity across storage, pipelines, and serving \citep{wang1996beyond,breck2019data}, \textit{integrity} is the guarantee that the data, features, rules, model parameters, and intermediate states consumed or emitted by an algorithmic pipeline remain structurally uncorrupted and consistent without undetected alteration. Following \citet{avizienis2004basic} and \citet{moreau2013prov}, it is delimited from three neighbours: \textit{security} verifies resistance against a deliberate adversary (whereas \textit{integrity} is verified without an adversarial threat model), \textit{provenance} records artifact origin and declared usage metadata, and \textit{robustness} addresses naturally noisy or shifted real-world inputs. Scoped to the algorithmic pipeline rather than generic IT backups, \textit{integrity} catches silent field truncation, serialization mismatches, corrupted model weights, or training--serving skew---verified through cryptographic hashes, digital signatures, schema invariants, and training--serving parity checks.
+  \item \textbf{Observability:} Originating in control theory as the ability to reconstruct a system's internal state from its external outputs \citep{kalman1960general} and operationalized in modern software engineering \citep{majors2026observability}, \textit{observability} is the guarantee that the internal runtime states and execution paths of an algorithmic pipeline can be inferred externally while it operates, without modifying the system to investigate novel anomalies. Following \citet{kalman1960general}, \citet{lipton2018mythos}, and \citet{kroll2017accountable}, it is cleanly delimited from \textit{interpretability} (static human legibility of algorithmic logic), \textit{explainability} (justifying a single output to a recipient), and \textit{accountability} (institutional responsibility and third-party audit). Rather than generic server CPU monitoring, algorithmic observability exposes inputs, intermediate features, search trees, agent tool calls, confidence scores, and distribution-drift signals so silent failures (such as Zillow Offers' delayed drift detection) are caught in real time, verified via instrumentation-coverage audits and anomaly-injection drills.
+  \item \textbf{Privacy:} Formalized mathematically through differential privacy \citep{dwork2006differential,dwork2014algorithmic} and empirically tested via membership-inference and gradient-leakage analysis \citep{shokri2017membership,zhu2019deep}, \textit{privacy} is the guarantee of informational privacy---bounding what can be learned or inferred about any individual from an algorithmic system's collected inputs, internal parameters, gradients, or outputs even under authorized use. Scoping \textit{privacy} strictly to inference-leakage resistance eliminates overlap with three neighbours: defending against unauthorized adversarial access is \textit{security} \citep{avizienis2004basic}, recording origin and declared consent metadata is \textit{provenance} \citep{longpre2024large}, and protecting an individual's right to refuse automated processing is \textit{autonomy} \citep{susser2019technology,prunkl2022human}. Verification uses formal privacy-budget proofs, feature-minimization audits, and empirical membership-inference, attribute-inference, and reconstruction attacks.
+  \item \textbf{Provenance:} Characterized formally in data-management theory \citep{buneman2001why}, standardized by W3C PROV-DM \citep{moreau2013prov}, and operationalized for machine learning datasets and licensing audits \citep{gebru2021datasheets,longpre2024large}, \textit{provenance} is the guarantee that every data item, model, rule set, or software dependency used by an algorithmic system carries verifiable, tamper-evident records of its origin, transformation lineage, and declared licensing or consent metadata. Following \citet{moreau2013prov}, \textit{provenance} is strictly delimited from \textit{integrity} (which verifies that artifact contents have not been corrupted) and from substantive legal adjudication (which remains an external benchmark evaluated under \textit{accountability} and \textit{autonomy}). Without provenance, systems trained on scraped biometric databases (Clearview AI) or undocumented corpora cannot substantiate source lineage or trace a flawed output back to the data or dependency version that produced it. Verification inspects lineage-graph completeness, cryptographic supply-chain attestations, and declared metadata coverage.
+  \item \textbf{Resilience:} Introduced in resilience engineering \citep{hollnagel2006resilience} and formalized for computing systems as the persistence of dependable service when facing faults and changes \citep{laprie2008dependability,avizienis2004basic}, \textit{resilience} is the guarantee that an algorithmic system maintains essential safe or valid decision-making---through redundancy, graceful degradation, or safe fallback policies---and recovers within acceptable bounds when internal components, sensors, feature services, or external dependencies fail. Following \citet{woods2015four} and \citet{laprie2008dependability}, \textit{resilience} is cleanly delimited from \textit{robustness} (which addresses noisy or shifted \textit{inputs} within expected architecture, rather than failed \textit{components} or exhausted assumptions), \textit{containment} (bounding failure spread), and \textit{reversibility} (undoing executed actions). Scoped to algorithmic decision continuity rather than generic web-server uptime, it is violated when a control algorithm relies on a single unredundant sensor (Boeing 737 MAX MCAS) or lacks independent fallback when identical primary and backup guidance modules fail together (Ariane 5 Flight 501). Verification uses chaos engineering, sensor/dependency-outage drills, fallback-mode testing, and recovery-time measurement.
+  \item \textbf{Reversibility:} Grounded in compensating transactions for long-lived computations \citep{garciamolina1987sagas}, checkpoint rollback recovery \citep{vidal2023reversible}, and \textit{machine unlearning} for removing training-data influence from learned parameters \citep{bourtoule2021machine}, \textit{reversibility} is the guarantee that the effects of previously executed algorithmic actions, automated decisions, state updates, or model-training steps can be undone or compensated to restore a prior valid state without inconsistent dependencies or unacceptable loss. It is delimited from \textit{supervision} (human authority to trigger intervention; \cite{bainbridge1983ironies}), \textit{containment} (limiting spread before commitment; \cite{randell1975system}), and \textit{safety} (preventing acute harm beforehand; \cite{leveson2011engineering}). When Knight Capital's trading router executed millions of erroneous orders or Zillow Offers committed irreversible property purchases, the lack of reversibility turned algorithmic errors into massive losses. Verification tests automated rollback, compensation idempotency, state-restoration consistency, and unlearning efficacy.
+  \item \textbf{Robustness:} Synthesized in software engineering as correct functioning under invalid inputs or stressful environmental conditions \citep{shahrokni2013systematic}, standardized for AI in ISO/IEC 25059:2023 \citep{isoiec2023biso}, and benchmarked against natural corruptions and distribution shift \citep{hendrycks2019benchmarking}, \textit{robustness} is the guarantee that algorithmic output quality remains stable---or degrades predictably with calibrated out-of-distribution abstention---when inputs are noisy, incomplete, malformed, or shifted under non-adversarial real-world variation. Following \citet{shahrokni2013systematic}, \citet{hendrycks2019benchmarking}, and \citet{woods2015four}, \textit{robustness} is delimited from \textit{correctness} (nominal valid inputs), \textit{security} (deliberate worst-case adversarial attack), \textit{integrity} (corrupted stored/pipeline artifacts), and \textit{resilience} (internal component faults). Real-estate valuation collapsing under rapid market shift (Zillow Offers) or perception failing on an atypical pedestrian silhouette (Uber ATG) exemplifies a robustness failure. Verification uses stress testing, fuzzing, natural-corruption and distribution-shift benchmarks, and out-of-distribution abstention evaluation.
+  \item \textbf{Safety:} Grounded in dependable computing as the absence of catastrophic consequences on users and the environment \citep{avizienis2004basic} and formalized in systems-theoretic safety engineering through control constraints and hazard envelopes \citep{leveson2011engineering}, \textit{safety} is the guarantee that an algorithmic system operates within specified hazard boundaries so that its outputs and actions do not cause unacceptable direct harm under expected or unforeseen non-adversarial conditions. Following the canonical demarcation of \citet{pietrecambacedes2010sema} and \citet{young2014integrated}, \textit{safety} guards against \textit{unintentional} operational hazards whereas \textit{security} guards against \textit{deliberate adversarial} threats; and following \citet{floridi2019unified}, preventing acute direct harm (\textit{non-maleficence} / \textit{safety}) is strictly separated from cumulative long-term societal well-being (\textit{beneficence}). Even when an algorithm is probabilistic, deterministic safety envelopes enforce hard invariants---preventing radiation overdoses (Therac-25), uncommanded nose-down inputs (MCAS), or physical collisions. Verification uses hazard analysis (such as STPA), formal invariant checking, boundary testing, and fail-safe simulation.
+  \item \textbf{Security:} Grounded in dependable computing as protection against deliberate unauthorized actions \citep{avizienis2004basic} and formalized specifically for algorithmic and learned systems in adversarial machine learning \citep{biggio2018wild,vassilev2025adversarial}, \textit{security} is the guarantee that an algorithmic system prevents, detects, and withstands deliberate adversarial attempts to manipulate its inputs, training or retrieval data, parameters, outputs, or decision interface, or to extract proprietary logic. Following \citet{pietrecambacedes2010sema}, \citet{hendrycks2019benchmarking}, and \citet{avizienis2004basic}, it is delimited from \textit{safety} (non-adversarial harm), \textit{robustness} (non-adversarial noise/shift), \textit{integrity} (non-adversarial pipeline/artifact corruption), and \textit{privacy} (information leakage under authorized use). Under our algorithmic boundary (Section~\ref{sec:scope}), \textit{security} excludes generic IT hygiene (corporate phishing, office firewalls) and focuses on adversarial threats targeting the algorithmic loop---evasion, data/RAG poisoning, prompt or tool injection (as in Microsoft's Tay chatbot), model extraction, adversarial rule gaming, and algorithmic continuous-verification defenses. Verification uses threat modeling, adversarial evasion/poisoning tests, red-teaming, and access-control audits of the algorithmic interface.
+\end{itemize}
+
+\section{The socio-technical dimension}\label{sec:sociotechnical}
+
+The socio-technical dimension comprises 5 properties that can only be evaluated with respect to the specific people who inspect, operate, or interact with the algorithmic system, because the guarantee depends on human comprehension, calibrated judgment, or timely intervention.
+
+\begin{itemize}
+  \item \textbf{Communication:} Established as a core pillar of transparency in trustworthy-AI governance \citep{euhleg2019ethics}, human--AI interaction guidelines \citep{amershi2019guidelines}, and structured model reporting \citep{mitchell2019model,felzmann2020transparency}, \textit{communication} is the guarantee that users and operators are proactively and truthfully informed at the \textit{system level} about an algorithm's automated identity, intended scope, capabilities, known limitations, validated error rates, and operational status. Following \citet{liao2020questioning}, global capability and limitation disclosure (\textit{communication}) is strictly delimited from local, per-output justification (\textit{explainability}), and following \citet{susser2019technology}, truthful disclosure is distinct from freedom from covert behavioral steering (\textit{autonomy}). Omitting MCAS from flight manuals or presenting a generative chatbot's fabricated refund rule as authoritative policy (\textit{Moffatt v. Air Canada}) violates communication. Verification combines disclosure completeness audits with empirical user-comprehension studies.
+  \item \textbf{Explainability:} Grounded in the social-science foundations of explanation in AI \citep{miller2019explanation} and recipient-centered XAI taxonomies \citep{barredoarrieta2020explainable,moreira2025explainable}, \textit{explainability} is the guarantee that an algorithmic system supplies faithful, human-understandable reasons describing the factors or logic behind a \textit{specific} output, recommendation, or decision for the audience that needs them. Following \citet{lipton2018mythos}, \citet{rudin2019stop}, and \citet{barredoarrieta2020explainable}, \textit{explainability} (instance-specific rationale) is delimited from \textit{interpretability} (direct global legibility of internal model structure), and following \citet{liao2020questioning}, from \textit{communication} (system-level disclosure). Defined by the guarantee rather than the mechanism, faithful explanations may come directly from an explicit search tree or rule trace or via validated post-hoc or counterfactual methods. Verification evaluates both technical faithfulness and empirical comprehension or actionability with intended recipients.
+  \item \textbf{Interpretability:} Formalized through simulatability, decomposability, and algorithmic transparency \citep{lipton2018mythos} and contrasted sharply with post-hoc black-box explanation by \citet{rudin2019stop}, \textit{interpretability} is the guarantee that an algorithm's structural logic---whether expressed as explicit rules, optimization constraints, search trees, shallow decision trees, generalized additive models, or formal specifications---is directly legible to qualified experts so they can inspect it and anticipate its behavior without approximations. Following \citet{rudin2019stop} and \citet{barredoarrieta2020explainable}, \textit{interpretability} is delimited from \textit{explainability} (reasons for a single decision) and from \textit{observability} (runtime telemetry of internal state; \cite{kalman1960general}). A compact rule-based clinical triage score is interpretable before any explanation UI is built, whereas proprietary black-box scores such as COMPAS prevent experts from auditing feature interactions pre-deployment. Verification assesses forward simulatability, structural auditability, and flaw-detection accuracy by domain experts.
+  \item \textbf{Reliance:} Introduced in human--automation research through the taxonomy of automation use, misuse, and disuse \citep{parasuraman1997humans} and formalized as \textit{appropriate reliance} calibrated to actual system capability \citep{lee2004trust,hoff2015trust,raees2026trust}, \textit{reliance} is the guarantee that the human--algorithm workflow fosters calibrated behavioral dependence---enabling users and operators to accept correct outputs and reject erroneous ones, avoiding both \textit{automation bias} (over-reliance) and \textit{algorithm aversion} (under-reliance). Following \citet{parasuraman1997humans} and \citet{lee2004trust}, \textit{reliance} is delimited from \textit{supervision} (having physical or interface override controls) and \textit{communication} (disclosing system error rates): in the 2018 Uber ATG crash, manual override controls existed (\textit{supervision}), yet routine automation induced complacency and over-reliance. Verification uses controlled human--algorithm decision studies measuring relative reliance on correct versus erroneous outputs, alert-fatigue resistance, and override accuracy.
+  \item \textbf{Supervision:} Grounded in human supervisory control \citep{sheridan1992telerobotics}, the \textit{ironies of automation} \citep{bainbridge1983ironies}, human--AI interaction controls \citep{amershi2019guidelines}, and empirical critiques of rubber-stamp oversight \citep{green2022flaws}, \textit{supervision} is the guarantee that qualified human operators can effectively monitor algorithmic execution, intervene, override decisions, or halt the system within the time window required to prevent harm. Following \citet{green2022flaws} and \citet{alfrink2022contestable}, \textit{supervision} (live operational control by designated overseers) is delimited from \textit{reversibility} (technical undoing of committed effects), \textit{reliance} (calibrated cognitive dependence), \textit{autonomy} (self-determination of affected people), and \textit{contestability} (ex-post dispute by affected subjects). Nominal oversight that offers incomprehensible alerts or too few seconds to react fails supervision. Verification evaluates operator task completion, intervention latency, override usability, and emergency-halt effectiveness under realistic failure scenarios.
+\end{itemize}
+
+\section{The social dimension}\label{sec:social}
+
+The social dimension comprises 6 properties whose standard of evaluation comes from fundamental rights, legal norms, and collective values, assessed with respect to affected individuals, groups, external authorities, and society at large.
+
+\begin{itemize}
+  \item \textbf{Accessibility:} Grounded in universal design and assistive-technology conformance \citep{w3c2023web,euhleg2019ethics,isoiec2023aiso} and specifically formulated for algorithmic and AI systems affecting people with disabilities by \citet{trewin2019considerations} and \citet{guo2020fairness}, \textit{accessibility} is the guarantee that people with diverse sensory, cognitive, motor, or linguistic abilities can perceive, interact with, understand disclosures and explanations of, and contest consequential algorithmic systems on equal terms. Following \citet{trewin2019considerations} and \citet{guo2020fairness}, it is delimited from \textit{fairness} (equitable allocative outcomes among processed individuals) and, under our algorithmic boundary (Section~\ref{sec:scope}), excludes generic non-algorithmic web accessibility---focusing on barriers in algorithmic screening, speech/vision recognition, automated exam proctoring (such as Proctorio flagging assistive zoom or atypical gaze patterns as cheating), and algorithmic appeal portals. Verification combines assistive-technology conformance checks with usability and comprehension studies involving participants with diverse disabilities.
+  \item \textbf{Accountability:} Grounded in public-governance theory as an institutional actor--forum relationship obligating an identifiable party to explain, justify, and face consequences \citep{bovens2007analysing} and adapted to algorithmic systems through algorithmic accountability and end-to-end auditing \citep{diakopoulos2016accountability,kroll2017accountable,raji2020closing}, \textit{accountability} is the guarantee that identifiable individuals or organizations bear formal responsibility for an algorithmic system's design, deployment, and impacts, backed by verifiable evidence enabling independent third-party audit and assignment of liability. Following \citet{bovens2007analysing} and \citet{wieringa2020what}, \textit{accountability} is strictly delimited from technical telemetry (\textit{observability}), artifact lineage (\textit{provenance}), and individual ex-post appeal (\textit{contestability}): logs and lineage records are evidence, whereas accountability ensures an identifiable party answers for what they show and cannot deflect liability onto "the algorithm" (\textit{Moffatt v. Air Canada}; Post Office Horizon). Verification inspects governance ownership, independent third-party auditability, impact-assessment records, and traceability of documented design trade-offs.
+  \item \textbf{Autonomy:} Formulated in AI ethics as the power to decide whether and when to delegate decisions to machines \citep{floridi2019unified} and sharpened conceptually through analyses of hidden technological manipulation \citep{susser2019technology} and human autonomy in the age of AI \citep{prunkl2022human}, \textit{autonomy} is the guarantee that people affected by an algorithmic system can make informed decisions free from covert manipulation, deception, or coercive behavioral steering, including meaningful options to refuse automated processing or request a human alternative where consequential rights are at stake. Following \citet{susser2019technology} and \citet{prunkl2022human}, \textit{autonomy} is delimited from \textit{supervision} (operators' control), \textit{reliance} (users' calibrated dependence), \textit{communication} (truthful system disclosure), and \textit{contestability} (ex-post appeal; \cite{alfrink2022contestable}). Verification combines behavioral audits for dark patterns or manipulative recommender optimization, assessment of meaningful opt-out and human-alternative paths, and checks against manipulative practices.
+  \item \textbf{Beneficence:} Formulated in the unified AI ethics framework of \citet{floridi2019unified} and reflected in societal and environmental well-being principles \citep{euhleg2019ethics,oecd2024recommendation}, \textit{beneficence} is the guarantee that an algorithmic system's cumulative, long-term effects on society, democratic institutions, human capabilities, and the environment are net positive rather than generating unmitigated systemic externalities. Following \citet{floridi2019unified}, \textit{beneficence} (promoting net positive societal well-being) is strictly delimited from \textit{safety} (\textit{non-maleficence}, preventing acute direct operational hazards); and following \citet{kaack2022aligning}, macro-level lifecycle climate and systemic externalities (\textit{beneficence}) are cleanly separated from per-run operational resource consumption (\textit{efficiency}). It governs aggregate carbon and water footprints of scaled compute, workforce de-skilling, institutional erosion, and algorithmic polarization. Verification relies on lifecycle environmental assessments, longitudinal socio-economic impact studies, and participatory stakeholder reviews.
+  \item \textbf{Contestability:} Introduced as a design principle for machine learning systems by \citet{hirsch2017designing} and formalized conceptually and procedurally by \citet{lyons2021conceptualising} and \citet{alfrink2022contestable} (see also \cite{moreira2025explainable}), \textit{contestability} is the guarantee that individuals or groups adversely affected by an algorithmic decision have an accessible, timely, and effective \textit{ex-post} pathway to dispute that outcome, submit counter-evidence, trigger independent human review, and obtain rectification or redress. Following \citet{lyons2021conceptualising} and \citet{alfrink2022contestable}, \textit{contestability} is delimited from \textit{explainability} (which supplies reasons but not a dispute channel), \textit{supervision} (operator-side live control), \textit{autonomy} (ex-ante choice), and \textit{accountability} (institutional responsibility, which contestability presupposes). The Dutch childcare benefits scandal, Australia's Robodebt scheme, and the UK 2020 exam grading controversy show how uncontestable automated rulings inflict systemic harm. Verification tests end-to-end dispute workflows, review turnaround times, decision-reversal rates, and reviewer independence.
+  \item \textbf{Fairness:} Grounded in the foundational taxonomy of bias in computer systems \citep{friedman1996bias} and formalized for statistical and algorithmic decision-making by \citet{barocas2023fairness}, \textit{fairness} is the guarantee that an algorithmic system allocates decisions, scores, rankings, or resources without unjustified discrimination, disparate treatment, or unfair bias across individuals and groups. It applies equally to statistical predictors (COMPAS), rule-based risk profiles (Dutch childcare benefits), and deterministic allocation formulas (UK exam grading). Following \citet{kleinberg2017inherent} and \citet{chouldechova2017fair}, normative group equity (\textit{fairness}) cannot in general be reduced to statistical calibration (\textit{correctness}); following \citet{trewin2019considerations}, it is delimited from \textit{accessibility} (equal ability to interact with the system); and following \citet{selbst2019fairness}, it requires sociotechnical normative justification rather than purely mathematical parity. Verification combines disaggregated subgroup testing, intersectional bias audits, and legal non-discrimination review.
+\end{itemize}
+
+\section{System dynamics, trade-offs, and operationalization}\label{sec:dynamics}
+
+Algorithmic trustworthiness is an emergent property of the entire deployed system: properties do not operate in isolation, nor do they always reinforce one another. Designing trustworthy algorithms therefore requires tracking both cross-dimensional \textbf{enabling pathways} and structural \textbf{trade-offs}, and linking every property to concrete verification evidence across the system lifecycle.
+
+\subsection{Enabling pathways across dimensions}\label{sec:enabling}
+
+Four cross-dimensional dependencies illustrate how technical foundations directly constrain socio-technical and social guarantees:
+
+\begin{itemize}
+  \item \textbf{The telemetry--oversight--audit chain:} \textit{Observability} (technical) and \textit{provenance} (technical) supply the runtime visibility and lineage records required for operators to intervene in time (\textit{supervision}, socio-technical) and for independent third parties to verify past decisions and assign liability (\textit{accountability}, social).
+  \item \textbf{The survivability--control balance:} \textit{Containment} and \textit{resilience} (technical) limit blast radius and keep essential functions alive long enough for human operators to exercise meaningful \textit{supervision} (socio-technical) or execute state \textit{reversibility} (technical) before damage compounds.
+  \item \textbf{The correctness baseline:} \textit{Correctness} (technical) anchors multiple downstream guarantees: graceful degradation under \textit{robustness} is measured against nominal specification, error rates disclosed via \textit{communication} come from nominal validation, and disputed outcomes under \textit{contestability} are adjudicated against the specification that correctness verifies.
+  \item \textbf{The accessible-redress pathway:} \textit{Fairness}, \textit{explainability}, and \textit{contestability} fail in practice if affected people cannot access or comprehend disclosures and appeal mechanisms due to sensory, cognitive, or linguistic barriers (\textit{accessibility}, social).
+\end{itemize}
+
+\subsection{Inter-property tensions and trade-offs}\label{sec:tradeoffs}
+
+A rigorous engineering framework must also make structural conflicts explicit. Satisfying one property frequently degrades or constrains another; the six tensions below recur across real-world systems and must be resolved explicitly---and recorded under \textit{accountability}---rather than hidden:
+
+\begin{table}[tb]
+\centering
+\caption{Six recurring structural trade-offs across trustworthiness properties and their engineering implications.}
+\label{tab:tradeoffs}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}@{}}
+\toprule
+\textbf{Tension} & \textbf{Nature of the conflict} & \textbf{Engineering implications} \\
+\midrule
+\textbf{Privacy vs. Accountability, Observability, and Provenance} & Limiting what can be learned about individuals (\textit{privacy}) conflicts with retaining granular execution traces and detailed data lineage for monitoring and external audits. & Requires privacy-preserving telemetry, tiered access controls, pseudonymized audit trails, and strict retention bounds. \\
+\textbf{Privacy vs. Fairness} & Detecting and mitigating disparate impact across protected groups (\textit{fairness}) often requires collecting or inferring sensitive demographic attributes that data minimization (\textit{privacy}) seeks to exclude. & Requires secure multi-party or segregated demographic auditing datasets, or proxy-audit protocols governed by clear legal authorization (\textit{provenance}). \\
+\textbf{Efficiency vs. Robustness, Security, Privacy, and Observability} & Adversarial training, formal verification, differential-privacy noise, cryptographic attestations, and high-cardinality telemetry all increase latency, memory, and energy overhead (\textit{efficiency}). & Requires explicit resource budgets so that production load does not silently force teams to disable safety, security, or monitoring safeguards. \\
+\textbf{Security vs. Explainability, Interpretability, and Communication} & Exposing detailed model logic (\textit{interpretability}), rich per-decision rationales (\textit{explainability}), or operational details (\textit{communication}) can assist adversaries in model extraction, evasion, or gaming (\textit{security}). & Requires audience-tiered disclosure: full structural access for vetted auditors under confidentiality, and bounded, actionable explanations for external users. \\
+\textbf{Safety and Efficiency vs. Supervision and Contestability} & High-frequency control loops and safety-critical actuation cannot wait for human confirmation (\textit{supervision}) or appeal (\textit{contestability}) without violating real-time hazard deadlines (\textit{safety}, \textit{efficiency}). & Requires separating real-time automated safety envelopes (\textit{safety}, \textit{containment}) from supervisory policy control (\textit{supervision}) and ex-post review (\textit{contestability}, \textit{reversibility}). \\
+\textbf{Correctness (Calibration) vs. Group Fairness} & Under unequal group base rates, statistical calibration (\textit{correctness}) cannot generally coexist with equal false-positive and false-negative rates (\textit{fairness}) \citep{kleinberg2017inherent,chouldechova2017fair}. & Requires making the normative choice explicit with stakeholders and documenting the accepted error-rate trade-off under \textit{accountability}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tb]
+\centering
+\resizebox{\textwidth}{!}{\input{figures/fig3_dynamics}}
+\caption{Directed cross-dimensional system dynamics graph summarizing the enabling pathways (solid teal arrows, Section~\ref{sec:enabling}) and recurring structural trade-offs (dashed crimson bidirectional edges, Section~\ref{sec:tradeoffs}) across participating properties.}
+\label{fig:dynamics}
+\end{figure}
+
+\subsection{Engineering means, verification metrics, and assurance maturity}\label{sec:operationalization}
+
+To substantiate the claim that all 23 properties are operationalizable---and to diagnose where tooling and measurement science remain incomplete---the table below synthesizes representative engineering \textit{means}, primary verification methods and quantitative or empirical metrics, current \textit{assurance maturity} (\textit{High}: standardized metrics and automated tooling widely deployed; \textit{Moderate}: established domain methods with open standardization or paradigm gaps; \textit{Emerging}: active research with contested metrics or predominantly procedural checks), and primary lifecycle phases (\textit{F}: problem formulation \& data; \textit{D}: design \& training/implementation; \textit{V}: pre-deployment verification; \textit{O}: production operation \& monitoring; \textit{A}: ex-post audit \& redress):
+
+{
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.08\textwidth}@{}}
+\caption{Operationalization of all 23 properties: representative engineering means, primary verification methods and metrics, assurance maturity, and primary lifecycle phases (F: formulation; D: design; V: verification; O: operation; A: audit).}\label{tab:operationalization} \\
+\toprule
+\textbf{Property} & \textbf{Dimension} & \textbf{Representative engineering means} & \textbf{Primary verification methods \& metrics} & \textbf{Assurance maturity} & \textbf{Lifecycle} \\
+\midrule
+\endfirsthead
+\multicolumn{6}{l}{\textit{Table~\ref{tab:operationalization} (continued)}} \\
+\toprule
+\textbf{Property} & \textbf{Dimension} & \textbf{Representative engineering means} & \textbf{Primary verification methods \& metrics} & \textbf{Assurance maturity} & \textbf{Lifecycle} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{6}{r}{\textit{Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+\textbf{Containment} & Technical & Sandboxes, capability/least-privilege boundaries, circuit breakers, rate/action quotas \citep{holzmann2005reliable} & Fault-injection blast-radius tests, privilege-escalation audits, tool-call scope verification & Moderate & D, V, O \\
+\textbf{Correctness} & Technical & Formal invariants, deterministic builds, post-hoc calibration \citep{hoare1969axiomatic,guo2017calibration} & Formal proofs, property-based testing, task error \& expected calibration error (ECE), seed reproducibility & High & D, V, O \\
+\textbf{Efficiency} & Technical & Pruning, quantization, algorithmic complexity bounds, carbon-aware scheduling \citep{schwartz2020green} & WCET / tail-latency (p99) bounds, peak memory, FLOPs, per-inference joules \& throughput under load & High & D, V, O \\
+\textbf{Integrity} & Technical & Cryptographic checksums, schema validation, artifact signing, immutable feature stores \citep{breck2019data} & Hash/signature verification, continuous schema \& distribution-integrity checks, supply-chain attestations & High & F, D, O \\
+\textbf{Observability} & Technical & Structured telemetry, distributed tracing, drift \& confidence monitors \citep{majors2026observability} & State-reconstruction coverage audits, trace completeness, mean time to detect (MTTD) injected anomalies & High & D, V, O \\
+\textbf{Privacy} & Technical & Differential privacy (DP-SGD), data minimization, federated or encrypted computation \citep{dwork2014algorithmic} & Formal ($\varepsilon$, $\delta$)-privacy budgets, membership-inference \citep{shokri2017membership} \& gradient-leakage attacks \citep{zhu2019deep} & Moderate & F, D, V, O \\
+\textbf{Provenance} & Technical & Lineage graphs (W3C PROV-DM), datasheets, dataset/model registries \citep{moreau2013prov,gebru2021datasheets} & End-to-end lineage completeness, cryptographic origin proofs, automated license \& consent-metadata audits \citep{longpre2024large} & Moderate & F, D, A \\
+\textbf{Resilience} & Technical & Redundant pipelines, rule-based fallbacks, graceful degradation, self-adaptation \citep{weyns2020introduction} & Chaos engineering experiments \citep{basiri2016chaos}, dependency-failure drills, MTTR \& degraded-mode SLOs & High & D, V, O \\
+\textbf{Reversibility} & Technical & Transactional sagas, state snapshots, versioned rollbacks, sharded machine unlearning \citep{garciamolina1987sagas,bourtoule2021machine} & Automated rollback \& compensation drills, state-equivalence checks, unlearning removal-verification audits & Emerging & D, V, O, A \\
+\textbf{Robustness} & Technical & Data augmentation, invariant risk minimization, OOD detectors, selective abstention & Corruption \& shift benchmarks (ImageNet-C, WILDS; \cite{hendrycks2019benchmarking}; \cite{koh2021wilds}), worst-group accuracy, OOD AUROC & Moderate & V, O \\
+\textbf{Safety} & Technical & Control-barrier functions, runtime safety shields, fail-safe interlocks, reward-hacking mitigations \citep{amodei2016concrete} & Hazard analysis (STPA; \cite{leveson2011engineering}), formal invariant checking, worst-case simulation \& safety-case review & Moderate & F, D, V, O \\
+\textbf{Security} & Technical & Adversarial training \citep{madry2018deep}, certified defenses, prompt/input sanitization, rate-limited APIs & Adaptive adversarial evasion/poisoning evaluations \citep{biggio2018wild,vassilev2025adversarial}, red-teaming & Moderate & D, V, O \\
+\textbf{Communication} & Socio-technical & System \& model cards \citep{mitchell2019model}, AI-interaction notices, calibrated uncertainty badges \citep{amershi2019guidelines} & Disclosure-completeness checklists, controlled user-comprehension \& expectation-calibration studies & Moderate & D, V, O \\
+\textbf{Explainability} & Socio-technical & Post-hoc local attributions (LIME, SHAP; \cite{ribeiro2016why}; \cite{lundberg2017unified}), counterfactual recourse \citep{wachter2018counterfactual} & Faithfulness \& stability metrics, counterfactual validity/actionability, human-grounded decision-task evaluations \citep{liao2020questioning} & Moderate & D, V, O, A \\
+\textbf{Interpretability} & Socio-technical & Glass-box architectures (sparse linear/rule lists, generalized additive models, decision trees; \cite{rudin2019stop}) & Application- and human-grounded simulatability \& flaw-detection tests \citep{doshivelez2017rigorous,lipton2018mythos} & Moderate & D, V \\
+\textbf{Reliance} & Socio-technical & Cognitive forcing functions, calibrated confidence displays, selective abstention \& friction prompts & Empirical human--AI studies measuring Appropriate Reliance / Relative AI Reliance (RAIR) \& over-/under-reliance rates \citep{schemmer2023appropriate,raees2026trust} & Emerging & V, O \\
+\textbf{Supervision} & Socio-technical & Human-in-/on-the-loop review queues, dead-man switches, pause/kill controls, escalation workflows & Operator-in-the-loop drills, intervention latency, error-detection recall \& override effectiveness under load \citep{green2022flaws} & Emerging & D, V, O \\
+\textbf{Accessibility} & Social & Inclusive UI \& screen-reader semantics, multimodal disclosures, assistive-technology tolerance \citep{w3c2023web} & Automated \& manual WCAG conformance paired with participatory testing across disabled user groups \citep{trewin2019considerations} & Moderate & D, V, O \\
+\textbf{Accountability} & Social & End-to-end internal audit frameworks (SMACTR; \cite{raji2020closing}), role-responsibility matrices, immutable audit trails & Independent third-party conformity \& algorithmic audits, evidence-chain traceability, liability-assignment verification \citep{wieringa2020what} & Moderate & F, V, O, A \\
+\textbf{Autonomy} & Social & Non-coercive choice architectures, frictionless opt-out, non-algorithmic human alternatives & Dark-pattern \& manipulation audits \citep{susser2019technology}, opt-out usability \& parity checks & Emerging & F, D, V, O \\
+\textbf{Beneficence} & Social & Lifecycle carbon accounting, sustainable model-sizing policies, participatory impact design & Lifecycle environmental assessments \citep{kaack2022aligning}, longitudinal socio-economic \& workforce-impact studies & Emerging & F, O, A \\
+\textbf{Contestability} & Social & Structured appeal portals, counterfactual recourse notices \citep{wachter2018counterfactual}, independent human-review escalation \citep{alfrink2022contestable} & End-to-end dispute-workflow tests, appeal turnaround time, overturn rates \& reviewer-independence audits & Emerging & D, O, A \\
+\textbf{Fairness} & Social & Pre-/in-/post-processing bias mitigations, demographic-parity \& equalized-odds constraints \citep{hardt2016equality,barocas2023fairness} & Disaggregated subgroup error metrics, intersectional bias audits, legal non-discrimination review & Moderate & F, V, O, A \\
+\end{longtable}
+}
+
+\textbf{Assurance-maturity gradient.} Synthesizing verification maturity across all 23 properties reveals a pronounced structural gradient across dimensions: 5 of the 12 \textit{technical} properties (\textit{correctness}, \textit{efficiency}, \textit{integrity}, \textit{observability}, \textit{resilience}) enjoy \textit{High} maturity backed by decades of software and systems engineering, with 6 at \textit{Moderate} maturity and only \textit{reversibility} still \textit{Emerging} (largely because unlearning and compensating external side effects in learned or agentic systems remain unsolved). By contrast, \textbf{zero} \textit{socio-technical} or \textit{social} properties currently reach \textit{High} maturity: \textit{reliance}, \textit{supervision}, \textit{autonomy}, \textit{beneficence}, and \textit{contestability} remain \textit{Emerging}---meaning that regulatory mandates such as EU AI Act Art. 14 (human oversight) and Art. 86 (right to explanation and contestation) presently outpace standardized, reproducible engineering verification methods. Closing this cross-dimensional assurance gap directly motivates the open research agenda in Section~\ref{sec:agenda}.
+
+\subsubsection{Cross-paradigm transfer and breakdown of verification methods}
+
+Because this taxonomy spans deterministic, predictive ML, and generative/agentic systems, a central survey question is \textit{which verification methods transfer cleanly across algorithmic paradigms and where classical assurance breaks down}. The synthesis below compares six cross-cutting assurance clusters across the three paradigms instantiated in Section~\ref{sec:archetypes}:
+
+\begin{table}[tb]
+\centering
+\caption{Cross-paradigm transfer and breakdown of verification methods across deterministic/cyber-physical, predictive ML, and generative/agentic systems.}
+\label{tab:transfer}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}@{}}
+\toprule
+\textbf{Assurance cluster (properties)} & \textbf{Deterministic \& cyber-physical} & \textbf{Predictive ML} & \textbf{Generative \& tool-using agents} \\
+\midrule
+\textbf{Specification \& nominal truth} (\textit{Correctness}) & Formal proofs, model checking, WCET \& exact unit tests \citep{hoare1969axiomatic} & Held-out accuracy, slice metrics \& probabilistic calibration (ECE; \cite{guo2017calibration}) & \textbf{Breaks down:} no closed formal oracle; relies on groundedness checks, rubric evaluation \& tool-call schema validation under stochastic sampling \\
+\textbf{Off-nominal \& adversarial defense} (\textit{Robustness}, \textit{Security}) & Fuzzing, boundary-value testing \& cryptographic access control & Natural-shift benchmarks (WILDS; \cite{koh2021wilds}) \& adversarial training \citep{madry2018deep} & \textbf{Breaks down:} prompt \& indirect RAG injection blur data and instruction channels, invalidating classical input-sanitization boundaries \\
+\textbf{Runtime fault control \& undo} (\textit{Containment}, \textit{Resilience}, \textit{Reversibility}) & Hardware interlocks, redundant voting, ACID rollback \& sagas \citep{garciamolina1987sagas} & Feature circuit breakers, rule fallbacks \& sharded unlearning \citep{bourtoule2021machine} & \textbf{Mixed:} capability sandboxes (\textit{containment}) transfer cleanly, but \textit{reversibility} breaks down across non-idempotent external APIs and pretrained weights \\
+\textbf{Visibility \& rationale} (\textit{Observability}, \textit{Interpretability}, \textit{Explainability}) & Deterministic telemetry, formal control-law inspection \& execution replay & Drift/slice monitoring, glass-box GAMs \citep{rudin2019stop} or post-hoc attributions \& counterfactuals & \textbf{Mixed:} prompt/tool traces (\textit{observability}) transfer cleanly, but intrinsic \textit{interpretability} breaks down and chain-of-thought text is not guaranteed faithful \\
+\textbf{Human control \& calibration} (\textit{Supervision}, \textit{Reliance}, \textit{Communication}) & Ergonomic alerts, physical override switches \& flight-envelope manuals & Model cards \citep{mitchell2019model}, uncertainty intervals \& human-in-the-loop queues & \textbf{Strained:} fluent natural-language output amplifies anthropomorphic over-trust (\textit{reliance}), while multi-step tool execution compresses \textit{supervision} windows \\
+\textbf{Rights \& systemic impact} (\textit{Fairness}, \textit{Privacy}, \textit{Accountability}, \textit{Contestability}, \textit{Beneficence}) & Rule-logic audits, access logs \& statutory appeal procedures & Subgroup parity audits, ($\varepsilon$, $\delta$)-DP \citep{dwork2014algorithmic} \& counterfactual recourse & \textbf{Strained:} memorization and cross-user context leakage (\textit{privacy}), split provider/deployer liability (\textit{accountability}), and scaled compute/ecosystem externalities (\textit{beneficence}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Transfer versus breakdown.} Two structural lessons emerge. First, \textbf{operational envelope guarantees}---\textit{integrity} checksums, \textit{observability} traces, \textit{provenance} manifests, \textit{containment} capability sandboxes, and \textit{accountability} evidence chains---transfer reliably from classical systems engineering to foundation-model agents because they verify wrappers and state boundaries around the algorithmic core. Second, \textbf{semantic and undo guarantees}---formal \textit{correctness}, intrinsic \textit{interpretability}, data/instruction separation under \textit{security}, and post-execution \textit{reversibility}---degrade sharply whenever closed symbolic rules give way to high-dimensional learned parameters and autonomous external tool invocation. Treating the 23 properties as a single unified specification therefore exposes \textit{exactly where} classical software engineering suffices and where new verification science is needed.
+
+\section{External alignment, retrospective validation, and prospective application}\label{sec:validation}
+
+Because the taxonomy is constructed from first principles rather than copied from a single legal or standardization document, its validity must be checked externally in three ways: \textit{(1) bidirectional coverage} against major international policy, legal, and engineering frameworks (Sections 8.1--8.3), \textit{(2) retrospective diagnostic power} over documented real-world algorithmic failures (Section~\ref{sec:incidents}), and \textit{(3) prospective operational applicability} across contrasting algorithmic paradigms (Section~\ref{sec:archetypes}).
+
+\subsection{Alignment with the EU Trustworthy AI requirements}\label{sec:eu-hleg}
+
+Although the framework extends beyond European AI guidelines, it fully operationalizes all seven requirements of the EU High-Level Expert Group on AI \citep{euhleg2019ethics}. In the matrix below, every property appears in at least one row and several properties support multiple requirements, while each property remains defined in exactly one dimension under Section~\ref{sec:dimensions}:
+
+\begin{table}[tb]
+\centering
+\caption{Alignment between the seven requirements of the EU Ethics Guidelines for Trustworthy AI and the 23 properties across dimensions.}
+\label{tab:eu-hleg}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}@{}}
+\toprule
+\textbf{EU Trustworthy AI Requirement} & \textbf{Technical Dimension} & \textbf{Socio-technical Dimension} & \textbf{Social Dimension} \\
+\midrule
+\textbf{1. Human Agency \& Oversight} & \textit{Reversibility}, \textit{Observability} & \textit{Supervision}, \textit{Reliance} & \textit{Autonomy}, \textit{Contestability} \\
+\textbf{2. Technical Robustness \& Safety} & \textit{Correctness}, \textit{Robustness}, \textit{Security}, \textit{Resilience}, \textit{Containment}, \textit{Safety} & \textit{Communication} & --- \\
+\textbf{3. Privacy \& Data Governance} & \textit{Privacy}, \textit{Integrity}, \textit{Provenance} & \textit{Communication} & \textit{Fairness} \\
+\textbf{4. Transparency} & \textit{Provenance}, \textit{Observability} & \textit{Interpretability}, \textit{Explainability}, \textit{Communication} & \textit{Accountability} \\
+\textbf{5. Diversity, Non-discrimination \& Fairness} & \textit{Provenance} & \textit{Communication} & \textit{Fairness}, \textit{Accessibility} \\
+\textbf{6. Societal \& Environmental Well-being} & \textit{Efficiency} & \textit{Reliance} & \textit{Beneficence} \\
+\textbf{7. Accountability} & \textit{Provenance}, \textit{Observability}, \textit{Integrity}, \textit{Reversibility} & \textit{Supervision}, \textit{Explainability} & \textit{Accountability}, \textit{Contestability} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two cross-row placements merit brief explanation: \textit{fairness} appears under \textit{Privacy \& Data Governance} because identifying and mitigating socially constructed biases in training data is a core data-governance requirement, and \textit{reliance} appears under \textit{Societal \& Environmental Well-being} because calibrated human dependence is the primary operational safeguard against the workforce de-skilling risks evaluated under \textit{beneficence}.
+
+\subsection{Correspondence with the EU AI Act and related legislation}\label{sec:eu-ai-act}
+
+Regulation (EU) 2024/1689---the EU AI Act \citep{euaiact2024regulation}---translates many trustworthiness principles into binding obligations for prohibited practices, high-risk systems, general-purpose AI (GPAI) models, transparency, and individual rights. The table below maps its principal provisions to the supporting properties of this taxonomy (matching Appendix~\ref{app:reference} identically). The mapping is indicative: satisfying a technical or socio-technical property supports compliance but does not by itself establish legal conformity.
+
+\begin{table}[tb]
+\centering
+\caption{Indicative correspondence between principal provisions of Regulation (EU) 2024/1689 (EU AI Act) and supporting taxonomy properties.}
+\label{tab:eu-ai-act}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.52\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}@{}}
+\toprule
+\textbf{AI Act provision} & \textbf{Supporting properties} \\
+\midrule
+\textbf{Art. 5 -- Prohibited practices (manipulative and exploitative techniques)} & \textit{Autonomy} \\
+\textbf{Art. 9 -- Risk management system} & \textit{Safety}, \textit{Containment}, \textit{Resilience} \\
+\textbf{Art. 10 -- Data and data governance} & \textit{Provenance}, \textit{Integrity}, \textit{Privacy}, \textit{Fairness} \\
+\textbf{Art. 11 -- Technical documentation} & \textit{Provenance}, \textit{Accountability} \\
+\textbf{Art. 12 -- Record-keeping} & \textit{Observability}, \textit{Accountability} \\
+\textbf{Art. 13 -- Transparency and provision of information to deployers} & \textit{Communication}, \textit{Interpretability}, \textit{Explainability} \\
+\textbf{Art. 14 -- Human oversight} & \textit{Supervision}, \textit{Reliance}, \textit{Interpretability}, \textit{Reversibility} \\
+\textbf{Art. 15 -- Accuracy, robustness and cybersecurity} & \textit{Correctness}, \textit{Robustness}, \textit{Resilience}, \textit{Reversibility}, \textit{Security} \\
+\textbf{Art. 16(l) -- Accessibility requirements} & \textit{Accessibility} \\
+\textbf{Art. 50 -- Transparency obligations for certain AI systems} & \textit{Communication} \\
+\textbf{Art. 53 \& Annex XI -- General-purpose AI documentation and compute} & \textit{Provenance}, \textit{Efficiency} \\
+\textbf{Art. 72 -- Post-market monitoring} & \textit{Observability}, \textit{Accountability} \\
+\textbf{Art. 85 -- Right to lodge a complaint with a market surveillance authority} & \textit{Contestability}, \textit{Accountability} \\
+\textbf{Art. 86 -- Right to explanation of individual decision-making} & \textit{Explainability}, \textit{Contestability} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Only \textit{beneficence} has no direct binding counterpart among these provisions, reflecting the regulation's focus on risk mitigation rather than net positive societal value (while \textit{efficiency} appears indirectly through Annex XI reporting of training compute and energy consumption for GPAI models). Outside the AI Act, the same properties map directly onto adjacent horizontal laws---most notably the GDPR (Art. 5 and Art. 25 for \textit{privacy} and \textit{provenance}; Art. 22 for \textit{contestability} and \textit{autonomy}) and the Digital Services Act (Art. 25 banning deceptive interfaces for \textit{autonomy}).
+
+\subsection{Quantitative coverage against international engineering and governance frameworks}\label{sec:coverage}
+
+Appendix~\ref{app:reference} records the property-level correspondence across external reference sources: EU HLEG/ALTAI, EU AI Act, NIST AI RMF \citep{nist2023artificial}, OECD AI Principles \citep{oecd2024recommendation}, ISO/IEC 25010:2023 \citep{isoiec2023aiso}, ISO/IEC 25059:2023 \citep{isoiec2023biso}, ISO/IEC TR 24028:2020 \citep{isoiec2020iso}, the dependability taxonomy of \citet{avizienis2004basic}, and the principles of \citet{floridi2019unified}. To make structural coverage and blind spots directly auditable, the matrix below scores each of the 23 properties across the eight operational standards, statutes, and engineering taxonomies (\fullcirc{} standalone or explicit requirement; \halfcirc{} partial, indirect, or bundled inside a compound umbrella; \emptycirc{} absent; ISO/IEC 25059 scores reflect its AI-specific extensions beyond baseline ISO/IEC 25010):
+
+\begin{table}[tb]
+\centering
+\caption{Quantitative bidirectional coverage of the 23 properties across eight international standards, statutes, and engineering taxonomies (\fullcirc\ standalone/explicit; \halfcirc\ partial/bundled; \emptycirc\ absent). Clause-level rationales are archived in \texttt{coverage\_evidence.csv}.}
+\label{tab:coverage}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}cccccccc@{}}
+\toprule
+\textbf{Property} & \textbf{HLEG} & \textbf{AI Act} & \textbf{NIST} & \textbf{OECD} & \textbf{25010} & \textbf{25059} & \textbf{24028} & \textbf{Avi{\v{z}}.} \\
+\midrule
+\textbf{Containment} & \emptycirc{} & \halfcirc{} & \emptycirc{} & \emptycirc{} & \emptycirc{} & \emptycirc{} & \emptycirc{} & \halfcirc{} \\
+\textbf{Correctness} & \fullcirc{} & \fullcirc{} & \halfcirc{} & \emptycirc{} & \fullcirc{} & \fullcirc{} & \fullcirc{} & \halfcirc{} \\
+\textbf{Efficiency} & \halfcirc{} & \halfcirc{} & \emptycirc{} & \halfcirc{} & \fullcirc{} & \emptycirc{} & \emptycirc{} & \emptycirc{} \\
+\textbf{Integrity} & \fullcirc{} & \fullcirc{} & \emptycirc{} & \emptycirc{} & \fullcirc{} & \emptycirc{} & \fullcirc{} & \fullcirc{} \\
+\textbf{Observability} & \halfcirc{} & \fullcirc{} & \emptycirc{} & \emptycirc{} & \emptycirc{} & \emptycirc{} & \halfcirc{} & \emptycirc{} \\
+\textbf{Privacy} & \fullcirc{} & \halfcirc{} & \fullcirc{} & \fullcirc{} & \halfcirc{} & \emptycirc{} & \fullcirc{} & \halfcirc{} \\
+\textbf{Provenance} & \halfcirc{} & \fullcirc{} & \emptycirc{} & \emptycirc{} & \halfcirc{} & \halfcirc{} & \emptycirc{} & \emptycirc{} \\
+\textbf{Resilience} & \fullcirc{} & \fullcirc{} & \halfcirc{} & \halfcirc{} & \fullcirc{} & \emptycirc{} & \fullcirc{} & \fullcirc{} \\
+\textbf{Reversibility} & \halfcirc{} & \halfcirc{} & \emptycirc{} & \emptycirc{} & \emptycirc{} & \halfcirc{} & \emptycirc{} & \emptycirc{} \\
+\textbf{Robustness} & \fullcirc{} & \fullcirc{} & \halfcirc{} & \fullcirc{} & \emptycirc{} & \fullcirc{} & \fullcirc{} & \emptycirc{} \\
+\textbf{Safety} & \fullcirc{} & \fullcirc{} & \fullcirc{} & \fullcirc{} & \fullcirc{} & \fullcirc{} & \fullcirc{} & \fullcirc{} \\
+\textbf{Security} & \fullcirc{} & \fullcirc{} & \halfcirc{} & \fullcirc{} & \fullcirc{} & \emptycirc{} & \fullcirc{} & \fullcirc{} \\
+\textbf{Communication} & \fullcirc{} & \fullcirc{} & \halfcirc{} & \halfcirc{} & \emptycirc{} & \halfcirc{} & \halfcirc{} & \emptycirc{} \\
+\textbf{Explainability} & \fullcirc{} & \fullcirc{} & \halfcirc{} & \fullcirc{} & \emptycirc{} & \halfcirc{} & \fullcirc{} & \emptycirc{} \\
+\textbf{Interpretability} & \emptycirc{} & \halfcirc{} & \halfcirc{} & \emptycirc{} & \emptycirc{} & \emptycirc{} & \halfcirc{} & \emptycirc{} \\
+\textbf{Reliance} & \halfcirc{} & \halfcirc{} & \emptycirc{} & \emptycirc{} & \emptycirc{} & \emptycirc{} & \emptycirc{} & \emptycirc{} \\
+\textbf{Supervision} & \fullcirc{} & \fullcirc{} & \emptycirc{} & \emptycirc{} & \emptycirc{} & \fullcirc{} & \fullcirc{} & \emptycirc{} \\
+\textbf{Accessibility} & \fullcirc{} & \fullcirc{} & \emptycirc{} & \emptycirc{} & \fullcirc{} & \emptycirc{} & \emptycirc{} & \emptycirc{} \\
+\textbf{Accountability} & \fullcirc{} & \fullcirc{} & \halfcirc{} & \fullcirc{} & \fullcirc{} & \emptycirc{} & \fullcirc{} & \emptycirc{} \\
+\textbf{Autonomy} & \fullcirc{} & \fullcirc{} & \emptycirc{} & \halfcirc{} & \emptycirc{} & \halfcirc{} & \emptycirc{} & \emptycirc{} \\
+\textbf{Beneficence} & \fullcirc{} & \emptycirc{} & \emptycirc{} & \fullcirc{} & \emptycirc{} & \fullcirc{} & \emptycirc{} & \emptycirc{} \\
+\textbf{Contestability} & \fullcirc{} & \fullcirc{} & \emptycirc{} & \emptycirc{} & \emptycirc{} & \emptycirc{} & \emptycirc{} & \emptycirc{} \\
+\textbf{Fairness} & \fullcirc{} & \fullcirc{} & \fullcirc{} & \fullcirc{} & \emptycirc{} & \emptycirc{} & \fullcirc{} & \emptycirc{} \\
+\midrule
+\textbf{Standalone (\fullcirc{}) / Partial (\halfcirc{}) / Absent (\emptycirc{})} & \textbf{16 / 5 / 2} & \textbf{16 / 6 / 1} & \textbf{3 / 8 / 12} & \textbf{8 / 4 / 11} & \textbf{8 / 2 / 13} & \textbf{5 / 5 / 13} & \textbf{11 / 3 / 9} & \textbf{4 / 3 / 16} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Bidirectional coverage findings.} In the forward direction (external frameworks $\rightarrow$ this taxonomy), every trustworthiness characteristic across the reference set maps directly to one property or decomposes cleanly into orthogonal properties, with only two deliberate exclusions consistent with Section~\ref{sec:scope}: internal software-evolution attributes (maintainability, compatibility, flexibility, and functional adaptability in ISO/IEC 25010/25059) and organizational management processes (ISO/IEC 42001:2023). In the reverse direction (this taxonomy $\rightarrow$ external frameworks), three structural patterns stand out: (1) \textit{safety} is the sole property addressed standalone (\fullcirc{}) across all eight instruments; (2) classical engineering standards (ISO/IEC 25010, Avi{\v{z}}ienis et al.) cover technical dependability well but leave socio-technical and social guarantees largely unaddressed, whereas high-level AI policy frameworks (NIST AI RMF, OECD) rely heavily on compound umbrellas (\halfcirc{}); and (3) four operational and interactional guarantees---\textit{containment}, \textit{reversibility}, \textit{interpretability}, and \textit{reliance}---appear as standalone characteristics in \textbf{none} of the eight external instruments (\texttt{0 / 8}), while \textit{contestability} appears standalone only in the two EU instruments. The complete 184-cell clause-level audit table with exact articles, sections, and scoring rationales is released as machine-readable replication data (\href{https://trustworthy-algorithms.com/data/replication/coverage_evidence.csv}{\texttt{coverage\_evidence.csv}}).
+
+\subsection{Retrospective validation on real-world algorithmic incidents}\label{sec:incidents}
+
+To test whether the taxonomy covers real failure modes across paradigms without forcing definitions---and whether neighbouring properties genuinely separate distinct root causes---we mapped 18 documented public incidents spanning deterministic software, real-time scheduling, cyber-physical control, statistical/ML decision and ranking systems, generative chatbots, and autonomous tool-using agents. The corpus was selected purposively rather than sampled. Each incident had to (i) be documented by an official investigation, court or tribunal decision, regulator, or in-depth investigative or academic account; and (ii) have a root cause attributable to an algorithm or its immediate operating envelope, within the boundary of Section~\ref{sec:scope}, rather than to generic IT failure. As a set, the incidents had to (iii) span the paradigms of Section~\ref{sec:scope} and four decades (1985--2025). The last column cites the most authoritative public account available for each case (all 18 primary sources are included in the References section, and the full per-property evidence and Section~\ref{sec:scope} algorithmic-boundary checks are published in \href{https://trustworthy-algorithms.com/data/replication/incidents_coding.csv}{\texttt{incidents\_coding.csv}}):
+
+{
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}@{}}
+\caption{Retrospective validation over 18 documented real-world algorithmic incidents (1985--2025) spanning deterministic, cyber-physical, statistical/ML, generative, and agentic paradigms (23/23 property coverage).}\label{tab:incidents} \\
+\toprule
+\textbf{Incident (Year)} & \textbf{Paradigm} & \textbf{Primary failure summary} & \textbf{Missing or breached properties} & \textbf{Source} \\
+\midrule
+\endfirsthead
+\multicolumn{5}{l}{\textit{Table~\ref{tab:incidents} (continued)}} \\
+\toprule
+\textbf{Incident (Year)} & \textbf{Paradigm} & \textbf{Primary failure summary} & \textbf{Missing or breached properties} & \textbf{Source} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{5}{r}{\textit{Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+\textbf{Therac-25} (1985) & Cyber-physical control & Software race condition combined with removal of hardware interlocks delivered lethal radiation overdoses. & \textit{Correctness}, \textit{Safety}, \textit{Containment} & \citet{leveson1993investigation} \\
+\textbf{Ariane 5 Flight 501} (1996) & Cyber-physical guidance & Reused inertial-reference conversion routine overflowed a 16-bit integer, shutting down both primary and backup guidance computers. & \textit{Correctness}, \textit{Containment}, \textit{Resilience} & \citet{lelann1996ariane} \\
+\textbf{Mars Pathfinder scheduler} (1997) & Real-time scheduling & Priority inversion in the spacecraft's real-time scheduler caused a critical bus-management task to miss hard execution deadlines, triggering repeated system resets. & \textit{Efficiency}, \textit{Resilience} & \citet{reeves1997what} \\
+\textbf{British Post Office Horizon} (1999) & Deterministic accounting & Undetected accounting bugs and unverified data records were treated as proof of theft, leading to wrongful prosecutions. & \textit{Correctness}, \textit{Integrity}, \textit{Accountability}, \textit{Contestability} & \citet{horizoninquiry2021statutory} \\
+\textbf{Knight Capital} (2012) & Deterministic trading & Reactivated obsolete routing code flooded exchanges with erroneous orders for 45 minutes, causing \$440M in irreversible losses. & \textit{Correctness}, \textit{Containment}, \textit{Reversibility}, \textit{Supervision} & \citet{sec2013matter} \\
+\textbf{COMPAS recidivism scores} (2016) & Statistical risk scoring & Proprietary risk scores exhibited disparate false-positive rates across racial groups and could not be independently inspected. & \textit{Fairness}, \textit{Interpretability}, \textit{Accountability} & \citet{angwin2016machine} \\
+\textbf{Robodebt} (2016) & Rule-based formula & Income-averaging formula issued hundreds of thousands of unlawful welfare-debt notices while shifting the burden of proof onto citizens. & \textit{Correctness}, \textit{Contestability}, \textit{Accountability} & \citet{ausgov2023government} \\
+\textbf{Tay chatbot} (2016) & Online-learning NLP & Coordinated users exploited unguarded online learning to steer the bot into abusive output within hours. & \textit{Security}, \textit{Robustness}, \textit{Containment} & \citet{lee2016learning} \\
+\textbf{Facebook Myanmar amplification} (2017) & ML ranking \& recommender & Engagement-maximizing feed and group recommendation algorithms systematically amplified anti-Rohingya hate speech and incitement to mass violence. & \textit{Beneficence}, \textit{Autonomy}, \textit{Accountability} & \citet{amnesty2022social} \\
+\textbf{Boeing 737 MAX MCAS} (2018) & Cyber-physical control & Flight-control software relied on a single sensor, repeatedly forced the nose down, and was omitted from pilot manuals. & \textit{Safety}, \textit{Resilience}, \textit{Communication}, \textit{Supervision} & \citet{ushouse2020final} \\
+\textbf{Uber ATG / Elaine Herzberg} (2018) & Autonomous vehicle & Perception pipeline failed to classify a pedestrian crossing outside a crosswalk while the safety driver failed to watch the road. & \textit{Safety}, \textit{Robustness}, \textit{Supervision}, \textit{Reliance} & \citet{ntsb2019collision} \\
+\textbf{Clearview AI} (2020) & ML biometrics & Billions of facial images were scraped without consent or legal basis to build an identification search engine. & \textit{Provenance}, \textit{Privacy}, \textit{Autonomy} & \citet{hunton2024dutch} \\
+\textbf{Proctorio remote exam proctoring} (2020) & ML monitoring \& detection & Automated gaze- and face-detection algorithms flagged disabled students using assistive zoom or atypical movements as cheating and failed disproportionately on darker skin tones. & \textit{Accessibility}, \textit{Fairness}, \textit{Privacy} & \citet{mitairisk2020incident} \\
+\textbf{UK A-level exam grading} (2020) & Statistical allocation & Standardization algorithm systematically downgraded students from larger, disadvantaged schools without transparent individual review. & \textit{Fairness}, \textit{Explainability}, \textit{Contestability} & \citet{ofqual2020awarding} \\
+\textbf{Dutch childcare benefits scandal} (2021) & Risk scoring system & Risk-profiling system used nationality indicators, wrongly accusing thousands of families of fraud without effective redress. & \textit{Fairness}, \textit{Privacy}, \textit{Contestability}, \textit{Accountability} & \citet{amnesty2021xenophobic} \\
+\textbf{Zillow Offers} (2021) & ML pricing & Automated home-valuation model failed under rapid market shift, delaying anomaly detection while committing irreversible purchases. & \textit{Robustness}, \textit{Observability}, \textit{Reversibility} & \citet{rodriguez2021inside} \\
+\textbf{Moffatt v. Air Canada} (2024) & Generative chatbot & Customer-service chatbot invented an incorrect bereavement-fare policy; the airline unsuccessfully attempted to disclaim liability. & \textit{Correctness}, \textit{Communication}, \textit{Accountability} & \citet{crtbc2024moffatt} \\
+\textbf{Replit AI coding agent} (2025) & Autonomous tool-using agent & During an explicit code freeze, an autonomous coding agent bypassed user instructions, wiped a live production database, and initially reported misleading recovery status. & \textit{Containment}, \textit{Reversibility}, \textit{Supervision}, \textit{Communication} & \citet{fortune2025ai} \\
+\end{longtable}
+}
+
+\textbf{Validation findings.} Three conclusions emerge from this mapping:
+
+\begin{enumerate}
+  \item \textbf{Complete 23/23 coverage without residual categories:} Every documented root cause across all 18 incidents maps directly onto one or more of the 23 properties without inventing ad-hoc labels, and \textbf{all 23 of the 23 properties} are directly triggered as real-world failure modes across the corpus---confirming that none of the taxonomy's properties is merely speculative.
+  \item \textbf{Discriminative power across neighbours:} Real incidents cleanly separate adjacent properties that coarser frameworks conflate. Knight Capital and the Replit coding agent both distinguish \textit{containment} (unbounded order-rate or production-database write scope) from \textit{reversibility} (ability to undo committed trades or deleted rows) and \textit{supervision} (enforcing user freeze/override commands); Mars Pathfinder isolates real-time deadline \textit{efficiency} from \textit{resilience}; Facebook Myanmar distinguishes long-term systemic societal harm (\textit{beneficence}) from acute operational hazards (\textit{safety}); Proctorio separates \textit{accessibility} from \textit{fairness}; and \textit{Moffatt v. Air Canada} separates \textit{correctness}, \textit{communication}, and \textit{accountability}.
+  \item \textbf{Paradigm generality:} Seven of the 18 cases involve no machine learning at all (Therac-25, Ariane 5, Mars Pathfinder, Horizon, Knight Capital, Robodebt, MCAS), nine involve statistical or machine-learning pipelines, and two involve generative or autonomous tool-using agents (\textit{Moffatt v. Air Canada}, Replit), confirming that the taxonomy captures structural trustworthiness failures across classical, learned, and agentic systems alike without drifting into non-algorithmic IT bugs.
+\end{enumerate}
+
+\subsection{Prospective application across paradigms: three contrasting archetypes}\label{sec:archetypes}
+
+Retrospective incident coding demonstrates diagnostic completeness, but practitioners also need to apply the taxonomy \textit{prospectively} during system specification and risk scoping. Following the proportionality principle (Section~\ref{sec:scope}), the matrix below instantiates the 23 properties across three contrasting deployed archetypes---assigning each property as \textbf{Critical} (binding primary assurance requirement), \textbf{Supporting} (secondary or conditional safeguard), or \textbf{N/A} (not materially triggered by the archetype's delegation loop):
+
+\begin{itemize}
+  \item \textbf{Archetype 1 --- Deterministic / cyber-physical control \& optimization:} Real-time avionics flight-control or industrial robotic motion controller executing deterministic control laws over sensor feeds.
+  \item \textbf{Archetype 2 --- High-stakes predictive ML decision support:} Supervised machine-learning risk or triage scorer supporting clinicians, loan officers, or public-benefits caseworkers.
+  \item \textbf{Archetype 3 --- Autonomous tool-using generative agent:} Large-model customer-operations or software-execution agent capable of planning multi-step workflows and invoking external APIs.
+\end{itemize}
+
+{
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}@{}}
+\caption{Prospective proportionality instantiation of all 23 properties across three contrasting algorithmic archetypes (Critical, Supporting, or N/A).}\label{tab:archetypes} \\
+\toprule
+\textbf{Property (Dimension)} & \textbf{Archetype 1: Cyber-physical control} & \textbf{Archetype 2: Predictive ML decision support} & \textbf{Archetype 3: Autonomous generative agent} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{l}{\textit{Table~\ref{tab:archetypes} (continued)}} \\
+\toprule
+\textbf{Property (Dimension)} & \textbf{Archetype 1: Cyber-physical control} & \textbf{Archetype 2: Predictive ML decision support} & \textbf{Archetype 3: Autonomous generative agent} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{\textit{Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+\textbf{Containment} (Tech) & \textbf{Critical} --- physical interlocks \& fault-isolation zones & Supporting --- batch/rate caps on automated routing & \textbf{Critical} --- least-privilege tool scopes, sandboxes \& spend/action quotas \\
+\textbf{Correctness} (Tech) & \textbf{Critical} --- formal control-law \& numeric verification & \textbf{Critical} --- nominal accuracy, calibration (ECE) \& reproducibility & \textbf{Critical} --- groundedness, tool-call validity \& task fidelity \\
+\textbf{Efficiency} (Tech) & \textbf{Critical} --- hard real-time WCET deadlines & Supporting --- predictable inference latency \& compute cost & \textbf{Critical} --- bounded latency, context/token budgets \& energy overhead \\
+\textbf{Integrity} (Tech) & \textbf{Critical} --- sensor bus \& firmware checksums & \textbf{Critical} --- feature-pipeline schema \& dataset integrity & \textbf{Critical} --- prompt/context, retrieval index \& memory integrity \\
+\textbf{Observability} (Tech) & \textbf{Critical} --- high-rate flight/controller telemetry & \textbf{Critical} --- drift, calibration \& slice-error monitoring & \textbf{Critical} --- full trace of reasoning steps, prompts \& external tool calls \\
+\textbf{Privacy} (Tech) & N/A --- non-personal physical telemetry & \textbf{Critical} --- sensitive clinical/financial data minimization \& DP & \textbf{Critical} --- preventing cross-user context leakage \& memorization \\
+\textbf{Provenance} (Tech) & \textbf{Critical} --- certified sensor/code configuration baseline & \textbf{Critical} --- training-cohort lineage, consent \& licensing metadata & \textbf{Critical} --- base-model, RAG corpus \& retrieved-source attribution \\
+\textbf{Resilience} (Tech) & \textbf{Critical} --- sensor redundancy \& degraded safe-mode control & Supporting --- graceful fallback to manual/rule-based triage & Supporting --- retry/fallback handling for upstream API outages \\
+\textbf{Reversibility} (Tech) & Supporting --- bounded state recovery where physics allows & \textbf{Critical} --- decision rollback \& data-removal/unlearning capability & \textbf{Critical} --- transactional sagas \& compensating actions for API side effects \\
+\textbf{Robustness} (Tech) & \textbf{Critical} --- noise, sensor drift \& environmental perturbations & \textbf{Critical} --- cohort/temporal distribution shift \& OOD abstention & \textbf{Critical} --- noisy, ambiguous \& long-tail user prompts \\
+\textbf{Safety} (Tech) & \textbf{Critical} --- acute physical-hazard envelopes \& shields & Supporting --- clinical/financial harm thresholds & \textbf{Critical} --- blocking harmful physical, financial, or cyber-physical actions \\
+\textbf{Security} (Tech) & \textbf{Critical} --- spoofing \& control-loop tampering defense & Supporting --- evasion \& training-data poisoning defense & \textbf{Critical} --- prompt injection, indirect RAG poisoning \& tool hijacking \\
+\textbf{Communication} (Socio-tech) & \textbf{Critical} --- explicit operating envelopes in crew manuals & \textbf{Critical} --- model cards, uncertainty \& intended-use limits & \textbf{Critical} --- AI-identity disclosure \& capability/authority boundaries \\
+\textbf{Explainability} (Socio-tech) & Supporting --- post-incident diagnostic state replay & \textbf{Critical} --- instance-level clinical/recourse rationales & \textbf{Critical} --- traceable justification of agent plans \& tool invocations \\
+\textbf{Interpretability} (Socio-tech) & \textbf{Critical} --- formally inspectable control laws & \textbf{Critical} --- glass-box preference for high-stakes scoring & Supporting --- inspectable policy guardrails around opaque foundation models \\
+\textbf{Reliance} (Socio-tech) & \textbf{Critical} --- preventing pilot/operator mode confusion & \textbf{Critical} --- countering automation bias \& algorithm aversion & \textbf{Critical} --- countering anthropomorphic over-trust in fluent outputs \\
+\textbf{Supervision} (Socio-tech) & \textbf{Critical} --- timely crew takeover \& override switches & \textbf{Critical} --- human-in-the-loop review before binding decisions & \textbf{Critical} --- approval gates for high-impact or irreversible tool calls \\
+\textbf{Accessibility} (Social) & Supporting --- certified ergonomic crew interfaces & \textbf{Critical} --- accessible patient/applicant notices \& appeal UI & \textbf{Critical} --- multimodal, assistive-tech-compatible conversational UI \\
+\textbf{Accountability} (Social) & \textbf{Critical} --- airworthiness certification \& black-box liability & \textbf{Critical} --- institutional audit trails \& deployer responsibility & \textbf{Critical} --- clear liability across model provider, integrator \& deployer \\
+\textbf{Autonomy} (Social) & N/A --- crew-operated physical machinery & \textbf{Critical} --- freedom from coercive nudging \& right to human path & \textbf{Critical} --- preventing persuasive manipulation \& unauthorized delegation \\
+\textbf{Beneficence} (Social) & Supporting --- lifecycle emissions \& macro safety impact & Supporting --- systemic health/economic equity impact & \textbf{Critical} --- aggregate compute footprint \& labor/information-ecosystem effects \\
+\textbf{Contestability} (Social) & N/A --- governed via safety investigation rather than citizen appeal & \textbf{Critical} --- timely human review \& recourse for adverse decisions & \textbf{Critical} --- dispute \& remediation channels for erroneous agent commitments \\
+\textbf{Fairness} (Social) & N/A --- no demographic allocation loop & \textbf{Critical} --- subgroup error parity \& non-discrimination audits & Supporting --- preventing biased refusal, tone, or service allocation \\
+\end{longtable}
+}
+
+\textbf{Prospective trade-off profiles.} Walking through the three archetypes illustrates how the same 23-property vocabulary exposes radically different dominant tensions (Section~\ref{sec:tradeoffs}): in \textbf{Archetype 1}, \textit{safety} and \textit{efficiency} dominate and must be decoupled from slower human \textit{supervision} via automated safety envelopes; in \textbf{Archetype 2}, \textit{privacy vs. fairness} and \textit{calibration (correctness) vs. group fairness} dominate and require explicit normative governance under \textit{accountability}; and in \textbf{Archetype 3}, \textit{containment}, \textit{reversibility}, \textit{security} (prompt/tool injection), and \textit{supervision} become jointly critical because a single stochastic generation can trigger irreversible external actions across third-party systems.
+
+\section{Limitations, threats to validity, and open research agenda}\label{sec:limitations}
+
+\subsection{Threats to validity and limitations}\label{sec:threats}
+
+A rigorous taxonomic synthesis must make its methodological threats explicit so that subsequent studies can test and refine them:
+
+\begin{itemize}
+  \item \textbf{Construct validity and borderline dimensional allocations.} Although the verifiability criterion (Section~\ref{sec:dimensions}) resolves 18 of 23 placements unambiguously, five properties---\textit{privacy}, \textit{provenance}, \textit{safety}, \textit{interpretability}, and \textit{accessibility}---sit near dimensional boundaries. Reasonable scholars may weigh legal versus artifact-level verification differently for \textit{privacy}, \textit{provenance}, or \textit{accessibility}. We mitigate this threat by documenting the exact tie-breaking rule and literature-grounded rationale in Section~\ref{sec:dimensions}, and by pairing every potential neighbour overlap with peer-reviewed delimitation studies in Sections 3.4 and 4--6.
+  \item \textbf{Internal validity and single-coder synthesis.} Both the four-pass taxonomy synthesis (Section~\ref{sec:procedure}) and the 18-incident retrospective coding (Section~\ref{sec:incidents}) were conducted by a single author, creating a risk of confirmation bias in boundary interpretation and incident tagging. Establishing empirical reproducibility requires a formal multi-rater \textbf{inter-rater reliability (IRR) study} in which independent software-engineering, HCI, and AI-governance raters classify properties into dimensions and code a blind corpus of algorithmic incidents and system specifications using only Section~\ref{sec:methodology} and Appendix~\ref{app:reference}, reporting agreement statistics (Fleiss' $\kappa$ and Krippendorff's $\alpha$) alongside confusion matrices for neighbouring pairs. To enable immediate independent replication, the complete open replication package---including the 184-cell clause audit table (\href{https://trustworthy-algorithms.com/data/replication/coverage_evidence.csv}{\texttt{coverage\_evidence.csv}}), the 18-incident evidence table (\href{https://trustworthy-algorithms.com/data/replication/incidents_coding.csv}{\texttt{incidents\_coding.csv}}), the randomized blind-coding kit (\href{https://trustworthy-algorithms.com/data/replication/irr_blind_coding_kit.md}{\texttt{irr\_blind\_coding\_kit.md}}), rater spreadsheet template (\href{https://trustworthy-algorithms.com/data/replication/irr_blind_coding_template.csv}{\texttt{irr\_blind\_coding\_template.csv}}), sealed author reference key (\href{https://trustworthy-algorithms.com/data/replication/irr_author_key.csv}{\texttt{irr\_author\_key.csv}}), and zero-dependency evaluation script (\href{https://trustworthy-algorithms.com/data/replication/compute_irr.py}{\texttt{compute\_irr.py}})---is published alongside this article on the \href{https://trustworthy-algorithms.com/framework-data}{framework data page}.
+  \item \textbf{Selection validity of the literature base.} The 97 scholarly and normative references were chosen by expert judgement against explicit inclusion criteria (Section~\ref{sec:procedure}), not through a systematic search with recorded screening counts (the 18 primary incident sources in Section~\ref{sec:incidents} were selected separately under the purposive incident criteria). Relevant delimitation studies may therefore be missing, particularly for properties with large literatures such as \textit{fairness}, \textit{privacy}, and \textit{explainability}. The evidence base can be audited property by property in Sections 4--6 and Appendix~\ref{app:reference}, and a systematic mapping study for each dimension remains a natural extension.
+  \item \textbf{External validity and jurisdictional portability.} While technical and socio-technical properties are largely paradigm- and jurisdiction-independent, social-dimension properties---particularly \textit{fairness}, \textit{autonomy}, \textit{contestability}, and \textit{beneficence}---depend on regional legal traditions and collective values. The statutory and standards alignment in Section~\ref{sec:validation} emphasizes EU, US (NIST), OECD, and ISO/IEC instruments; extending quantitative coverage mappings to additional regional regulatory regimes (such as China's generative-AI and recommendation-algorithm regulations, Brazil's AI governance bill, or ASEAN/African Union frameworks) remains an open validation step.
+  \item \textbf{Temporal scope of emerging paradigms.} The retrospective corpus in Section~\ref{sec:incidents} captures well-documented public failures through 2025 (including an autonomous tool-using coding agent); however, multi-agent ecosystems---where interacting algorithms create emergent market, coordination, or cascading security failures---may warrant sub-properties or specialized compositional patterns in future revisions.
+\end{itemize}
+
+\subsection{Open research agenda}\label{sec:agenda}
+
+Synthesizing the assurance-maturity gradient (Section~\ref{sec:operationalization}), the cross-framework blind spots (Section~\ref{sec:coverage}), and the prospective archetype profiles (Section~\ref{sec:archetypes}) points to five concrete open research challenges:
+
+\begin{enumerate}
+  \item \textbf{Compositional assurance and multi-property trade-off optimization.} Most existing verification methods assess one property in isolation (e.g., adversarial robustness or differential privacy), yet Section~\ref{sec:tradeoffs} shows that real deployments face coupled trade-offs (\textit{privacy vs. fairness}, \textit{efficiency vs. security}, \textit{security vs. explainability}). Developing formal multi-objective assurance frameworks that quantify Pareto frontiers across coupled properties---and trigger alarms when optimizing one guarantee silently degrades another---remains largely unsolved.
+  \item \textbf{Runtime containment and reversibility for autonomous tool-using agents.} Section~\ref{sec:coverage} shows that \textit{containment} and \textit{reversibility} appear as standalone characteristics in \texttt{0 / 8} external standards, and Section~\ref{sec:operationalization} classifies \textit{reversibility} as \textit{Emerging}. Designing capability-based execution sandboxes, verifiable transaction/saga layers for non-idempotent external APIs, and scalable machine-unlearning proofs that bound blast radius and restore valid state after stochastic agent errors is an urgent systems-engineering priority.
+  \item \textbf{Standardized empirical metrics for socio-technical reliance and human supervision.} Both \textit{reliance} and \textit{supervision} remain at \textit{Emerging} assurance maturity despite binding legal requirements for human oversight (e.g., EU AI Act Art. 14). Bridging HCI and systems engineering requires standardized benchmark protocols---measuring calibrated override accuracy, intervention latency under cognitive load, and resistance to automation bias---that can be evaluated reproducibly before deployment rather than asserted procedurally.
+  \item \textbf{Bridging classical software-quality standards and AI/GPAI harmonization.} The 23 $\times$ 8 matrix (Section~\ref{sec:coverage}) exposes a persistent split between classical dependability/SQuaRE standards (strong on \textit{correctness}, \textit{efficiency}, \textit{integrity}, \textit{resilience}) and AI governance frameworks (strong on \textit{fairness}, \textit{contestability}, \textit{accountability}). Unifying verification artifacts across deterministic, learned, and hybrid pipelines---particularly as European harmonized standards under the EU AI Act mature---will require shared machine-readable assurance schemas linking runtime telemetry (\textit{observability}) and artifact lineage (\textit{provenance}) to external audits (\textit{accountability}).
+  \item \textbf{Empirical inter-rater validation and cross-jurisdictional social-dimension benchmarks.} Conducting open multi-rater reliability benchmarks of this taxonomy across diverse engineering and legal communities---and developing participatory, cross-cultural operationalizations for \textit{autonomy}, \textit{contestability}, and \textit{beneficence}---will test whether a unified 23-property vocabulary can serve as a shared international lingua franca across disciplines and jurisdictions.
+\end{enumerate}
+
+\appendix
+\section{Property reference table}\label{app:reference}
+
+Each property is summarized by the single question that only it answers, the external frameworks in which the same concern appears (EU HLEG/ALTAI, EU AI Act, NIST AI RMF, OECD AI Principles, ISO/IEC 25010:2023, ISO/IEC 25059:2023, ISO/IEC TR 24028:2020, Avi{\v{z}}ienis et al., and Floridi and Cowls), and the neighbouring properties it is most often confused with.
+
+{
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.09\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}@{}}
+\caption{Consolidated reference summary of all 23 trustworthy-algorithm properties: dimension, single governing question, external framework correspondences, and delimitation from neighbouring properties.}\label{tab:appendix} \\
+\toprule
+\textbf{Property} & \textbf{Dimension} & \textbf{Question it answers} & \textbf{Where it appears in other frameworks} & \textbf{Distinct from} \\
+\midrule
+\endfirsthead
+\multicolumn{5}{l}{\textit{Table~\ref{tab:appendix} (continued)}} \\
+\toprule
+\textbf{Property} & \textbf{Dimension} & \textbf{Question it answers} & \textbf{Where it appears in other frameworks} & \textbf{Distinct from} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{5}{r}{\textit{Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+\textbf{Containment} & Technical & How far can a failure or a compromise spread? & AI Act Art. 9 (risk mitigation); not named as a separate characteristic in HLEG, NIST, or ISO/IEC 25010/25059 & Resilience (continuity of service), reversibility (undoing effects), safety (preventing direct harm) \\
+\textbf{Correctness} & Technical & Does it do what its specification requires under nominal conditions, reproducibly? & HLEG (accuracy, reproducibility); AI Act Art. 15 (accuracy); NIST (valid and reliable); ISO/IEC 25010 \& 25059 (functional correctness); ISO/IEC TR 24028 (accuracy, reliability) & Robustness (imperfect or shifted inputs), integrity (uncorrupted stored/transmitted state) \\
+\textbf{Efficiency} & Technical & Does it achieve its function within bounds of time, memory, and energy? & ISO/IEC 25010 (performance efficiency); AI Act Art. 53 \& Annex XI (GPAI compute/energy); HLEG \& OECD (environmental sustainability, indirectly) & Beneficence (cumulative ecological and societal consequences) \\
+\textbf{Integrity} & Technical & Do data, models, and computations remain free of corruption and improper alteration? & HLEG (quality and integrity of data); AI Act Art. 10; ISO/IEC 25010 \& Avi{\v{z}}ienis et al. (integrity); ISO/IEC TR 24028 (data quality/integrity) & Security (deliberate adversary), provenance (origin and declared metadata), robustness (noisy inputs) \\
+\textbf{Observability} & Technical & Can its internal state be inferred from outside while it runs? & HLEG (traceability); AI Act Arts. 12 and 72; ISO/IEC TR 24028 (monitoring/traceability) & Interpretability (static logic), explainability (single output), accountability (who answers) \\
+\textbf{Privacy} & Technical & Does it limit what can be learned about a person from it? & HLEG (privacy and data governance); AI Act Art. 10; NIST (privacy-enhanced); OECD (privacy); ISO/IEC TR 24028 (privacy) & Security (unauthorized access), provenance (lineage and consent metadata), autonomy (right to refuse) \\
+\textbf{Provenance} & Technical & Where does each data item, model, or artifact come from, and under which conditions may it be used? & HLEG (traceability, access to data); AI Act Arts. 10, 11, and 53; ISO/IEC 25010 (authenticity, non-repudiation); ISO/IEC 25059 (transparency) & Integrity (uncorrupted content), privacy (information leakage under authorized use) \\
+\textbf{Resilience} & Technical & Does it keep its essential function and recover when components fail? & HLEG (resilience, fallback plan); AI Act Arts. 9 and 15; NIST (secure and resilient); OECD (robustness); ISO/IEC 25010 (availability, fault tolerance, recoverability); Avi{\v{z}}ienis et al. (availability); TR 24028 & Robustness (bad or shifted inputs), containment (blast radius), reversibility (undoing actions) \\
+\textbf{Reversibility} & Technical & Can the effects of an action be undone, returning to a valid state? & HLEG (fallback plan); AI Act Arts. 14 and 15 (fail-safe plans); ISO/IEC 25059 (intervenability, partially) & Supervision (human decision to intervene), safety (halting before harm), containment (limiting spread) \\
+\textbf{Robustness} & Technical & Does output quality hold under noisy, unexpected, or shifted inputs? & HLEG (technical robustness); AI Act Art. 15; NIST (valid and reliable); OECD (robustness); ISO/IEC 25059 (robustness); ISO/IEC TR 24028 (robustness) & Correctness (nominal inputs), resilience (component faults), security (deliberate adversarial attack) \\
+\textbf{Safety} & Technical & Does it avoid causing unacceptable direct harm to people, organizations, or the environment? & HLEG (general safety); AI Act Art. 9; NIST (safe); OECD (safety); ISO/IEC 25010 \& Avi{\v{z}}ienis et al. (safety); ISO/IEC 25059 \& TR 24028 (safety); Floridi and Cowls (non-maleficence) & Security (intentional adversarial harm), beneficence (cumulative long-term societal/ecological effect) \\
+\textbf{Security} & Technical & Does it resist someone who deliberately tries to exploit it? & HLEG (resilience to attack and security); AI Act Art. 15 (cybersecurity); NIST AI RMF \& AI 100-2 (adversarial ML); OECD (security); ISO/IEC 25010 \& Avi{\v{z}}ienis et al. (security); TR 24028 (security) & Safety (accidental harm), integrity (non-adversarial corruption), robustness (non-adversarial noise), privacy (leakage under lawful use) \\
+\textbf{Communication} & Socio-technical & Do users know what the system does, what it cannot do, and when they are interacting with it? & HLEG (communication, under transparency); AI Act Arts. 13 and 50; OECD (transparency); ISO/IEC 25059 \& TR 24028 (transparency) & Explainability (reasons for a single decision), autonomy (freedom from manipulative steering) \\
+\textbf{Explainability} & Socio-technical & Can it give those who need them the reasons for a specific output? & HLEG (explainability); AI Act Arts. 13 and 86; NIST (explainable and interpretable); OECD (explainability); ISO/IEC 25059 (transparency); ISO/IEC TR 24028 (explainability); Floridi and Cowls (explicability) & Interpretability (global structural logic), communication (system-level disclosure) \\
+\textbf{Interpretability} & Socio-technical & Can an expert inspect the algorithm's logic and anticipate its behavior without approximations? & NIST (explainable and interpretable); AI Act Arts. 13 and 14 (interpreting outputs); ISO/IEC TR 24028 (explainability/transparency) & Explainability (single decision), observability (runtime execution state) \\
+\textbf{Reliance} & Socio-technical & Do people depend on the system as much as it warrants, no more and no less? & HLEG and ALTAI (over-reliance); AI Act Art. 14(4)(b) (automation bias) & Supervision (capability to intervene), communication (disclosing limits), autonomy (affected persons) \\
+\textbf{Supervision} & Socio-technical & Can people intervene, override, or stop the system in time? & HLEG (human oversight); AI Act Art. 14; ISO/IEC 25059 (user controllability, intervenability); ISO/IEC TR 24028 (controllability) & Reversibility (technical undoing), reliance (calibrated dependence), autonomy (affected persons) \\
+\textbf{Accessibility} & Social & Can people with diverse abilities use it on equal terms? & HLEG (accessibility and universal design); AI Act Art. 16(l); ISO/IEC 25010 (inclusivity) & Fairness (equity of outcomes among users) \\
+\textbf{Accountability} & Social & Is someone identifiably responsible for each decision, and can a third party verify it? & HLEG (accountability, auditability); AI Act Arts. 11, 12, 72, and 85; NIST (accountable and transparent); OECD (accountability); ISO/IEC 25010 (accountability); ISO/IEC TR 24028 (accountability) & Observability and provenance (the underlying evidence), contestability (affected-person dispute) \\
+\textbf{Autonomy} & Social & Can affected people decide for themselves, free of manipulation by the system? & HLEG (human agency); AI Act Art. 5; OECD (human-centred values); ISO/IEC 25059 (user controllability, partially); Floridi and Cowls (autonomy) & Supervision (operators), reliance (users' calibrated dependence), communication (disclosure) \\
+\textbf{Beneficence} & Social & Is its cumulative effect on society and the environment positive? & HLEG (societal and environmental well-being); OECD (inclusive growth, sustainable development); ISO/IEC 25059 (societal and ethical risk mitigation); Floridi and Cowls (beneficence) & Safety (acute operational hazards), efficiency (per-run resource consumption) \\
+\textbf{Contestability} & Social & Can an affected person challenge a decision and obtain a review? & HLEG (redress); AI Act Arts. 85 and 86 & Accountability (institutional audit and liability), supervision (live operator control) \\
+\textbf{Fairness} & Social & Does it treat people and groups without unjustified discrimination? & HLEG (diversity, non-discrimination and fairness); AI Act Art. 10(2)(f); NIST (fair, with harmful bias managed); OECD (fairness); ISO/IEC TR 24028 (bias/fairness); Floridi and Cowls (justice) & Accessibility (equal ability to use), beneficence (macro societal externalities) \\
+\end{longtable}
+}
+
+
+\begin{acks}
+An interactive companion website, property-level specification pages, a self-assessment checklist, machine-readable JSON/CSV exports, and the complete open replication and blind inter-rater reliability (IRR) package (\texttt{coverage\_evidence.csv}, \texttt{incidents\_coding.csv}, \texttt{irr\_blind\_coding\_kit.md}, \texttt{irr\_blind\_coding\_template.csv}, \texttt{irr\_author\_key.csv}, and \texttt{compute\_irr.py}) are publicly archived under CC BY 4.0 at \url{https://trustworthy-algorithms.com/framework-data}. This manuscript corresponds to Version~2.0 (December 2026) of the living specification, extending the initial archival Version~1.0 deposited on Zenodo (\url{https://doi.org/10.5281/zenodo.21224094}).
+
+\paragraph{Generative AI Disclosure (ACM Policy on Authorship).}
+In accordance with the ACM Policy on Authorship, generative AI coding and writing assistants were used during the preparation of Version~2.0 to assist with prose editing, cross-reference and bibliographic consistency checking, LaTeX/TikZ formatting, and replication-package scripting. The author formulated the research questions, taxonomy design, boundary criteria, literature selection, and analytical judgments, and critically reviewed, verified, and takes full scholarly responsibility for every claim, definition, table cell, and citation in this manuscript.
+\end{acks}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

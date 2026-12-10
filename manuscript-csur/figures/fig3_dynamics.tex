@@ -1,0 +1,97 @@
+% Figure 3: Cross-dimensional system dynamics graph (enabling pathways & structural trade-offs)
+% Designed for ACM Computing Surveys (acmsmall); requires tikz (positioning, arrows.meta)
+\begin{tikzpicture}[
+  font=\sffamily,
+  >=Latex,
+  pnode/.style={
+    draw=#1!85!black,
+    fill=white,
+    line width=0.9pt,
+    rounded corners=3pt,
+    minimum width=2.45cm,
+    minimum height=0.52cm,
+    font=\sffamily\scriptsize\bfseries,
+    text=black!88,
+    align=center
+  },
+  enable/.style={
+    ->,
+    draw=taEnable,
+    line width=0.85pt
+  },
+  tradeoff/.style={
+    <->,
+    draw=taTradeoff,
+    densely dashed,
+    line width=0.9pt
+  }
+]
+
+\definecolor{taTech}{RGB}{13, 148, 136}
+\definecolor{taSocio}{RGB}{180, 83, 9}
+\definecolor{taSocial}{RGB}{109, 40, 217}
+\definecolor{taEnable}{RGB}{13, 148, 136}
+\definecolor{taTradeoff}{RGB}{200, 35, 51}
+
+% Column headers
+\node[font=\sffamily\footnotesize\bfseries, text=taTech!90!black]   at (2.0,  8.65) {Technical Dimension};
+\node[font=\sffamily\footnotesize\bfseries, text=taSocio!90!black]  at (7.3,  8.65) {Socio-technical Dimension};
+\node[font=\sffamily\footnotesize\bfseries, text=taSocial!90!black] at (12.6, 8.65) {Social Dimension};
+
+% Technical column (x = 2.0)
+\node[pnode=taTech] (correctness)   at (2.0, 7.90) {Correctness};
+\node[pnode=taTech] (robustness)    at (2.0, 7.12) {Robustness};
+\node[pnode=taTech] (efficiency)    at (2.0, 6.34) {Efficiency};
+\node[pnode=taTech] (security)      at (2.0, 5.56) {Security};
+\node[pnode=taTech] (privacy)       at (2.0, 4.78) {Privacy};
+\node[pnode=taTech] (observability) at (2.0, 4.00) {Observability};
+\node[pnode=taTech] (provenance)    at (2.0, 3.22) {Provenance};
+\node[pnode=taTech] (safety)        at (2.0, 2.44) {Safety};
+\node[pnode=taTech] (containment)   at (2.0, 1.66) {Containment};
+\node[pnode=taTech] (resilience)    at (2.0, 0.88) {Resilience};
+\node[pnode=taTech] (reversibility) at (2.0, 0.10) {Reversibility};
+
+% Socio-technical column (x = 7.3)
+\node[pnode=taSocio] (communication)    at (7.3, 7.12) {Communication};
+\node[pnode=taSocio] (interpretability) at (7.3, 5.65) {Interpretability};
+\node[pnode=taSocio] (explainability)   at (7.3, 4.20) {Explainability};
+\node[pnode=taSocio] (supervision)      at (7.3, 2.25) {Supervision};
+
+% Social column (x = 12.6)
+\node[pnode=taSocial] (fairness)       at (12.6, 7.00) {Fairness};
+\node[pnode=taSocial] (accountability) at (12.6, 5.10) {Accountability};
+\node[pnode=taSocial] (contestability) at (12.6, 3.20) {Contestability};
+\node[pnode=taSocial] (accessibility)  at (12.6, 1.30) {Accessibility};
+
+% --- Enabling pathways (12 solid teal arrows) ---
+\draw[enable] (observability.east) to[out=0, in=170] (supervision.west);
+\draw[enable] (provenance.east) to[out=5, in=195] (accountability.west);
+\draw[enable] (supervision.east) to[out=15, in=205] (accountability.west);
+\draw[enable] (containment.east) to[out=0, in=185] (supervision.west);
+\draw[enable] (resilience.east) to[out=0, in=198] (supervision.west);
+\draw[enable] (containment.west) to[out=180, in=180, looseness=1.1] (reversibility.west);
+\draw[enable] (correctness.west) to[out=180, in=180, looseness=1.2] (robustness.west);
+\draw[enable] (correctness.east) to[out=0, in=175] (communication.west);
+\draw[enable] (correctness.east) to[out=12, in=148] (contestability.west);
+\draw[enable] (accessibility.west) to[out=175, in=350] (explainability.east);
+\draw[enable] (accessibility.east) to[out=0, in=0, looseness=1.0] (contestability.east);
+\draw[enable] (accessibility.east) to[out=0, in=0, looseness=0.75] (fairness.east);
+
+% --- Structural trade-offs (9 dashed crimson bidirectional edges) ---
+\draw[tradeoff] (privacy.east) to[out=5, in=182] (accountability.west);
+\draw[tradeoff] (privacy.west) to[out=180, in=180, looseness=1.2] (observability.west);
+\draw[tradeoff] (privacy.east) to[out=22, in=195] (fairness.west);
+\draw[tradeoff] (efficiency.west) to[out=180, in=180, looseness=1.2] (security.west);
+\draw[tradeoff] (efficiency.west) to[out=180, in=180, looseness=1.2] (robustness.west);
+\draw[tradeoff] (security.east) to[out=-5, in=175] (explainability.west);
+\draw[tradeoff] (security.east) to[out=0, in=180] (interpretability.west);
+\draw[tradeoff] (safety.east) to[out=0, in=175] (supervision.west);
+\draw[tradeoff] (correctness.east) to[out=20, in=160] (fairness.west);
+
+% Legend at bottom
+\draw[enable] (3.4, -0.78) -- (4.3, -0.78);
+\node[anchor=west, font=\sffamily\scriptsize, text=black!85] at (4.4, -0.78) {Enabling dependency (12 pathways, Section~\ref{sec:dynamics})};
+\draw[tradeoff] (9.1, -0.78) -- (10.0, -0.78);
+\node[anchor=west, font=\sffamily\scriptsize, text=black!85] at (10.1, -0.78) {Structural trade-off (9 pairs, Table~\ref{tab:tradeoffs})};
+
+\end{tikzpicture}
