@@ -858,10 +858,10 @@ def build_main_tex(mdx_text: str, url_to_key: dict[str, str]) -> str:
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit}
 
-% Vector coverage symbols (pdflatex-safe, grayscale-readable)
-\newcommand{\fullcirc}{\tikz[baseline=-0.6ex]\draw[fill=black!85,draw=black!85] (0,0) circle (0.62ex);}
-\newcommand{\halfcirc}{\tikz[baseline=-0.6ex]{\draw[draw=black!85] (0,0) circle (0.62ex);\fill[black!85] (0,0.62ex) arc (90:270:0.62ex) -- cycle;}}
-\newcommand{\emptycirc}{\tikz[baseline=-0.6ex]\draw[draw=black!70] (0,0) circle (0.62ex);}
+% Vector coverage symbols (pdflatex-safe, grayscale-readable, robust for captions)
+\DeclareRobustCommand{\fullcirc}{\tikz[baseline=-0.6ex]\draw[fill=black!85,draw=black!85] (0,0) circle (0.62ex);}
+\DeclareRobustCommand{\halfcirc}{\tikz[baseline=-0.6ex]{\draw[draw=black!85] (0,0) circle (0.62ex);\fill[black!85] (0,0.62ex) arc (90:270:0.62ex) -- cycle;}}
+\DeclareRobustCommand{\emptycirc}{\tikz[baseline=-0.6ex]\draw[draw=black!70] (0,0) circle (0.62ex);}
 
 % Allow slightly looser line breaking in narrow table columns
 \emergencystretch=1.5em
