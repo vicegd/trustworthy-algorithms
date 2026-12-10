@@ -867,7 +867,7 @@ def build_main_tex(mdx_text: str, url_to_key: dict[str, str]) -> str:
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{array}
-\usepackage[section]{placeins}
+\usepackage{placeins}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit}
 
