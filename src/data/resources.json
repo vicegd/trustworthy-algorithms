@@ -55,12 +55,7 @@
         "name": "gVisor",
         "url": "https://github.com/google/gvisor",
         "kind": "Tool",
-        "note": "Application kernel that isolates containers from the host.",
-        "github": {
-          "stars": 20284,
-          "pushed": "2026-12-10",
-          "archived": false
-        }
+        "note": "Application kernel that isolates containers from the host."
       },
       {
         "name": "NIST SP 800-207: Zero Trust Architecture",
@@ -74,23 +69,13 @@
         "name": "Dafny",
         "url": "https://github.com/dafny-lang/dafny",
         "kind": "Tool",
-        "note": "Programming language with a built-in verifier: specifications and proofs of correctness checked as you write the code.",
-        "github": {
-          "stars": 3683,
-          "pushed": "2026-12-10",
-          "archived": false
-        }
+        "note": "Programming language with a built-in verifier: specifications and proofs of correctness checked as you write the code."
       },
       {
         "name": "Hypothesis",
         "url": "https://github.com/HypothesisWorks/hypothesis",
         "kind": "Tool",
-        "note": "Property-based testing for Python: generates inputs that try to break the properties a function should satisfy.",
-        "github": {
-          "stars": 9450,
-          "pushed": "2026-12-10",
-          "archived": false
-        }
+        "note": "Property-based testing for Python: generates inputs that try to break the properties a function should satisfy."
       },
       {
         "name": "TLA+",
@@ -104,12 +89,7 @@
         "name": "CodeCarbon",
         "url": "https://github.com/mlco2/codecarbon",
         "kind": "Tool",
-        "note": "Estimates the energy use and carbon emissions of running code.",
-        "github": {
-          "stars": 1963,
-          "pushed": "2026-12-07",
-          "archived": false
-        }
+        "note": "Estimates the energy use and carbon emissions of running code."
       },
       {
         "name": "Energy and Policy Considerations for Deep Learning in NLP",
@@ -143,23 +123,13 @@
         "name": "Evidently",
         "url": "https://github.com/evidentlyai/evidently",
         "kind": "Tool",
-        "note": "Open-source monitoring of data drift and model quality in production.",
-        "github": {
-          "stars": 8127,
-          "pushed": "2026-09-29",
-          "archived": false
-        }
+        "note": "Open-source monitoring of data drift and model quality in production."
       },
       {
         "name": "Langfuse",
         "url": "https://github.com/langfuse/langfuse",
         "kind": "Tool",
-        "note": "Open-source observability, tracing and evaluation platform for LLM and agent applications, built on OpenTelemetry.",
-        "github": {
-          "stars": 38472,
-          "pushed": "2026-12-10",
-          "archived": false
-        }
+        "note": "Open-source observability, tracing and evaluation platform for LLM and agent applications, built on OpenTelemetry."
       },
       {
         "name": "OpenTelemetry",
@@ -173,23 +143,13 @@
         "name": "differential-privacy",
         "url": "https://github.com/google/differential-privacy",
         "kind": "Tool",
-        "note": "Google's differential privacy libraries.",
-        "github": {
-          "stars": 3384,
-          "pushed": "2026-12-09",
-          "archived": false
-        }
+        "note": "Google's differential privacy libraries."
       },
       {
         "name": "Opacus",
         "url": "https://github.com/pytorch/opacus",
         "kind": "Tool",
-        "note": "Training PyTorch models with differential privacy.",
-        "github": {
-          "stars": 1976,
-          "pushed": "2026-09-24",
-          "archived": false
-        }
+        "note": "Training PyTorch models with differential privacy."
       },
       {
         "name": "OpenDP",
@@ -221,12 +181,7 @@
         "name": "OpenMetadata",
         "url": "https://github.com/open-metadata/OpenMetadata",
         "kind": "Tool",
-        "note": "Open-source metadata platform for data discovery, lineage and governance.",
-        "github": {
-          "stars": 16008,
-          "pushed": "2026-12-10",
-          "archived": false
-        }
+        "note": "Open-source metadata platform for data discovery, lineage and governance."
       },
       {
         "name": "SLSA",
@@ -240,12 +195,7 @@
         "name": "Chaos Monkey",
         "url": "https://github.com/Netflix/chaosmonkey",
         "kind": "Tool",
-        "note": "Randomly terminates instances in production to check that services survive failures.",
-        "github": {
-          "stars": 17310,
-          "pushed": "2025-01-06",
-          "archived": false
-        }
+        "note": "Randomly terminates instances in production to check that services survive failures."
       },
       {
         "name": "Site Reliability Engineering books",
@@ -279,12 +229,7 @@
         "name": "Adversarial Robustness Toolbox",
         "url": "https://github.com/Trusted-AI/adversarial-robustness-toolbox",
         "kind": "Tool",
-        "note": "Attacks, defences and robustness metrics for machine learning models.",
-        "github": {
-          "stars": 6347,
-          "pushed": "2026-12-10",
-          "archived": false
-        }
+        "note": "Attacks, defences and robustness metrics for machine learning models."
       },
       {
         "name": "RobustBench",
@@ -352,34 +297,19 @@
         "name": "Captum",
         "url": "https://github.com/pytorch/captum",
         "kind": "Tool",
-        "note": "Attribution methods for PyTorch models.",
-        "github": {
-          "stars": 5731,
-          "pushed": "2026-12-10",
-          "archived": false
-        }
+        "note": "Attribution methods for PyTorch models."
       },
       {
         "name": "LIME",
         "url": "https://github.com/marcotcr/lime",
         "kind": "Tool",
-        "note": "Local surrogate models that explain individual predictions of any classifier.",
-        "github": {
-          "stars": 12181,
-          "pushed": "2024-07-25",
-          "archived": false
-        }
+        "note": "Local surrogate models that explain individual predictions of any classifier."
       },
       {
         "name": "SHAP",
         "url": "https://github.com/shap/shap",
         "kind": "Tool",
-        "note": "Explanations of individual predictions based on Shapley values.",
-        "github": {
-          "stars": 25920,
-          "pushed": "2026-12-07",
-          "archived": false
-        }
+        "note": "Explanations of individual predictions based on Shapley values."
       }
     ],
     "interpretability": [
@@ -393,12 +323,7 @@
         "name": "InterpretML",
         "url": "https://github.com/interpretml/interpret",
         "kind": "Tool",
-        "note": "Glass-box models (such as Explainable Boosting Machines) that can be read directly.",
-        "github": {
-          "stars": 7005,
-          "pushed": "2026-12-07",
-          "archived": false
-        }
+        "note": "Glass-box models (such as Explainable Boosting Machines) that can be read directly."
       },
       {
         "name": "Stop explaining black box machine learning models for high stakes decisions",
@@ -440,12 +365,7 @@
         "name": "axe-core",
         "url": "https://github.com/dequelabs/axe-core",
         "kind": "Tool",
-        "note": "Automated accessibility testing engine for websites.",
-        "github": {
-          "stars": 8004,
-          "pushed": "2026-12-10",
-          "archived": false
-        }
+        "note": "Automated accessibility testing engine for websites."
       },
       {
         "name": "Web Content Accessibility Guidelines (WCAG) 2.2",
@@ -515,23 +435,13 @@
         "name": "AI Fairness 360",
         "url": "https://github.com/Trusted-AI/AIF360",
         "kind": "Tool",
-        "note": "Metrics and bias mitigation algorithms across the ML pipeline.",
-        "github": {
-          "stars": 2891,
-          "pushed": "2026-06-15",
-          "archived": false
-        }
+        "note": "Metrics and bias mitigation algorithms across the ML pipeline."
       },
       {
         "name": "Fairlearn",
         "url": "https://github.com/fairlearn/fairlearn",
         "kind": "Tool",
-        "note": "Assessment and mitigation of unfairness in machine learning models.",
-        "github": {
-          "stars": 2317,
-          "pushed": "2026-12-09",
-          "archived": false
-        }
+        "note": "Assessment and mitigation of unfairness in machine learning models."
       },
       {
         "name": "Fairness and Machine Learning",
@@ -543,12 +453,7 @@
         "name": "Responsible AI Toolbox",
         "url": "https://github.com/microsoft/responsible-ai-toolbox",
         "kind": "Tool",
-        "note": "Open-source suite of libraries and interfaces for error analysis, fairness, interpretability and counterfactual assessment in ML models.",
-        "github": {
-          "stars": 1867,
-          "pushed": "2026-12-10",
-          "archived": false
-        }
+        "note": "Open-source suite of libraries and interfaces for error analysis, fairness, interpretability and counterfactual assessment in ML models."
       }
     ]
   },
