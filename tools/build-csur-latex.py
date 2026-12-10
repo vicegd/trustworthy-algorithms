@@ -204,14 +204,14 @@ def parse_references(mdx_text: str) -> tuple[list[dict], dict[str, str]]:
         title = ""
 
         # Case 1: Conference paper ("... In *Proceedings/Booktitle*...")
-        m_in = re.match(r"^(.+?)\.\s+In\s+\*([^*]+)\*(.*)$", rest)
+        m_in = re.match(r"^(.+?)\.\s+In\s+\*((?:\\\*|[^*])+)\*(.*)$", rest)
         if m_in:
             entry_type = "inproceedings"
             title = m_in.group(1).strip()
-            booktitle = m_in.group(2).strip()
+            booktitle = m_in.group(2).strip().replace(r"\*", "*")
             tail = m_in.group(3).strip().lstrip(",").strip()
             fields["title"] = protect_title_acronyms(to_latex_accents(title.replace(r"\*", "*")))
-            fields["booktitle"] = to_latex_accents(booktitle.replace(r"\*", "*").replace("&", r"\&"))
+            fields["booktitle"] = to_latex_accents(booktitle.replace("&", r"\&"))
 
             # Extract pp.X-Y
             m_pp = re.search(r"pp\.?\s*([0-9A-Za-z:]+(?:[–-][0-9A-Za-z:]+)?)", tail)
