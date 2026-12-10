@@ -167,7 +167,7 @@ def parse_references(mdx_text: str) -> tuple[list[dict], dict[str, str]]:
     """Parse all 115 references from ## References into structured BibTeX dicts and url->key map."""
     refs_block = mdx_text.split("## References\n\n", 1)[1].split("\n\n## How to cite", 1)[0].strip()
     raw_entries = [r.strip() for r in refs_block.split("\n\n") if r.strip()]
-    assert len(raw_entries) == 115, f"Expected 115 references, found {len(raw_entries)}"
+    assert len(raw_entries) >= 115, f"Expected at least 115 references, found {len(raw_entries)}"
 
     used_keys: set[str] = set()
     entries: list[dict] = []
@@ -327,6 +327,11 @@ def parse_references(mdx_text: str) -> tuple[list[dict], dict[str, str]]:
         else:
             fields["url"] = url
 
+        # ACM-Reference-Format ignores 'editor' on @misc entries, producing broken
+        # authorless citations ("mor"). Promote editor -> author for @misc records.
+        if entry_type == "misc" and "editor" in fields and "author" not in fields:
+            fields = {("author" if k == "editor" else k): v for k, v in fields.items()}
+
         key = make_bib_key(raw_auth, raw_year, title, used_keys)
         url_to_key[url] = key
         entries.append({"type": entry_type, "key": key, "fields": fields})
@@ -337,8 +342,8 @@ def parse_references(mdx_text: str) -> tuple[list[dict], dict[str, str]]:
 def write_bib(entries: list[dict], path: pathlib.Path) -> None:
     lines = [
         "% BibTeX bibliography for 'What makes algorithms trustworthy?'",
-        "% 115 verified entries (97 scholarly & normative references + 18 primary incident sources)",
-        "% Formatted for ACM Computing Surveys (ACM-Reference-Format)",
+        f"% {len(entries)} verified entries (scholarly & normative references + 18 primary incident sources)",
+        "% Formatted for ACM-Reference-Format",
         "",
     ]
     for e in entries:
@@ -414,6 +419,7 @@ def escape_latex_plain(s: str) -> str:
     s = to_latex_accents(s)
     s = s.replace("—", "---")
     s = s.replace("–", "--")
+    s = s.replace("−", r"$-$")
     s = s.replace("’", "'").replace("‘", "`")
     s = s.replace("“", "``").replace("”", "''")
     s = s.replace("→", r"$\rightarrow$")
@@ -498,7 +504,7 @@ def convert_inline(md: str, url_to_key: dict[str, str]) -> str:
         escaped = "".join(p if p.startswith("@@TOK") else escape_latex_plain(p) for p in parts)
         return stash(r"\textbf{" + escaped + "}")
 
-    s = re.sub(r"\*\*([^*]+(?:\*[^*]+\*[^*]*)*)\*\*", repl_bold, s)
+    s = re.sub(r"\*\*((?:[^*]|\*[^*]+\*)+?)\*\*", repl_bold, s)
 
     # 6. Italic *...*
     def repl_ital(m: re.Match) -> str:
@@ -562,6 +568,12 @@ def render_table(header: list[str], rows: list[list[str]], url_to_key: dict[str,
             "**Precond.**",
             "**Trade-offs & valid.**",
         ]
+    elif h0 == "Stage / Track" and ncols == 3:
+        cap = "Reproducible hybrid literature search and screening counts (cutoff: 10 December 2026). Full record-level decisions are archived in \\texttt{literature\\_screening\\_log.csv} and \\texttt{literature\\_search\\_protocol.md}."
+        lbl = "tab:screening"
+        spec = r"@{}>{\raggedright\arraybackslash}p{0.28\textwidth}>{\raggedright\arraybackslash}p{0.56\textwidth}>{\raggedleft\arraybackslash}p{0.10\textwidth}@{}"
+        env = "table"
+        size = r"\footnotesize"
     elif h0 == "Pass" and ncols == 5:
         cap = "Auditable four-pass taxonomy construction log following Nickerson et al.~\\cite{nickerson2013method} and Usman et al.~\\cite{usman2017taxonomies}."
         lbl = "tab:passes"
@@ -616,7 +628,7 @@ def render_table(header: list[str], rows: list[list[str]], url_to_key: dict[str,
             "**25010**", "**25059**", "**24028**", "**Aviž.**",
         ]
     elif h0.startswith("Incident") and ncols == 5:
-        cap = "Retrospective validation over 18 documented real-world algorithmic incidents (1985--2025) spanning deterministic, cyber-physical, statistical/ML, generative, and agentic paradigms (23/23 property coverage)."
+        cap = "Retrospective diagnostic completeness check over 18 documented real-world algorithmic incidents (1985--2025) spanning deterministic, cyber-physical, statistical/ML, generative, and agentic paradigms (23/23 property coverage)."
         lbl = "tab:incidents"
         spec = r"@{}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}@{}"
         env = "longtable"
@@ -640,8 +652,8 @@ def render_table(header: list[str], rows: list[list[str]], url_to_key: dict[str,
     body_lines = []
     for i, r in enumerate(rows):
         cells = [convert_inline(c, url_to_key) for c in r]
-        # Add midrule before summary row in coverage table
-        if lbl == "tab:coverage" and i == len(rows) - 1:
+        # Add midrule before summary row in coverage or screening table
+        if lbl in ("tab:coverage", "tab:screening") and i == len(rows) - 1:
             body_lines.append(r"\midrule")
         body_lines.append(" & ".join(cells) + r" \\")
 
@@ -674,7 +686,7 @@ def render_table(header: list[str], rows: list[list[str]], url_to_key: dict[str,
         ]
     else:
         out = [
-            r"\begin{table}[tb]",
+            r"\begin{table}[htbp]",
             r"\centering",
             f"\\caption{{{cap}}}",
             f"\\label{{{lbl}}}",
@@ -720,7 +732,7 @@ def build_main_tex(mdx_text: str, url_to_key: dict[str, str]) -> str:
         # Figures
         if line.strip() == "<ArchitectureBoundaryDiagram />":
             out_blocks.append(
-                r"\begin{figure}[tb]" "\n"
+                r"\begin{figure}[htbp]" "\n"
                 r"\centering" "\n"
                 r"\resizebox{\textwidth}{!}{\input{figures/fig1_architecture}}" "\n"
                 r"\caption{Layered architecture of the 23-property taxonomy and the \textit{algorithmic delegation boundary} (Sections~\ref{sec:scope} and~\ref{sec:dimensions}). Each property is assigned to exactly one layer according to the evidence required to verify it, cleanly separating the governed algorithmic delegation loop from general-purpose IT infrastructure and organizational processes.}" "\n"
@@ -731,10 +743,10 @@ def build_main_tex(mdx_text: str, url_to_key: dict[str, str]) -> str:
             continue
         if line.strip() == "<DisambiguationTreeDiagram />":
             out_blocks.append(
-                r"\begin{figure}[tb]" "\n"
+                r"\begin{figure}[htbp]" "\n"
                 r"\centering" "\n"
                 r"\resizebox{\textwidth}{!}{\input{figures/fig2_disambiguation}}" "\n"
-                r"\caption{Diagnostic decision trees for the three literature-grounded orthogonal partitions (Section~\ref{sec:partitions}). Each branch isolates a single governing guarantee---preventing conflation across failure sources, harm-control timescales, and visibility scopes.}" "\n"
+                r"\caption{Diagnostic decision trees for the three literature-grounded partitions (Section~\ref{sec:partitions}). Each branch isolates a single governing guarantee---preventing conflation across failure sources, harm-control timescales, and visibility scopes.}" "\n"
                 r"\label{fig:disambiguation}" "\n"
                 r"\end{figure}" "\n"
             )
@@ -742,7 +754,7 @@ def build_main_tex(mdx_text: str, url_to_key: dict[str, str]) -> str:
             continue
         if line.strip() == "<SystemDynamicsDiagram />":
             out_blocks.append(
-                r"\begin{figure}[tb]" "\n"
+                r"\begin{figure}[htbp]" "\n"
                 r"\centering" "\n"
                 r"\resizebox{\textwidth}{!}{\input{figures/fig3_dynamics}}" "\n"
                 r"\caption{Directed cross-dimensional system dynamics graph summarizing the enabling pathways (solid teal arrows, Section~\ref{sec:enabling}) and recurring structural trade-offs (dashed crimson bidirectional edges, Section~\ref{sec:tradeoffs}) across participating properties.}" "\n"
@@ -757,6 +769,7 @@ def build_main_tex(mdx_text: str, url_to_key: dict[str, str]) -> str:
         if m_h2:
             sec_num = m_h2.group(1)
             title = escape_latex_plain(m_h2.group(2).strip())
+            out_blocks.append(r"\FloatBarrier")
             if sec_num is None:
                 if not in_appendix:
                     out_blocks.append(r"\appendix")
@@ -773,6 +786,7 @@ def build_main_tex(mdx_text: str, url_to_key: dict[str, str]) -> str:
             sec_num = m_h3.group(1)
             title = escape_latex_plain(m_h3.group(2).strip())
             lbl = SEC_LABEL_MAP[sec_num]
+            out_blocks.append(r"\FloatBarrier")
             out_blocks.append(f"\\subsection{{{title}}}\\label{{{lbl}}}\n")
             i += 1
             continue
@@ -780,6 +794,7 @@ def build_main_tex(mdx_text: str, url_to_key: dict[str, str]) -> str:
         m_h4 = re.match(r"^####\s+(.+)$", line)
         if m_h4:
             title = escape_latex_plain(m_h4.group(1).strip())
+            out_blocks.append(r"\FloatBarrier")
             out_blocks.append(f"\\subsubsection{{{title}}}\n")
             i += 1
             continue
@@ -840,21 +855,19 @@ def build_main_tex(mdx_text: str, url_to_key: dict[str, str]) -> str:
     body_tex = "\n".join(out_blocks)
 
     template = r"""% ============================================================================
-% ACM Computing Surveys (CSUR) Manuscript Template
+% LaTeX Preprint / Living Reference Specification
 % Title: What makes algorithms trustworthy?
 % Author: Vicente García-Díaz (University of Oviedo)
 %
-% Compilation (Overleaf or local TeX Live with acmart):
-%   - Camera-ready / screen preprint mode (active):
-%       \documentclass[acmsmall,screen,nonacm]{acmart}
-%   - Peer-review submission mode (ACM Manuscript Central):
-%       \documentclass[acmsmall,manuscript,review]{acmart}
+% Compiled with the acmart (acmsmall, nonacm) layout class for clean
+% single-column academic typography without ACM journal or copyright branding.
 % ============================================================================
 \documentclass[acmsmall,screen,nonacm]{acmart}
 
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{array}
+\usepackage[section]{placeins}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit}
 
@@ -868,7 +881,8 @@ def build_main_tex(mdx_text: str, url_to_key: dict[str, str]) -> str:
 
 \begin{document}
 
-\title{What Makes Algorithms Trustworthy? A Paradigm-Agnostic Taxonomy of 23 Operationalizable Properties}
+\title{What makes algorithms trustworthy?}
+\subtitle{A Paradigm-Agnostic Taxonomy of 23 Operationalizable Properties (Living Reference Specification, Version~2.0 --- December 2026)}
 
 \author{Vicente Garc{\'i}a-D{\'i}az}
 \orcid{0000-0003-2037-8548}
@@ -878,6 +892,7 @@ def build_main_tex(mdx_text: str, url_to_key: dict[str, str]) -> str:
   \city{Oviedo}
   \country{Spain}
 }
+\thanks{Living reference specification (Version~2.0, December 2026), published at \url{https://trustworthy-algorithms.com/framework}. Typeset with the \texttt{acmart} (\texttt{nonacm}) LaTeX layout; this is an independent open specification and has not been published in or affiliated with ACM.}
 
 \renewcommand{\shortauthors}{Garc{\'i}a-D{\'i}az}
 
@@ -922,10 +937,10 @@ def build_main_tex(mdx_text: str, url_to_key: dict[str, str]) -> str:
 """ + body_tex + r"""
 
 \begin{acks}
-An interactive companion website, property-level specification pages, a self-assessment checklist, machine-readable JSON/CSV exports, and the complete open replication and blind inter-rater reliability (IRR) package (\texttt{coverage\_evidence.csv}, \texttt{incidents\_coding.csv}, \texttt{irr\_blind\_coding\_kit.md}, \texttt{irr\_blind\_coding\_template.csv}, \texttt{irr\_author\_key.csv}, and \texttt{compute\_irr.py}) are publicly archived under CC BY 4.0 at \url{https://trustworthy-algorithms.com/framework-data}. This manuscript corresponds to Version~2.0 (December 2026) of the living specification, extending the initial archival Version~1.0 deposited on Zenodo (\url{https://doi.org/10.5281/zenodo.21224094}).
+An interactive companion website, property-level specification pages, a self-assessment checklist, machine-readable JSON/CSV exports, and the complete open replication and blind inter-rater reliability (IRR) package (\texttt{literature\_search\_protocol.md}, \texttt{literature\_screening\_log.csv}, \texttt{run\_literature\_search.py}, \texttt{coverage\_evidence.csv}, \texttt{incidents\_coding.csv}, \texttt{irr\_blind\_coding\_kit.md}, \texttt{irr\_blind\_coding\_template.csv}, \texttt{irr\_author\_key.csv}, and \texttt{compute\_irr.py}) are publicly archived under CC BY 4.0 at \url{https://trustworthy-algorithms.com/framework-data}. This document corresponds to Version~2.0 (December 2026) of the living specification, extending the initial archival Version~1.0 deposited on Zenodo (\url{https://doi.org/10.5281/zenodo.21224094}).
 
-\paragraph{Generative AI Disclosure (ACM Policy on Authorship).}
-In accordance with the ACM Policy on Authorship, generative AI coding and writing assistants were used during the preparation of Version~2.0 to assist with prose editing, cross-reference and bibliographic consistency checking, LaTeX/TikZ formatting, and replication-package scripting. The author formulated the research questions, taxonomy design, boundary criteria, literature selection, and analytical judgments, and critically reviewed, verified, and takes full scholarly responsibility for every claim, definition, table cell, and citation in this manuscript.
+\paragraph{Generative AI Disclosure.}
+Generative AI coding and writing assistants were used during the preparation of Version~2.0 to assist with prose editing, cross-reference and bibliographic consistency checking, LaTeX/TikZ formatting, and replication-package scripting. The author formulated the research questions, taxonomy design, boundary criteria, literature selection, and analytical judgments, and critically reviewed, verified, and takes full scholarly responsibility for every claim, definition, table cell, and citation in this document.
 \end{acks}
 
 \bibliographystyle{ACM-Reference-Format}

@@ -1,4 +1,4 @@
-name: Build framework PDF (ACM CSUR)
+name: Build framework PDF (LaTeX)
 
 # Runs ONLY when the framework article, its LaTeX generator, or its TikZ figures change
 # (never on daily resource-sync cron runs or edits to other pages).
@@ -36,7 +36,7 @@ jobs:
       - name: Regenerate LaTeX manuscript and BibTeX from framework.mdx
         run: python3 tools/build-csur-latex.py
 
-      - name: Compile ACM CSUR manuscript to PDF (pdflatex + bibtex)
+      - name: Compile LaTeX manuscript to PDF (pdflatex + bibtex)
         uses: xu-cheng/latex-action@v3
         with:
           working_directory: manuscript-csur

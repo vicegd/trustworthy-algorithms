@@ -1,17 +1,19 @@
-# ACM Computing Surveys (CSUR) LaTeX Submission Package
+# LaTeX Edition Package (Living Reference Specification)
 
-This directory contains a complete, self-contained **`acmart` (`acmsmall`)** LaTeX manuscript for:
+This directory contains a complete, self-contained **`acmart` (`acmsmall, nonacm`)** LaTeX edition for:
 
-> **What Makes Algorithms Trustworthy? A Paradigm-Agnostic Taxonomy of 23 Operationalizable Properties**  
+> **What makes algorithms trustworthy?**  
 > Vicente García-Díaz (University of Oviedo, ORCID `0000-0003-2037-8548`)  
 > Synchronized with **Version 2.0 (December 2026)** of [`https://trustworthy-algorithms.com/framework`](https://trustworthy-algorithms.com/framework).
 
+This document uses the `acmart` (`acmsmall, nonacm`) layout class purely for clean single-column academic typography; it is an independent open reference specification and has not been published in or affiliated with ACM.
+
 ## Contents
 
-- `main.tex` — Complete `acmsmall` manuscript (Abstract, CCS Concepts, Keywords, Sections 1–9, Appendix A, Acknowledgments with ACM Generative AI Disclosure, and `ACM-Reference-Format` bibliography).
-- `references.bib` — All **115 verified BibTeX entries** (97 scholarly and normative references + 18 primary incident sources from Section 8.4), 100% cited in `main.tex` with clean DOIs/URLs.
+- `main.tex` — Complete `acmsmall` (`nonacm`) LaTeX document (Abstract, CCS Concepts, Keywords, Sections 1–9, Appendix A, Acknowledgments with Generative AI Disclosure, and `ACM-Reference-Format` bibliography).
+- `references.bib` — All **116 verified BibTeX entries** (98 scholarly and normative references + 18 primary incident sources from Section 8.4), 100% cited in `main.tex` with clean DOIs/URLs.
 - `figures/fig1_architecture.tex` — Vector TikZ source for **Figure 1** (three-dimensional layered architecture and algorithmic delegation boundary).
-- `figures/fig2_disambiguation.tex` — Vector TikZ source for **Figure 2** (diagnostic decision trees for the three orthogonal partitions).
+- `figures/fig2_disambiguation.tex` — Vector TikZ source for **Figure 2** (diagnostic decision trees for the three literature-grounded partitions).
 - `figures/fig3_dynamics.tex` — Vector TikZ source for **Figure 3** (directed cross-dimensional system dynamics graph of enabling pathways and structural trade-offs).
 
 ## Compiling on Overleaf or Local TeX Live
@@ -23,21 +25,11 @@ This directory contains a complete, self-contained **`acmart` (`acmsmall`)** LaT
    pdflatex main.tex
    pdflatex main.tex
    ```
-2. **Preprint vs. CSUR Submission Mode:**
-   - Default (active on line 12 of `main.tex`):
-     ```latex
-     \documentclass[acmsmall,screen,nonacm]{acmart}
-     ```
-     Produces a clean screen-readable preprint PDF without ACM copyright boilerplate.
-   - For **ACM Computing Surveys** submission via Manuscript Central, switch line 12 to:
-     ```latex
-     \documentclass[acmsmall,manuscript,review]{acmart}
-     ```
-     (Single-column double-spaced review layout with line numbers, as required by ACM TAPS / CSUR.)
+2. The default class option (`\documentclass[acmsmall,screen,nonacm]{acmart}`) suppresses all ACM journal headers and copyright boilerplate.
 
-## Incorporating Future Inter-Rater Reliability (IRR) Results
+## Open Replication Package & Inter-Rater Reliability (IRR)
 
-The open replication and blind-coding package lives in [`../static/data/replication/`](../static/data/replication/) and is served live at [`https://trustworthy-algorithms.com/framework-data`](https://trustworthy-algorithms.com/framework-data).
+The open replication package—including the reproducible literature search protocol (`literature_search_protocol.md`, `literature_screening_log.csv`, `run_literature_search.py`), coverage/incident audit tables, and blind-coding IRR kit—lives in [`../static/data/replication/`](../static/data/replication/) and is served live at [`https://trustworthy-algorithms.com/framework-data`](https://trustworthy-algorithms.com/framework-data).
 
 Once one or two independent raters complete `irr_blind_coding_template.csv` following `irr_blind_coding_kit.md`:
 
