@@ -893,7 +893,7 @@ def build_main_tex(mdx_text: str, url_to_key: dict[str, str]) -> str:
 \begin{document}
 
 \title{What makes algorithms trustworthy?}
-\subtitle{A Paradigm-Agnostic Taxonomy of 23 Operationalizable Properties (Living Reference Specification, Version~2.0 --- December 2026)}
+\subtitle{A Paradigm-Agnostic Taxonomy of 23 Operationalizable Properties (Living Reference Specification, Version~2.0 --- \today)}
 
 \author{Vicente Garc{\'i}a-D{\'i}az}
 \orcid{0000-0003-2037-8548}
@@ -903,7 +903,7 @@ def build_main_tex(mdx_text: str, url_to_key: dict[str, str]) -> str:
   \city{Oviedo}
   \country{Spain}
 }
-\thanks{Living reference specification (Version~2.0, December 2026), published at \url{https://trustworthy-algorithms.com/framework}. Typeset with the \texttt{acmart} (\texttt{nonacm}) LaTeX layout; this is an independent open specification and has not been published in or affiliated with ACM.}
+\thanks{Living reference specification (Version~2.0, compiled \today), published at \url{https://trustworthy-algorithms.com/framework}. Typeset with the \texttt{acmart} (\texttt{nonacm}) LaTeX layout; this is an independent open specification and has not been published in or affiliated with ACM.}
 
 \renewcommand{\shortauthors}{Garc{\'i}a-D{\'i}az}
 
