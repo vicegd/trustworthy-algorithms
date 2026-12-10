@@ -3,9 +3,9 @@ title: "Apollon: why intrusion detection systems demand robust and secure algori
 description: "Apollon protects machine-learning intrusion detection systems against evasion attacks by changing, input by input, which classifier makes the decision."
 date: 2026-06-23
 last_update:
-  date: 2026-12-05
+  date: 2026-12-10
 category: research
-properties: ["robustness", "security"]
+properties: ["security"]
 hide_table_of_contents: true
 wrapperClassName: post-page
 ---
@@ -20,7 +20,7 @@ import PaperCover from '@site/src/components/PaperCover';
 - **Paper:** *Apollon: A robust defense system against Adversarial Machine Learning attacks in Intrusion Detection Systems*
 - **Authors:** Antonio Paya, Sergio Arroni, Vicente García-Díaz, Alberto Gómez
 - **Published in:** Computers & Security, 136, 103546 (2024)
-- **Properties:** [Robustness](/properties/robustness) · [Security](/properties/security)
+- **Properties:** [Security](/properties/security)
 - **Read it:** [DOI: 10.1016/j.cose.2023.103546](https://doi.org/10.1016/j.cose.2023.103546)
 
 ## In one sentence
@@ -48,7 +48,7 @@ Apollon introduces controlled uncertainty into the defense:
 
 ## Why it matters for trustworthy algorithms
 
-Apollon illustrates two properties of the technical dimension: **robustness**, keeping acceptable performance when inputs are deliberately manipulated, and **security**, resisting an adversary who tries to exploit the system.
+Apollon illustrates **security** in the technical dimension: resisting an active adversary who deliberately crafts inputs to evade detection. Although the paper itself uses the word “robust” in its title, under our framework deliberate adversarial manipulation falls squarely under **security** rather than *robustness* (which is reserved for non-adversarial noise and distribution shift).
 
 The broader point is that accuracy measured on clean data is not enough: an algorithm used in security must be evaluated against someone who is actively trying to defeat it. See the [technical dimension](/framework#technical-dimension) in the core article.
 

@@ -4,10 +4,9 @@
     "slug": "learning-from-the-machine-why-ai-recommendations-demand-explanations-people-can-learn-from",
     "title": "Learning from the machine: why AI recommendations demand explanations people can learn from",
     "date": "2026-12-05",
-    "updated": "2026-12-05",
+    "updated": "2026-12-10",
     "category": "research",
     "properties": [
-      "communication",
       "explainability"
     ],
     "excerpt": "We built a tool that not only recommends moves in board games, but explains them so that people can learn from the algorithm.",
@@ -91,10 +90,9 @@
     "slug": "apollon-why-intrusion-detection-systems-demand-robust-and-secure-algorithms",
     "title": "Apollon: why intrusion detection systems demand robust and secure algorithms",
     "date": "2026-06-23",
-    "updated": "2026-12-05",
+    "updated": "2026-12-10",
     "category": "research",
     "properties": [
-      "robustness",
       "security"
     ],
     "excerpt": "Apollon protects machine-learning intrusion detection systems against evasion attacks by changing, input by input, which classifier makes the decision.",
@@ -105,10 +103,10 @@
     "slug": "mcts-for-rectangle-packing-why-industrial-optimization-demands-interpretable-algorithms",
     "title": "MCTS for rectangle packing: why industrial optimization demands interpretable algorithms",
     "date": "2026-06-22",
-    "updated": "2026-12-05",
+    "updated": "2026-12-10",
     "category": "research",
     "properties": [
-      "accountability",
+      "explainability",
       "interpretability",
       "observability"
     ],

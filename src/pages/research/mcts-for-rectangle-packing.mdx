@@ -3,9 +3,9 @@ title: "MCTS for rectangle packing: why industrial optimization demands interpre
 description: "We show that Monte Carlo Tree Search can solve rectangle packing problems with competitive quality while also explaining why each piece was placed where it was."
 date: 2026-06-22
 last_update:
-  date: 2026-12-05
+  date: 2026-12-10
 category: research
-properties: ["accountability", "interpretability", "observability"]
+properties: ["explainability", "interpretability", "observability"]
 hide_table_of_contents: true
 wrapperClassName: post-page
 ---
@@ -20,7 +20,7 @@ import PaperCover from '@site/src/components/PaperCover';
 - **Paper:** *Interpretability of rectangle packing solutions with Monte Carlo tree search*
 - **Authors:** Yeray Galán López, Cristian González García, Vicente García Díaz, Edward Rolando Núñez Valdez, Alberto Gómez Gómez
 - **Published in:** Journal of Heuristics, 30(3–4), 173–198 (2024)
-- **Properties:** [Interpretability](/properties/interpretability) · [Observability](/properties/observability) · [Accountability](/properties/accountability)
+- **Properties:** [Interpretability](/properties/interpretability) · [Explainability](/properties/explainability) · [Observability](/properties/observability)
 - **Read it:** [DOI: 10.1007/s10732-024-09525-2](https://doi.org/10.1007/s10732-024-09525-2)
 
 ## In one sentence
@@ -50,9 +50,9 @@ We proposed three approaches based on Monte Carlo Tree Search (MCTS), an algorit
 
 ## Why it matters for trustworthy algorithms
 
-This work illustrates **interpretability** by design: the structure of the algorithm itself can be read by an expert. Because the search can be inspected while and after it runs, it also supports **observability** and makes it possible to **account** for each decision.
+This work illustrates **interpretability** by design: the structure of the algorithm itself can be read by an expert. Because the search tree can be inspected while and after it runs, it also supports **observability**, and because each placement can be traced back to the alternatives evaluated and discarded, it provides **explainability** for operators.
 
-The main message is that good performance and auditability do not have to be traded off. See the [socio-technical dimension](/framework#socio-technical-dimension) and the [social dimension](/framework#social-dimension) in the core article.
+The main message is that competitive optimization performance and transparent reasoning do not have to be traded off. See the [socio-technical dimension](/framework#socio-technical-dimension) and the [technical dimension](/framework#technical-dimension) in the core article.
 
 ## Read the full paper
 
