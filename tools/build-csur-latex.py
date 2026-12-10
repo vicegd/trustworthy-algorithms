@@ -548,10 +548,10 @@ def render_table(header: list[str], rows: list[list[str]], url_to_key: dict[str,
     elif h0 == "Framework / Survey" and ncols == 8:
         cap = r"Comparative positioning against landmark surveys, taxonomies, and international standards (\fullcirc\ explicitly addressed; \halfcirc\ partial or bundled inside compound umbrellas; \emptycirc\ absent)."
         lbl = "tab:positioning"
-        spec = r"@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}cccccc@{}"
+        spec = r"@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}*{6}{>{\centering\arraybackslash}p{0.085\textwidth}}@{}"
         env = "table"
         size = r"\scriptsize"
-        # Shorten column headers slightly for acmsmall fit
+        # Shorten column headers slightly for clean two-line wrapping in acmsmall
         header = [
             "**Framework / Survey**",
             "**Paradigm scope**",
@@ -583,7 +583,7 @@ def render_table(header: list[str], rows: list[list[str]], url_to_key: dict[str,
     elif h0 == "Property" and ncols == 6:
         cap = "Operationalization of all 23 properties: representative engineering means, primary verification methods and metrics, assurance maturity, and primary lifecycle phases (F: formulation; D: design; V: verification; O: operation; A: audit)."
         lbl = "tab:operationalization"
-        spec = r"@{}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.08\textwidth}@{}"
+        spec = r"@{}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.085\textwidth}>{\raggedright\arraybackslash}p{0.245\textwidth}>{\raggedright\arraybackslash}p{0.295\textwidth}>{\raggedright\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.075\textwidth}@{}"
         env = "longtable"
         size = r"\scriptsize"
     elif h0.startswith("Assurance cluster") and ncols == 4:
@@ -630,7 +630,7 @@ def render_table(header: list[str], rows: list[list[str]], url_to_key: dict[str,
     elif h0 == "Property" and ncols == 5:
         cap = "Consolidated reference summary of all 23 trustworthy-algorithm properties: dimension, single governing question, external framework correspondences, and delimitation from neighbouring properties."
         lbl = "tab:appendix"
-        spec = r"@{}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.09\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}@{}"
+        spec = r"@{}>{\raggedright\arraybackslash}p{0.115\textwidth}>{\raggedright\arraybackslash}p{0.09\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.295\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}@{}"
         env = "longtable"
         size = r"\scriptsize"
     else:
