@@ -57,7 +57,7 @@ export default function Home() {
           <p className={styles.introText}>
             Research on trustworthy algorithms by{' '}
             <a href="https://www.vicentegarciadiaz.com" target="_blank" rel="noopener noreferrer">
-              Vicente García Díaz
+              Vicente García-Díaz
             </a>
             , University of Oviedo
           </p>

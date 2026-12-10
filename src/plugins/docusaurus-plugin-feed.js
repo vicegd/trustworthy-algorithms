@@ -39,7 +39,7 @@ export default function pluginFeed(context) {
       const {siteDir, siteConfig} = context;
       const site = siteConfig.url.replace(/\/$/, '') + siteConfig.baseUrl;
       const abs = (url) => site + url.replace(/^\//, '');
-      const author = '<author><name>Vicente García Díaz</name><uri>https://www.vicentegarciadiaz.com</uri></author>';
+      const author = '<author><name>Vicente García-Díaz</name><uri>https://www.vicentegarciadiaz.com</uri></author>';
 
       const posts = JSON.parse(fs.readFileSync(path.join(siteDir, 'src/data/posts.json'), 'utf8'));
       const entries = posts.map((p) => ({

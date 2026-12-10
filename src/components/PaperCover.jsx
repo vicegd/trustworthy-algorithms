@@ -26,7 +26,7 @@ export default function PaperCover({title, authors, venue, year, doi, linkText})
     '@context': 'https://schema.org',
     '@type': 'WebPage',
     about: paper,
-    author: {'@type': 'Person', name: 'Vicente García Díaz', url: 'https://www.vicentegarciadiaz.com', sameAs: 'https://orcid.org/0000-0003-2037-8548'},
+    author: {'@type': 'Person', name: 'Vicente García-Díaz', url: 'https://www.vicentegarciadiaz.com', sameAs: 'https://orcid.org/0000-0003-2037-8548'},
   };
   return (
     <div className={styles.wrap}>

@@ -7,7 +7,7 @@
  *   - src/data/properties.json: name, dimension and question of each property
  *   - src/data/property-details.json: definition, other frameworks, distinct from
  *   - src/pages/framework.mdx: version (version history), the EU requirements of
- *     the matrix (Section 7.2) and the AI Act provisions (Section 7.3)
+ *     the matrix (Section 8.1) and the AI Act provisions (Section 8.2)
  * so the files always match the published article.
  */
 import fs from 'fs';
@@ -63,12 +63,12 @@ export default function pluginFrameworkData(context) {
       const version = versions.length ? versions[versions.length - 1][1] : '';
 
       const eu = {};
-      for (const [req, ...cells] of tableRows(md, '### 7.2')) {
+      for (const [req, ...cells] of tableRows(md, '### 8.1')) {
         const name = req.replace(/\*\*/g, '').replace(/^\d+\.\s*/, '');
         for (const p of cells.flatMap(italics)) (eu[p] ||= []).push(name);
       }
       const aiAct = {};
-      for (const [prov, cell] of tableRows(md, '### 7.3')) {
+      for (const [prov, cell] of tableRows(md, '### 8.2')) {
         const name = prov.replace(/\*\*/g, '');
         for (const p of italics(cell)) (aiAct[p] ||= []).push(name);
       }

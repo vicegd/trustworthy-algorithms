@@ -53,7 +53,17 @@ const config = {
         logo: {alt: 'Trustworthy Algorithms logo', src: 'img/brand/logo.svg'},
         items: [
           {to: '/research', label: 'Research', position: 'left'},
-          {to: '/framework', label: 'Framework', position: 'left'},
+          {
+            type: 'dropdown',
+            to: '/framework',
+            label: 'Framework',
+            position: 'left',
+            items: [
+              {to: '/framework', label: 'The framework article'},
+              {to: '/checklist', label: 'Self-assessment checklist'},
+              {to: '/framework-data', label: 'Framework as data (JSON / CSV)'},
+            ],
+          },
           {to: '/properties', label: 'Properties', position: 'left'},
           {to: '/resources', label: 'Resources', position: 'left'},
           {
@@ -75,7 +85,7 @@ const config = {
       footer: {
         style: 'dark',
         copyright: [
-          `<div class="la-footer-credit">© ${new Date().getFullYear()} trustworthy-algorithms.com · Created by <a href="https://www.vicentegarciadiaz.com" target="_blank" rel="noopener noreferrer">Vicente García Díaz</a></div>`,
+          `<div class="la-footer-credit">© ${new Date().getFullYear()} trustworthy-algorithms.com · Created by <a href="https://www.vicentegarciadiaz.com" target="_blank" rel="noopener noreferrer">Vicente García-Díaz</a></div>`,
           '<nav class="la-footer-tech" aria-label="About the site">',
           `<a href="${BASE_URL}about">About</a>`,
           '<a href="https://github.com/vicegd/trustworthy-algorithms/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>',
@@ -99,7 +109,7 @@ const config = {
         url: 'https://trustworthy-algorithms.com/',
         author: {
           '@type': 'Person',
-          name: 'Vicente García Díaz',
+          name: 'Vicente García-Díaz',
           url: 'https://www.vicentegarciadiaz.com',
           affiliation: {'@type': 'CollegeOrUniversity', name: 'University of Oviedo', url: 'https://www.uniovi.es'},
           sameAs: ['https://orcid.org/0000-0003-2037-8548', 'https://www.linkedin.com/in/vicegd', 'https://x.com/vicegd', 'https://github.com/vicegd'],

@@ -7,16 +7,22 @@
       "note": "The European Commission's High-Level Expert Group on AI: seven requirements for lawful, ethical and robust AI (2019)."
     },
     {
-      "name": "NIST AI Risk Management Framework (AI RMF 1.0)",
-      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
-      "kind": "Standard",
-      "note": "Voluntary framework to govern, map, measure and manage the risks of AI systems, with characteristics of trustworthy AI."
+      "name": "EU Artificial Intelligence Act (Regulation (EU) 2024/1689)",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+      "kind": "Regulation",
+      "note": "Risk-based European law on AI, with obligations on data, documentation, transparency, human oversight, accuracy, robustness and cybersecurity."
     },
     {
-      "name": "ISO/IEC TR 24028:2020",
-      "url": "https://www.iso.org/standard/77608.html",
+      "name": "ISO/IEC 25010:2023",
+      "url": "https://www.iso.org/standard/78176.html",
       "kind": "Standard",
-      "note": "Overview of trustworthiness in AI: transparency, controllability, threats, and how to assess reliability, safety, security and privacy."
+      "note": "SQuaRE product quality model for systems and software, covering functional suitability, performance efficiency, reliability, security, safety and inclusivity."
+    },
+    {
+      "name": "ISO/IEC 25059:2023",
+      "url": "https://www.iso.org/standard/80655.html",
+      "kind": "Standard",
+      "note": "Extension of the SQuaRE quality model for AI systems, adding robustness, transparency, user controllability, intervenability and societal risk mitigation."
     },
     {
       "name": "ISO/IEC 42001:2023",
@@ -25,31 +31,42 @@
       "note": "Management system for organizations that develop or use AI."
     },
     {
-      "name": "EU Artificial Intelligence Act (Regulation (EU) 2024/1689)",
-      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
-      "kind": "Regulation",
-      "note": "Risk-based European law on AI, with obligations on data, documentation, transparency, human oversight, accuracy, robustness and cybersecurity."
+      "name": "ISO/IEC TR 24028:2020",
+      "url": "https://www.iso.org/standard/77608.html",
+      "kind": "Standard",
+      "note": "Overview of trustworthiness in AI: transparency, controllability, threats, and how to assess reliability, safety, security and privacy."
+    },
+    {
+      "name": "NIST AI Risk Management Framework (AI RMF 1.0)",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "kind": "Standard",
+      "note": "Voluntary framework to govern, map, measure and manage the risks of AI systems, with characteristics of trustworthy AI."
     },
     {
       "name": "OECD AI Principles",
       "url": "https://oecd.ai/en/ai-principles",
       "kind": "Guideline",
-      "note": "Intergovernmental principles for trustworthy AI adopted by OECD members and partners."
+      "note": "Intergovernmental principles for trustworthy AI adopted by OECD members and partners (2019, updated 2024)."
     }
   ],
   "properties": {
     "containment": [
       {
+        "name": "gVisor",
+        "url": "https://github.com/google/gvisor",
+        "kind": "Tool",
+        "note": "Application kernel that isolates containers from the host.",
+        "github": {
+          "stars": 20284,
+          "pushed": "2026-12-10",
+          "archived": false
+        }
+      },
+      {
         "name": "NIST SP 800-207: Zero Trust Architecture",
         "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
         "kind": "Standard",
         "note": "Architecture in which no component is trusted by default, limiting how far a compromise can spread."
-      },
-      {
-        "name": "gVisor",
-        "url": "https://github.com/google/gvisor",
-        "kind": "Tool",
-        "note": "Application kernel that isolates containers from the host."
       }
     ],
     "correctness": [
@@ -57,19 +74,29 @@
         "name": "Dafny",
         "url": "https://github.com/dafny-lang/dafny",
         "kind": "Tool",
-        "note": "Programming language with a built-in verifier: specifications and proofs of correctness checked as you write the code."
+        "note": "Programming language with a built-in verifier: specifications and proofs of correctness checked as you write the code.",
+        "github": {
+          "stars": 3683,
+          "pushed": "2026-12-10",
+          "archived": false
+        }
+      },
+      {
+        "name": "Hypothesis",
+        "url": "https://github.com/HypothesisWorks/hypothesis",
+        "kind": "Tool",
+        "note": "Property-based testing for Python: generates inputs that try to break the properties a function should satisfy.",
+        "github": {
+          "stars": 9448,
+          "pushed": "2026-12-10",
+          "archived": false
+        }
       },
       {
         "name": "TLA+",
         "url": "https://lamport.azurewebsites.net/tla/tla.html",
         "kind": "Tool",
         "note": "Specification language and model checker for concurrent and distributed algorithms."
-      },
-      {
-        "name": "Hypothesis",
-        "url": "https://github.com/HypothesisWorks/hypothesis",
-        "kind": "Tool",
-        "note": "Property-based testing for Python: generates inputs that try to break the properties a function should satisfy."
       }
     ],
     "efficiency": [
@@ -77,55 +104,92 @@
         "name": "CodeCarbon",
         "url": "https://github.com/mlco2/codecarbon",
         "kind": "Tool",
-        "note": "Estimates the energy use and carbon emissions of running code."
-      },
-      {
-        "name": "MLPerf benchmarks (MLCommons)",
-        "url": "https://mlcommons.org/benchmarks/",
-        "kind": "Benchmark",
-        "note": "Industry benchmarks of training and inference performance, including power."
+        "note": "Estimates the energy use and carbon emissions of running code.",
+        "github": {
+          "stars": 1963,
+          "pushed": "2026-12-07",
+          "archived": false
+        }
       },
       {
         "name": "Energy and Policy Considerations for Deep Learning in NLP",
         "url": "https://arxiv.org/abs/1906.02243",
         "kind": "Paper",
         "note": "Strubell, Ganesh and McCallum (2019): the energy and carbon cost of training large models."
+      },
+      {
+        "name": "MLPerf benchmarks (MLCommons)",
+        "url": "https://mlcommons.org/benchmarks/",
+        "kind": "Benchmark",
+        "note": "Industry benchmarks of training and inference performance, including power."
       }
     ],
     "integrity": [
-      {
-        "name": "Sigstore",
-        "url": "https://www.sigstore.dev/",
-        "kind": "Tool",
-        "note": "Signing and transparency log for software artifacts, so that tampering can be detected."
-      },
       {
         "name": "in-toto",
         "url": "https://in-toto.io/",
         "kind": "Tool",
         "note": "Framework to verify that every step of a software supply chain was carried out as intended."
+      },
+      {
+        "name": "Sigstore",
+        "url": "https://www.sigstore.dev/",
+        "kind": "Tool",
+        "note": "Signing and transparency log for software artifacts, so that tampering can be detected."
       }
     ],
     "observability": [
+      {
+        "name": "Evidently",
+        "url": "https://github.com/evidentlyai/evidently",
+        "kind": "Tool",
+        "note": "Open-source monitoring of data drift and model quality in production.",
+        "github": {
+          "stars": 8127,
+          "pushed": "2026-09-29",
+          "archived": false
+        }
+      },
+      {
+        "name": "Langfuse",
+        "url": "https://github.com/langfuse/langfuse",
+        "kind": "Tool",
+        "note": "Open-source observability, tracing and evaluation platform for LLM and agent applications, built on OpenTelemetry.",
+        "github": {
+          "stars": 38471,
+          "pushed": "2026-12-10",
+          "archived": false
+        }
+      },
       {
         "name": "OpenTelemetry",
         "url": "https://opentelemetry.io/",
         "kind": "Tool",
         "note": "Vendor-neutral standard and tools for traces, metrics and logs."
-      },
-      {
-        "name": "Evidently",
-        "url": "https://github.com/evidentlyai/evidently",
-        "kind": "Tool",
-        "note": "Open-source monitoring of data drift and model quality in production."
       }
     ],
     "privacy": [
       {
-        "name": "The Algorithmic Foundations of Differential Privacy",
-        "url": "https://doi.org/10.1561/0400000042",
-        "kind": "Book",
-        "note": "Dwork and Roth (2014): the reference text on differential privacy."
+        "name": "differential-privacy",
+        "url": "https://github.com/google/differential-privacy",
+        "kind": "Tool",
+        "note": "Google's differential privacy libraries.",
+        "github": {
+          "stars": 3384,
+          "pushed": "2026-12-09",
+          "archived": false
+        }
+      },
+      {
+        "name": "Opacus",
+        "url": "https://github.com/pytorch/opacus",
+        "kind": "Tool",
+        "note": "Training PyTorch models with differential privacy.",
+        "github": {
+          "stars": 1976,
+          "pushed": "2026-09-24",
+          "archived": false
+        }
       },
       {
         "name": "OpenDP",
@@ -134,19 +198,13 @@
         "note": "Community library of vetted differential privacy algorithms."
       },
       {
-        "name": "Opacus",
-        "url": "https://github.com/pytorch/opacus",
-        "kind": "Tool",
-        "note": "Training PyTorch models with differential privacy."
+        "name": "The Algorithmic Foundations of Differential Privacy",
+        "url": "https://doi.org/10.1561/0400000042",
+        "kind": "Book",
+        "note": "Dwork and Roth (2014): the reference text on differential privacy."
       }
     ],
     "provenance": [
-      {
-        "name": "SLSA",
-        "url": "https://slsa.dev/",
-        "kind": "Standard",
-        "note": "Supply-chain Levels for Software Artifacts: levels of assurance about how an artifact was built."
-      },
       {
         "name": "C2PA",
         "url": "https://c2pa.org/",
@@ -158,34 +216,62 @@
         "url": "https://doi.org/10.1145/3458723",
         "kind": "Paper",
         "note": "Gebru et al. (2021): a standard set of questions documenting how a dataset was created and may be used."
+      },
+      {
+        "name": "OpenMetadata",
+        "url": "https://github.com/open-metadata/OpenMetadata",
+        "kind": "Tool",
+        "note": "Open-source metadata platform for data discovery, lineage and governance.",
+        "github": {
+          "stars": 16008,
+          "pushed": "2026-12-10",
+          "archived": false
+        }
+      },
+      {
+        "name": "SLSA",
+        "url": "https://slsa.dev/",
+        "kind": "Standard",
+        "note": "Supply-chain Levels for Software Artifacts: levels of assurance about how an artifact was built."
       }
     ],
     "resilience": [
+      {
+        "name": "Chaos Monkey",
+        "url": "https://github.com/Netflix/chaosmonkey",
+        "kind": "Tool",
+        "note": "Randomly terminates instances in production to check that services survive failures.",
+        "github": {
+          "stars": 17309,
+          "pushed": "2025-01-06",
+          "archived": false
+        }
+      },
       {
         "name": "Site Reliability Engineering books",
         "url": "https://sre.google/books/",
         "kind": "Book",
         "note": "Google's books on running reliable systems, free to read online."
-      },
-      {
-        "name": "Chaos Monkey",
-        "url": "https://github.com/Netflix/chaosmonkey",
-        "kind": "Tool",
-        "note": "Randomly terminates instances in production to check that services survive failures."
       }
     ],
     "reversibility": [
-      {
-        "name": "Sagas",
-        "url": "https://doi.org/10.1145/38713.38742",
-        "kind": "Paper",
-        "note": "Garcia-Molina and Salem (1987): long-lived transactions undone through compensating actions."
-      },
       {
         "name": "Event Sourcing",
         "url": "https://martinfowler.com/eaaDev/EventSourcing.html",
         "kind": "Guide",
         "note": "Storing every change as an event, so that past states can be rebuilt and changes reverted."
+      },
+      {
+        "name": "Machine Unlearning",
+        "url": "https://doi.org/10.1109/SP40001.2021.00019",
+        "kind": "Paper",
+        "note": "Bourtoule et al. (2021): removing the influence of specific training data points from a trained model without full retraining."
+      },
+      {
+        "name": "Sagas",
+        "url": "https://doi.org/10.1145/38713.38742",
+        "kind": "Paper",
+        "note": "Garcia-Molina and Salem (1987): long-lived transactions undone through compensating actions."
       }
     ],
     "robustness": [
@@ -193,13 +279,18 @@
         "name": "Adversarial Robustness Toolbox",
         "url": "https://github.com/Trusted-AI/adversarial-robustness-toolbox",
         "kind": "Tool",
-        "note": "Attacks, defences and robustness metrics for machine learning models."
+        "note": "Attacks, defences and robustness metrics for machine learning models.",
+        "github": {
+          "stars": 6347,
+          "pushed": "2026-12-10",
+          "archived": false
+        }
       },
       {
         "name": "RobustBench",
         "url": "https://robustbench.github.io/",
         "kind": "Benchmark",
-        "note": "Standardized leaderboard of adversarial robustness."
+        "note": "Standardized leaderboard and benchmark of adversarial robustness."
       },
       {
         "name": "WILDS",
@@ -216,6 +307,12 @@
         "note": "Amodei et al. (2016): five practical research problems on accidents in machine learning systems."
       },
       {
+        "name": "Engineering a Safer World",
+        "url": "https://doi.org/10.7551/mitpress/8179.001.0001",
+        "kind": "Book",
+        "note": "Leveson (2011): systems-theoretic safety engineering (STAMP and STPA) for complex software-intensive systems, open access from MIT Press."
+      },
+      {
         "name": "ISO 26262 (road vehicles, functional safety)",
         "url": "https://www.iso.org/standard/68383.html",
         "kind": "Standard",
@@ -224,16 +321,16 @@
     ],
     "security": [
       {
-        "name": "OWASP Top 10 for LLM Applications",
-        "url": "https://genai.owasp.org/llm-top-10/",
-        "kind": "Guide",
-        "note": "Community list of the most critical security risks of applications built on large language models."
-      },
-      {
         "name": "MITRE ATLAS",
         "url": "https://atlas.mitre.org/",
         "kind": "Guide",
         "note": "Knowledge base of tactics and techniques used in attacks on AI systems."
+      },
+      {
+        "name": "OWASP Top 10 for LLM Applications",
+        "url": "https://genai.owasp.org/llm-top-10/",
+        "kind": "Guide",
+        "note": "Community list of the most critical security risks of applications built on large language models."
       }
     ],
     "communication": [
@@ -252,22 +349,37 @@
     ],
     "explainability": [
       {
-        "name": "SHAP",
-        "url": "https://github.com/shap/shap",
+        "name": "Captum",
+        "url": "https://github.com/pytorch/captum",
         "kind": "Tool",
-        "note": "Explanations of individual predictions based on Shapley values."
+        "note": "Attribution methods for PyTorch models.",
+        "github": {
+          "stars": 5731,
+          "pushed": "2026-12-10",
+          "archived": false
+        }
       },
       {
         "name": "LIME",
         "url": "https://github.com/marcotcr/lime",
         "kind": "Tool",
-        "note": "Local surrogate models that explain individual predictions of any classifier."
+        "note": "Local surrogate models that explain individual predictions of any classifier.",
+        "github": {
+          "stars": 12181,
+          "pushed": "2024-07-25",
+          "archived": false
+        }
       },
       {
-        "name": "Captum",
-        "url": "https://github.com/pytorch/captum",
+        "name": "SHAP",
+        "url": "https://github.com/shap/shap",
         "kind": "Tool",
-        "note": "Attribution methods for PyTorch models."
+        "note": "Explanations of individual predictions based on Shapley values.",
+        "github": {
+          "stars": 25920,
+          "pushed": "2026-12-07",
+          "archived": false
+        }
       }
     ],
     "interpretability": [
@@ -281,7 +393,12 @@
         "name": "InterpretML",
         "url": "https://github.com/interpretml/interpret",
         "kind": "Tool",
-        "note": "Glass-box models (such as Explainable Boosting Machines) that can be read directly."
+        "note": "Glass-box models (such as Explainable Boosting Machines) that can be read directly.",
+        "github": {
+          "stars": 7005,
+          "pushed": "2026-12-07",
+          "archived": false
+        }
       },
       {
         "name": "Stop explaining black box machine learning models for high stakes decisions",
@@ -292,58 +409,63 @@
     ],
     "reliance": [
       {
-        "name": "Trust in Automation: Designing for Appropriate Reliance",
-        "url": "https://doi.org/10.1518/hfes.46.1.50_30392",
-        "kind": "Paper",
-        "note": "Lee and See (2004): the classic review on why people over- or under-rely on automation."
-      },
-      {
         "name": "Guidelines for Human-AI Interaction",
         "url": "https://doi.org/10.1145/3290605.3300233",
         "kind": "Paper",
         "note": "Amershi et al. (2019): 18 validated design guidelines, several about setting expectations."
+      },
+      {
+        "name": "Trust in Automation: Designing for Appropriate Reliance",
+        "url": "https://doi.org/10.1518/hfes.46.1.50_30392",
+        "kind": "Paper",
+        "note": "Lee and See (2004): the classic review on why people over- or under-rely on automation."
       }
     ],
     "supervision": [
-      {
-        "name": "Ironies of Automation",
-        "url": "https://doi.org/10.1016/0005-1098(83)90046-8",
-        "kind": "Paper",
-        "note": "Bainbridge (1983): why automating a task can make the human supervisor's job harder, not easier."
-      },
       {
         "name": "EU AI Act, Article 14: Human oversight",
         "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
         "kind": "Regulation",
         "note": "Requirement that high-risk AI systems can be effectively overseen, overridden and stopped by people."
+      },
+      {
+        "name": "Ironies of Automation",
+        "url": "https://doi.org/10.1016/0005-1098(83)90046-8",
+        "kind": "Paper",
+        "note": "Bainbridge (1983): why automating a task can make the human supervisor's job harder, not easier."
       }
     ],
     "accessibility": [
+      {
+        "name": "axe-core",
+        "url": "https://github.com/dequelabs/axe-core",
+        "kind": "Tool",
+        "note": "Automated accessibility testing engine for websites.",
+        "github": {
+          "stars": 8004,
+          "pushed": "2026-12-10",
+          "archived": false
+        }
+      },
       {
         "name": "Web Content Accessibility Guidelines (WCAG) 2.2",
         "url": "https://www.w3.org/TR/WCAG22/",
         "kind": "Standard",
         "note": "The W3C recommendation for accessible web content."
-      },
-      {
-        "name": "axe-core",
-        "url": "https://github.com/dequelabs/axe-core",
-        "kind": "Tool",
-        "note": "Automated accessibility testing engine for websites."
       }
     ],
     "accountability": [
-      {
-        "name": "Closing the AI Accountability Gap",
-        "url": "https://doi.org/10.1145/3351095.3372873",
-        "kind": "Paper",
-        "note": "Raji et al. (2020): an end-to-end framework for internal algorithmic auditing."
-      },
       {
         "name": "AI Incident Database",
         "url": "https://incidentdatabase.ai/",
         "kind": "Dataset",
         "note": "Collection of real-world harms and near harms caused by AI systems."
+      },
+      {
+        "name": "Closing the AI Accountability Gap",
+        "url": "https://doi.org/10.1145/3351095.3372873",
+        "kind": "Paper",
+        "note": "Raji et al. (2020): an end-to-end framework for internal algorithmic auditing."
       }
     ],
     "autonomy": [
@@ -362,16 +484,16 @@
     ],
     "beneficence": [
       {
-        "name": "Tackling Climate Change with Machine Learning",
-        "url": "https://doi.org/10.1145/3485128",
-        "kind": "Paper",
-        "note": "Rolnick et al. (2022): where machine learning can help to reduce emissions and adapt to climate change."
-      },
-      {
         "name": "AI for Good (ITU)",
         "url": "https://aiforgood.itu.int/",
         "kind": "Initiative",
         "note": "United Nations platform that connects AI projects with the Sustainable Development Goals."
+      },
+      {
+        "name": "Tackling Climate Change with Machine Learning",
+        "url": "https://doi.org/10.1145/3485128",
+        "kind": "Paper",
+        "note": "Rolnick et al. (2022): where machine learning can help to reduce emissions and adapt to climate change."
       }
     ],
     "contestability": [
@@ -390,23 +512,252 @@
     ],
     "fairness": [
       {
+        "name": "AI Fairness 360",
+        "url": "https://github.com/Trusted-AI/AIF360",
+        "kind": "Tool",
+        "note": "Metrics and bias mitigation algorithms across the ML pipeline.",
+        "github": {
+          "stars": 2891,
+          "pushed": "2026-06-15",
+          "archived": false
+        }
+      },
+      {
+        "name": "Fairlearn",
+        "url": "https://github.com/fairlearn/fairlearn",
+        "kind": "Tool",
+        "note": "Assessment and mitigation of unfairness in machine learning models.",
+        "github": {
+          "stars": 2317,
+          "pushed": "2026-12-09",
+          "archived": false
+        }
+      },
+      {
         "name": "Fairness and Machine Learning",
         "url": "https://fairmlbook.org/",
         "kind": "Book",
         "note": "Barocas, Hardt and Narayanan: free textbook on the limitations and opportunities of fairness in ML."
       },
       {
-        "name": "Fairlearn",
-        "url": "https://github.com/fairlearn/fairlearn",
+        "name": "Responsible AI Toolbox",
+        "url": "https://github.com/microsoft/responsible-ai-toolbox",
         "kind": "Tool",
-        "note": "Assessment and mitigation of unfairness in machine learning models."
-      },
-      {
-        "name": "AI Fairness 360",
-        "url": "https://github.com/Trusted-AI/AIF360",
-        "kind": "Tool",
-        "note": "Metrics and bias mitigation algorithms across the ML pipeline."
+        "note": "Open-source suite of libraries and interfaces for error analysis, fairness, interpretability and counterfactual assessment in ML models.",
+        "github": {
+          "stars": 1867,
+          "pushed": "2026-12-10",
+          "archived": false
+        }
       }
     ]
-  }
+  },
+  "incidents": [
+    {
+      "name": "CrowdStrike outage",
+      "url": "https://en.wikipedia.org/wiki/2024_CrowdStrike-related_IT_outages",
+      "year": "2024",
+      "note": "A faulty security update crashed millions of Windows computers worldwide at once, disrupting airlines, banks and hospitals.",
+      "properties": [
+        "correctness",
+        "containment",
+        "resilience"
+      ]
+    },
+    {
+      "name": "Moffatt v. Air Canada",
+      "url": "https://en.wikipedia.org/wiki/Moffatt_v._Air_Canada",
+      "year": "2024",
+      "note": "An airline chatbot gave a passenger wrong refund information, and a tribunal held the airline responsible for it.",
+      "properties": [
+        "correctness",
+        "communication",
+        "accountability"
+      ]
+    },
+    {
+      "name": "Dutch childcare benefits scandal",
+      "url": "https://en.wikipedia.org/wiki/Dutch_childcare_benefits_scandal",
+      "year": "2021",
+      "note": "A risk system of the tax authority, which used nationality as a factor, wrongly accused thousands of families of fraud, and they had no effective way to challenge it.",
+      "properties": [
+        "fairness",
+        "privacy",
+        "contestability",
+        "accountability"
+      ]
+    },
+    {
+      "name": "Zillow Offers",
+      "url": "https://en.wikipedia.org/wiki/Zillow",
+      "year": "2021",
+      "note": "An automated home-valuation model failed under rapid housing-market shifts, delaying anomaly detection while committing irreversible home purchases at large losses.",
+      "properties": [
+        "robustness",
+        "observability",
+        "reversibility"
+      ]
+    },
+    {
+      "name": "Clearview AI",
+      "url": "https://en.wikipedia.org/wiki/Clearview_AI",
+      "year": "2020",
+      "note": "Billions of facial images were scraped from the web without consent or legal basis to train a facial-recognition search engine.",
+      "properties": [
+        "provenance",
+        "privacy",
+        "autonomy"
+      ]
+    },
+    {
+      "name": "UK exam grading algorithm",
+      "url": "https://en.wikipedia.org/wiki/2020_United_Kingdom_school_exam_grading_controversy",
+      "year": "2020",
+      "note": "An algorithm that replaced cancelled exams downgraded many students, especially from disadvantaged schools, and was withdrawn after protests.",
+      "properties": [
+        "fairness",
+        "explainability",
+        "contestability"
+      ]
+    },
+    {
+      "name": "Robles v. Domino's Pizza",
+      "url": "https://law.justia.com/cases/federal/appellate-courts/ca9/17-55504/17-55504-2019-01-15.html",
+      "year": "2019",
+      "note": "Automated web and mobile ordering interfaces were unusable with screen readers, excluding blind customers from the service.",
+      "properties": [
+        "accessibility"
+      ]
+    },
+    {
+      "name": "Boeing 737 MAX MCAS",
+      "url": "https://en.wikipedia.org/wiki/Maneuvering_Characteristics_Augmentation_System",
+      "year": "2018",
+      "note": "Flight control software that relied on a single sensor repeatedly pushed the nose down, and pilots had not been told it existed.",
+      "properties": [
+        "safety",
+        "resilience",
+        "communication",
+        "supervision"
+      ]
+    },
+    {
+      "name": "Death of Elaine Herzberg",
+      "url": "https://en.wikipedia.org/wiki/Death_of_Elaine_Herzberg",
+      "year": "2018",
+      "note": "A self-driving test vehicle failed to classify a pedestrian in time while its safety driver was not watching the road.",
+      "properties": [
+        "safety",
+        "robustness",
+        "supervision",
+        "reliance"
+      ]
+    },
+    {
+      "name": "COMPAS recidivism scores",
+      "url": "https://en.wikipedia.org/wiki/COMPAS_(software)",
+      "year": "2016",
+      "note": "Risk scores used by US courts wrongly labelled Black defendants who did not reoffend as high risk almost twice as often as white defendants.",
+      "properties": [
+        "fairness",
+        "interpretability",
+        "accountability"
+      ]
+    },
+    {
+      "name": "Robodebt",
+      "url": "https://en.wikipedia.org/wiki/Robodebt_scheme",
+      "year": "2016",
+      "note": "An automated Australian scheme estimated welfare debts by averaging annual income and sent hundreds of thousands of incorrect debt notices, shifting the burden of proof to citizens.",
+      "properties": [
+        "correctness",
+        "contestability",
+        "accountability"
+      ]
+    },
+    {
+      "name": "Tay chatbot",
+      "url": "https://en.wikipedia.org/wiki/Tay_(chatbot)",
+      "year": "2016",
+      "note": "Users manipulated a learning chatbot into posting offensive messages within a day of its launch.",
+      "properties": [
+        "security",
+        "robustness",
+        "containment"
+      ]
+    },
+    {
+      "name": "Knight Capital",
+      "url": "https://en.wikipedia.org/wiki/Knight_Capital_Group",
+      "year": "2012",
+      "note": "A faulty deployment reactivated obsolete trading code that sent erroneous orders for 45 minutes and cost the firm about 440 million dollars.",
+      "properties": [
+        "correctness",
+        "containment",
+        "reversibility",
+        "supervision"
+      ]
+    },
+    {
+      "name": "British Post Office scandal",
+      "url": "https://en.wikipedia.org/wiki/British_Post_Office_scandal",
+      "year": "1999",
+      "note": "Errors in the Horizon accounting software were treated as proof of theft, and hundreds of subpostmasters were prosecuted.",
+      "properties": [
+        "correctness",
+        "integrity",
+        "accountability",
+        "contestability"
+      ]
+    },
+    {
+      "name": "Therac-25",
+      "url": "https://en.wikipedia.org/wiki/Therac-25",
+      "year": "1985",
+      "note": "A software race condition combined with the removal of hardware safety interlocks delivered lethal radiation overdoses to patients.",
+      "properties": [
+        "correctness",
+        "safety",
+        "containment"
+      ]
+    }
+  ],
+  "venues": [
+    {
+      "name": "AAAI/ACM AIES",
+      "url": "https://www.aies-conference.com/",
+      "kind": "Conference",
+      "note": "AAAI/ACM Conference on AI, Ethics, and Society."
+    },
+    {
+      "name": "ACM FAccT",
+      "url": "https://facctconference.org/",
+      "kind": "Conference",
+      "note": "ACM Conference on Fairness, Accountability, and Transparency, cross-disciplinary."
+    },
+    {
+      "name": "AI and Ethics",
+      "url": "https://link.springer.com/journal/43681",
+      "kind": "Journal",
+      "note": "Springer journal on the ethical, regulatory and policy implications of AI."
+    },
+    {
+      "name": "IEEE SaTML",
+      "url": "https://satml.org/",
+      "kind": "Conference",
+      "note": "IEEE Conference on Secure and Trustworthy Machine Learning."
+    },
+    {
+      "name": "IEEE/IFIP DSN",
+      "url": "https://dblp.org/streams/conf/dsn",
+      "kind": "Conference",
+      "note": "International Conference on Dependable Systems and Networks."
+    },
+    {
+      "name": "SAFECOMP",
+      "url": "https://dblp.org/streams/conf/safecomp",
+      "kind": "Conference",
+      "note": "International Conference on Computer Safety, Reliability and Security, held every year since 1979."
+    }
+  ]
 }

@@ -17,7 +17,7 @@
   "integrity": {
     "name": "Integrity",
     "dimension": "Technical",
-    "question": "Do data and computations remain free of corruption and unauthorized change?"
+    "question": "Do data, models, and computations remain free of corruption and improper alteration?"
   },
   "observability": {
     "name": "Observability",
@@ -32,7 +32,7 @@
   "provenance": {
     "name": "Provenance",
     "dimension": "Technical",
-    "question": "Where does each data item or model come from, and under which conditions may it be used?"
+    "question": "Where does each data item, model, or artifact come from, and under which conditions may it be used?"
   },
   "resilience": {
     "name": "Resilience",
@@ -52,7 +52,7 @@
   "safety": {
     "name": "Safety",
     "dimension": "Technical",
-    "question": "Does it avoid causing unacceptable harm to people, organizations, or the environment?"
+    "question": "Does it avoid causing unacceptable direct harm to people, organizations, or the environment?"
   },
   "security": {
     "name": "Security",
@@ -72,7 +72,7 @@
   "interpretability": {
     "name": "Interpretability",
     "dimension": "Socio-technical",
-    "question": "Can an expert read the model and anticipate its behavior without approximations?"
+    "question": "Can an expert inspect the algorithm's logic and anticipate its behavior without approximations?"
   },
   "reliance": {
     "name": "Reliance",

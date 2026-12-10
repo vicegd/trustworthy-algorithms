@@ -113,13 +113,13 @@ export default function FrameworkMap() {
           <svg width="14" height="14" aria-hidden="true">
             <circle className={styles.dotFilled} cx="7" cy="7" r="5" style={{'--dim-color': 'var(--ifm-color-emphasis-700)'}} />
           </svg>
-          Illustrated by at least one research summary
+          Illustrated by our research
         </span>
         <span className={styles.legend}>
           <svg width="14" height="14" aria-hidden="true">
             <circle className={styles.dot} cx="7" cy="7" r="5" style={{'--dim-color': 'var(--ifm-color-emphasis-700)'}} />
           </svg>
-          Not yet
+          Defined in framework
         </span>
       </figcaption>
     </figure>
