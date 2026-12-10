@@ -87,7 +87,7 @@
         "kind": "Tool",
         "note": "Property-based testing for Python: generates inputs that try to break the properties a function should satisfy.",
         "github": {
-          "stars": 9448,
+          "stars": 9450,
           "pushed": "2026-12-10",
           "archived": false
         }
@@ -156,7 +156,7 @@
         "kind": "Tool",
         "note": "Open-source observability, tracing and evaluation platform for LLM and agent applications, built on OpenTelemetry.",
         "github": {
-          "stars": 38471,
+          "stars": 38472,
           "pushed": "2026-12-10",
           "archived": false
         }
@@ -242,7 +242,7 @@
         "kind": "Tool",
         "note": "Randomly terminates instances in production to check that services survive failures.",
         "github": {
-          "stars": 17309,
+          "stars": 17310,
           "pushed": "2025-01-06",
           "archived": false
         }
@@ -554,17 +554,6 @@
   },
   "incidents": [
     {
-      "name": "CrowdStrike outage",
-      "url": "https://en.wikipedia.org/wiki/2024_CrowdStrike-related_IT_outages",
-      "year": "2024",
-      "note": "A faulty security update crashed millions of Windows computers worldwide at once, disrupting airlines, banks and hospitals.",
-      "properties": [
-        "correctness",
-        "containment",
-        "resilience"
-      ]
-    },
-    {
       "name": "Moffatt v. Air Canada",
       "url": "https://en.wikipedia.org/wiki/Moffatt_v._Air_Canada",
       "year": "2024",
@@ -610,6 +599,17 @@
       ]
     },
     {
+      "name": "Proctorio remote exam proctoring",
+      "url": "https://airisk.mit.edu/ai-incidents/138-alleged-issues-with-proctorio-s-remote-testing-ai",
+      "year": "2020",
+      "note": "Automated gaze- and face-detection proctoring algorithms flagged disabled students using assistive zoom or atypical movements as cheating and failed disproportionately on darker skin tones.",
+      "properties": [
+        "accessibility",
+        "fairness",
+        "privacy"
+      ]
+    },
+    {
       "name": "UK exam grading algorithm",
       "url": "https://en.wikipedia.org/wiki/2020_United_Kingdom_school_exam_grading_controversy",
       "year": "2020",
@@ -618,15 +618,6 @@
         "fairness",
         "explainability",
         "contestability"
-      ]
-    },
-    {
-      "name": "Robles v. Domino's Pizza",
-      "url": "https://law.justia.com/cases/federal/appellate-courts/ca9/17-55504/17-55504-2019-01-15.html",
-      "year": "2019",
-      "note": "Automated web and mobile ordering interfaces were unusable with screen readers, excluding blind customers from the service.",
-      "properties": [
-        "accessibility"
       ]
     },
     {
@@ -708,6 +699,17 @@
         "integrity",
         "accountability",
         "contestability"
+      ]
+    },
+    {
+      "name": "Ariane 5 Flight 501",
+      "url": "https://en.wikipedia.org/wiki/Ariane_flight_V88",
+      "year": "1996",
+      "note": "A reused inertial-reference velocity conversion overflowed a 16-bit integer and shut down both the primary and backup guidance computers simultaneously.",
+      "properties": [
+        "correctness",
+        "containment",
+        "resilience"
       ]
     },
     {
