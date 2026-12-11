@@ -80,7 +80,7 @@
 % --- Structural trade-offs (9 dashed crimson bidirectional edges) ---
 \draw[tradeoff] (privacy.east) to[out=5, in=182] (accountability.west);
 \draw[tradeoff] (privacy.west) to[out=180, in=180, looseness=1.2] (observability.west);
-\draw[tradeoff] (privacy.east) to[out=22, in=195] (fairness.west);
+\draw[tradeoff] (privacy.east) .. controls (5.2,6.35) and (8.6,6.35) .. (fairness.west);
 \draw[tradeoff] (efficiency.west) to[out=180, in=180, looseness=1.2] (security.west);
 \draw[tradeoff] (efficiency.west) to[out=180, in=180, looseness=1.2] (robustness.west);
 \draw[tradeoff] (security.east) to[out=-5, in=175] (explainability.west);
