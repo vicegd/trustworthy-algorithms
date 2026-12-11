@@ -61,7 +61,7 @@ export default function pluginFrameworkData(context) {
       const md = read('src/pages/framework.mdx');
 
       const versions = [...md.matchAll(/^- \*\*Version ([\d.]+) \((\w+ \d{4})\):\*\*/gm)];
-      const version = versions.length ? versions[versions.length - 1][1] : '';
+      const version = versions.map((m) => m[1]).sort((a, b) => parseFloat(b) - parseFloat(a))[0] || '';
 
       const eu = {};
       for (const [req, ...cells] of tableRows(md, '### 8.1')) {
