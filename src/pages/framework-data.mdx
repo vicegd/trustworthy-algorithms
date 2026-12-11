@@ -33,20 +33,13 @@ Each property has these fields:
 - **distinctFrom**: the neighbouring properties it is most often confused with.
 - **url**: the page of the property on this site.
 
-## Open replication package
+## Evidence tables
 
-To make the literature search and screening (Section 3.1), the external coverage matrix (Section 8.3), the 18-incident retrospective coding (Section 8.4), and future multi-rater inter-rater reliability (IRR) evaluations (Section 9.1) fully auditable and reproducible, the following machine-readable replication artifacts are published alongside the article:
+To make the external coverage matrix (Section 8.3) and the 18-incident retrospective coding (Section 8.4) auditable, the following machine-readable evidence tables are published alongside the article:
 
-- **[literature_search_protocol.md](pathname:///data/replication/literature_search_protocol.md)**: full hybrid search protocol (databases, exact query strings Q1–Q3, `2026-12-10` cutoff, IC1–IC3 / EC1–EC4 criteria, and PRISMA-style screening counts).
-- **[literature_screening_log.csv](pathname:///data/replication/literature_screening_log.csv)**: record-by-record screening log for all 377 deduplicated Track A records with stage-1/stage-2 decisions, exclusion codes, and rationales.
-- **[run_literature_search.py](pathname:///data/replication/run_literature_search.py)**: zero-dependency Python 3 script reproducing the Track A API queries against Crossref, OpenAIRE Research Graph, and arXiv (`cs.*`).
 - **[coverage_evidence.csv](pathname:///data/replication/coverage_evidence.csv)**: full 184-row (`23 × 8`) cell-by-cell audit table backing Section 8.3, with the exact clause, article, or section reference and scoring rationale for every cell (`Standalone`, `Partial`, or `Absent`).
 - **[incidents_coding.csv](pathname:///data/replication/incidents_coding.csv)**: full 18-incident coding table backing Section 8.4, with per-property evidence anchored to primary sources and an explicit Section 1.1 algorithmic-boundary check for each case.
-- **[irr_blind_coding_kit.md](pathname:///data/replication/irr_blind_coding_kit.md)**: self-contained blind-coding protocol for independent raters covering Task A (classifying 23 randomized, anonymized property definitions into dimensions using only Section 3.2) and Task B (tagging 18 neutral incident summaries using only Section 3.4 and Appendix A).
-- **[irr_blind_coding_template.csv](pathname:///data/replication/irr_blind_coding_template.csv)**: blank CSV template for independent raters completing Tasks A and B.
-- **[irr_author_key.csv](pathname:///data/replication/irr_author_key.csv)**: author reference coding key in the same schema (to be opened only after blind coding is complete).
-- **[compute_irr.py](pathname:///data/replication/compute_irr.py)**: zero-dependency Python 3 script computing pairwise Cohen's κ, multi-rater Fleiss' κ, nominal Krippendorff's α, 3×3 confusion matrices, multi-label Jaccard similarity, micro-F1, and neighbouring-property disagreement counts.
 
 ## License and citation
 
-The data and replication artifacts are released under the [Creative Commons Attribution 4.0 International license (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/): you can use and adapt them for any purpose, provided that you cite the article. See [how to cite](/framework#how-to-cite).
+The data and evidence tables are released under the [Creative Commons Attribution 4.0 International license (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/): you can use and adapt them for any purpose, provided that you cite the article. See [how to cite](/framework#how-to-cite).
