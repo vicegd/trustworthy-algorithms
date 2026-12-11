@@ -14,7 +14,6 @@ import fs from 'fs';
 import path from 'path';
 
 const DOI = '10.5281/zenodo.25085641';
-const V1_DOI = '10.5281/zenodo.21224095';
 const CONCEPT_DOI = '10.5281/zenodo.21224094';
 const LICENSE = 'CC BY 4.0';
 
@@ -102,7 +101,6 @@ export default function pluginFrameworkData(context) {
         version,
         doi: DOI,
         conceptDoi: CONCEPT_DOI,
-        archivedV1Doi: V1_DOI,
         source: `${site}framework`,
         license: LICENSE,
         generated: new Date().toISOString().slice(0, 10),
