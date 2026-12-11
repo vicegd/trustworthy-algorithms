@@ -14,7 +14,8 @@ import fs from 'fs';
 import path from 'path';
 
 const DOI = '10.5281/zenodo.25085641';
-const V1_DOI = '10.5281/zenodo.21224094';
+const V1_DOI = '10.5281/zenodo.21224095';
+const CONCEPT_DOI = '10.5281/zenodo.21224094';
 const LICENSE = 'CC BY 4.0';
 
 const ENTITIES = {amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", nbsp: ' '};
@@ -100,6 +101,7 @@ export default function pluginFrameworkData(context) {
         author: 'Vicente García-Díaz',
         version,
         doi: DOI,
+        conceptDoi: CONCEPT_DOI,
         archivedV1Doi: V1_DOI,
         source: `${site}framework`,
         license: LICENSE,
