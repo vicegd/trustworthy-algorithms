@@ -121,6 +121,11 @@ const config = {
       tagName: 'link',
       attributes: {rel: 'alternate', type: 'application/atom+xml', title: 'Trustworthy Algorithms', href: `${BASE_URL}atom.xml`},
     },
+    // Cookieless visit counter shared by all my websites (stats.garcia.at)
+    {
+      tagName: 'script',
+      attributes: {src: 'https://stats.garcia.at/s.js', defer: 'defer'},
+    },
   ],
 };
 
